@@ -1,0 +1,1123 @@
+{
+  "helix-db": {
+    "formula": {
+      "name": "helix-db",
+      "pkg_version": "3.8.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/h/helix-db.rb",
+      "tap_git_path": "Formula/h/helix-db.rb",
+      "tap_git_revision": "e0e5cb374db860b1eac5b56a91384eedb5f5c56b",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Open-source graph-vector database built from scratch in Rust",
+      "license": "Apache-2.0",
+      "homepage": "https://helix-db.com"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7",
+      "cellar": "/usr/local/Cellar",
+      "rebuild": 0,
+      "date": "2026-12-01T06:08:58Z",
+      "tags": {
+        "sequoia": {
+          "filename": "helix-db-3.8.0.sequoia.bottle.tar.gz",
+          "local_filename": "helix-db--3.8.0.sequoia.bottle.tar.gz",
+          "sha256": "cd7ef2bc64039db7b6359f387cb1c9410c4fdcefb16a32d2674517e073faf16d",
+          "tab": {
+            "homebrew_version": "7.0.18-dirty",
+            "changed_files": [],
+            "linkage_files": [],
+            "binary_relocation_files": [
+              "bin/helix"
+            ],
+            "source_modified_time": 1795692935,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "ca-certificates",
+                "version": "2026-11-05",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "2026-11-05",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "openssl@4",
+                "version": "4.1.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.1.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libssh2",
+                "version": "1.11.1",
+                "revision": 7,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.11.1_7",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "llhttp",
+                "version": "9.4.4",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "9.4.4",
+                "declared_directly": false,
+                "compatibility_version": 2
+              },
+              {
+                "full_name": "libgit2",
+                "version": "1.9.7",
+                "revision": 2,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.9.7_2",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "lz4",
+                "version": "1.11.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.11.1",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "xz",
+                "version": "5.8.4",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "5.8.4",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "zstd",
+                "version": "1.6.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.6.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "z3",
+                "version": "5.4.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "5.4.1",
+                "declared_directly": false,
+                "compatibility_version": 6
+              },
+              {
+                "full_name": "llvm",
+                "version": "23.1.6",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "23.1.6",
+                "declared_directly": false,
+                "compatibility_version": 2
+              },
+              {
+                "full_name": "pkgconf",
+                "version": "3.0.11",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "3.0.11",
+                "declared_directly": false,
+                "compatibility_version": 3
+              },
+              {
+                "full_name": "readline",
+                "version": "8.3.6",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "8.3.6",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "sqlite",
+                "version": "3.54.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "3.54.1",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "rust",
+                "version": "1.100.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.100.1",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9927869
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9928876
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/map/entry.rs",
+              "offset": 9928978
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9930373
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/thread/local.rs",
+              "offset": 9930967
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9931184
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/io/read.rs",
+              "offset": 9931659
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9932284
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/vec_deque/mod.rs",
+              "offset": 9932551
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/env.rs",
+              "offset": 9932988
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs",
+              "offset": 9933331
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9933412
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/map.rs",
+              "offset": 9933512
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9933731
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/ops/function.rs",
+              "offset": 9934778
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/str/pattern.rs",
+              "offset": 9934863
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9934947
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/slice.rs",
+              "offset": 9935975
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/str.rs",
+              "offset": 9936775
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/slice/sort/stable/quicksort.rs",
+              "offset": 9938459
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/num/wrapping.rs",
+              "offset": 9938901
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9939391
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/cell/once.rs",
+              "offset": 9940018
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/char/methods.rs",
+              "offset": 9940371
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9940587
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/ops/function.rs",
+              "offset": 9941059
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/thread/local.rs",
+              "offset": 9941656
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9942125
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9942221
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9942924
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sync/once.rs",
+              "offset": 9944691
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sync/once.rs",
+              "offset": 9946939
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9948542
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9948622
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/map.rs",
+              "offset": 9948722
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/slice.rs",
+              "offset": 9950203
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9951111
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/io/read.rs",
+              "offset": 9951324
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sys/sync/once/queue.rs",
+              "offset": 9951405
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9951615
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9954558
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs",
+              "offset": 9955506
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/slice.rs",
+              "offset": 9955587
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9955666
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/map.rs",
+              "offset": 9955766
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9955861
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9955942
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/str/mod.rs",
+              "offset": 9957368
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/borrow.rs",
+              "offset": 9957579
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/time.rs",
+              "offset": 9957914
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/time.rs",
+              "offset": 9958125
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sys/sync/once/queue.rs",
+              "offset": 9958202
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sys/sync/once/queue.rs",
+              "offset": 9958293
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/thread/lifecycle.rs",
+              "offset": 9958642
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/sync.rs",
+              "offset": 9958730
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sync/once.rs",
+              "offset": 9958808
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/slice.rs",
+              "offset": 9958889
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/time.rs",
+              "offset": 9958968
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9959045
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/thread/functions.rs",
+              "offset": 9959126
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sync/once.rs",
+              "offset": 9959601
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/borrowed_buf.rs",
+              "offset": 9962217
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9962440
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9962780
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9962876
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9963831
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs",
+              "offset": 9963915
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs",
+              "offset": 9965966
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9974568
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9976072
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/vec/mod.rs",
+              "offset": 9979518
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/time.rs",
+              "offset": 9983716
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sys/sync/once/queue.rs",
+              "offset": 9983793
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9983884
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9983980
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sys/sync/once/queue.rs",
+              "offset": 9984061
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9984152
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/map.rs",
+              "offset": 9984252
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/slice.rs",
+              "offset": 9984347
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/thread/lifecycle.rs",
+              "offset": 9984426
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/sync/once.rs",
+              "offset": 9984514
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9985004
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9985100
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/vec_deque/mod.rs",
+              "offset": 9985937
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9986249
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9986511
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9986710
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9987058
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9987479
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9988054
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9988134
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/node.rs",
+              "offset": 9988241
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/num/mod.rs",
+              "offset": 9988535
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/navigate.rs",
+              "offset": 9988810
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/collections/btree/map/entry.rs",
+              "offset": 9988910
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/string.rs",
+              "offset": 9989375
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/alloc/src/borrow.rs",
+              "offset": 9989765
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/std/src/thread/local.rs",
+              "offset": 9992509
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9992593
+            },
+            {
+              "path": "bin/helix",
+              "string": "/usr/local/Cellar/rust/1.100.1/lib/rustlib/src/rust/library/core/src/io/write.rs",
+              "offset": 9995463
+            }
+          ],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
+              "SPDXRef-Package-SPDXRef-libssh2-1.2e.11.2e.1.5f.7",
+              "SPDXRef-Package-SPDXRef-llhttp-9.2e.4.2e.4",
+              "SPDXRef-Package-SPDXRef-libgit2-1.2e.9.2e.7.5f.2",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+              "SPDXRef-Package-SPDXRef-z3-5.2e.4.2e.1",
+              "SPDXRef-Package-SPDXRef-llvm-23.2e.1.2e.6",
+              "SPDXRef-Package-SPDXRef-pkgconf-3.2e.0.2e.11",
+              "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
+              "SPDXRef-Package-SPDXRef-sqlite-3.2e.54.2e.1",
+              "SPDXRef-Package-SPDXRef-rust-1.2e.100.2e.1",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+                "name": "ca-certificates",
+                "versionInfo": "2026-11-05",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MPL-2.0",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-11-05",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
+                "name": "openssl@4",
+                "versionInfo": "4.1.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/openssl%404-4.1.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "b71a557c18e08e7936de46e9605814faee8228581d0dfdf40b0d74050a3bb559"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/openssl%404@4.1.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libssh2-1.2e.11.2e.1.5f.7",
+                "name": "libssh2",
+                "versionInfo": "1.11.1_7",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-2/libssh2-1.11.1_7.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "070b6bb87f5b2f1987997d2cb07c571e6177cc50b2eac318790227957f3a2a24"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libssh2@1.11.1_7",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-llhttp-9.2e.4.2e.4",
+                "name": "llhttp",
+                "versionInfo": "9.4.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/llhttp-9.4.4.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "ba6146bfd5a400dcfbc61741037a3f9c64c5f368cdbb1283987e2c713f6abf9a"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/llhttp@9.4.4",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libgit2-1.2e.9.2e.7.5f.2",
+                "name": "libgit2",
+                "versionInfo": "1.9.7_2",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "GPL-2.0-only WITH GCC-exception-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-2/libgit2-1.9.7_2.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "6ae8a393322765b076a5d946f44a81c4b2d3933281ac16c5b9c9235c9a00da61"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libgit2@1.9.7_2",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+                "name": "lz4",
+                "versionInfo": "1.11.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-2-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/lz4-1.11.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "61fd55fe974e1d83b53032a92715d5ccd7d7eb5dce6bb98f7b082aa51fc9a63f"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/lz4@1.11.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "name": "xz",
+                "versionInfo": "5.8.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "0BSD AND GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/xz-5.8.4.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "1fdd8b21a8500839cdb78688605ec95cd885923fecbd87c12e89ac330cdf44b8"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/xz@5.8.4",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "name": "zstd",
+                "versionInfo": "1.6.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-z3-5.2e.4.2e.1",
+                "name": "z3",
+                "versionInfo": "5.4.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/z3-5.4.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "ebb61fc1ddca597765309491aadd00d82a75afcbdf66cb125bc4e440c13d9b00"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/z3@5.4.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-llvm-23.2e.1.2e.6",
+                "name": "llvm",
+                "versionInfo": "23.1.6",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0 WITH LLVM-exception",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/llvm-23.1.6.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "44889064548ce2addee2690c6a641638703d4575d6ea96a9c819c83bc1376139"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/llvm@23.1.6",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-pkgconf-3.2e.0.2e.11",
+                "name": "pkgconf",
+                "versionInfo": "3.0.11",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "ISC",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/pkgconf-3.0.11.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "5c77e2d1fbc35b9243e8b562e5cd1fd43f0e46ffc874352e65fa7b3475d9d120"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/pkgconf@3.0.11",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
+                "name": "readline",
+                "versionInfo": "8.3.6",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "GPL-3.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/readline-8.3.6.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "63172070efacae8212b05aea606cd080383aa34dacd50b7333fa44ac3d33de46"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/readline@8.3.6",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-sqlite-3.2e.54.2e.1",
+                "name": "sqlite",
+                "versionInfo": "3.54.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "blessing",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-3/sqlite-3.54.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "46c164b4911c47b4b8a09c691146a1f863b9b5fea973c4907e179d92113d31b8"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/sqlite@3.54.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-rust-1.2e.100.2e.1",
+                "name": "rust",
+                "versionInfo": "1.100.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0 OR MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/rust-1.100.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "d01391b34aff9676f14438ee5df09375ce33f552daefb114777552454b9151c6"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/rust@1.100.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libssh2-1.2e.11.2e.1.5f.7",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-llhttp-9.2e.4.2e.4",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libgit2-1.2e.9.2e.7.5f.2",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-z3-5.2e.4.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-llvm-23.2e.1.2e.6",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-pkgconf-3.2e.0.2e.11",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-sqlite-3.2e.54.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-rust-1.2e.100.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-helix-db"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-helix-db-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/helix"
+          ],
+          "all_files": [
+            ".brew/helix-db.rb",
+            ".crates.toml",
+            ".crates2.json",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/helix",
+            "sbom.spdx.json"
+          ],
+          "installed_size": 14510516
+        }
+      }
+    }
+  }
+}
