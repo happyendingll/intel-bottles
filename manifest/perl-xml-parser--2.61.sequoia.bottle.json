@@ -1,0 +1,200 @@
+{
+  "perl-xml-parser": {
+    "formula": {
+      "name": "perl-xml-parser",
+      "pkg_version": "2.61",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/p/perl-xml-parser.rb",
+      "tap_git_path": "Formula/p/perl-xml-parser.rb",
+      "tap_git_revision": "6611eb8e20e013c03423dec1573e078d6c44bc7b",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Perl module for parsing XML documents",
+      "license": "Artistic-2.0",
+      "homepage": "https://github.com/cpan-authors/XML-Parser"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3",
+      "cellar": "any_skip_relocation",
+      "rebuild": 0,
+      "date": "2026-12-01T13:33:05Z",
+      "tags": {
+        "sequoia": {
+          "filename": "perl-xml-parser-2.61.sequoia.bottle.tar.gz",
+          "local_filename": "perl-xml-parser--2.61.sequoia.bottle.tar.gz",
+          "sha256": "a3fd01ae8e031ff272ccc18f8d80f5742f4c1d43815d71463ce6f4013c02b6d6",
+          "tab": {
+            "homebrew_version": "7.0.18-dirty",
+            "changed_files": [],
+            "linkage_files": [],
+            "binary_relocation_files": [],
+            "source_modified_time": 1795986326,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "gdbm",
+                "version": "1.26",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.26",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "perl",
+                "version": "5.44.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "5.44.0",
+                "declared_directly": true,
+                "compatibility_version": 2
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-gdbm-1.2e.26",
+              "SPDXRef-Package-SPDXRef-perl-5.2e.44.2e.0",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gdbm-1.2e.26",
+                "name": "gdbm",
+                "versionInfo": "1.26",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "GPL-3.0-or-later",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/gdbm/blobs/sha256:cd2206fce6d0ecaaa40620b3aa6e73d5b227f444c10a2e9032813a50b6f89a52",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cd2206fce6d0ecaaa40620b3aa6e73d5b227f444c10a2e9032813a50b6f89a52"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gdbm@1.26",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-perl-5.2e.44.2e.0",
+                "name": "perl",
+                "versionInfo": "5.44.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3/perl-5.44.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "76ec28aafab43db505c18ade4d12ad4338d86d445ad51632974ca3ce76f15131"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/perl@5.44.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gdbm-1.2e.26",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-perl-xml-parser"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-perl-5.2e.44.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-perl-xml-parser"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-perl-xml-parser-src"
+              }
+            ]
+          },
+          "path_exec_files": [],
+          "all_files": [
+            ".brew/perl-xml-parser.rb",
+            "Changes",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/Encodings/Japanese_Encodings.msg",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/Encodings/README",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/Expat.pm",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/LWPExternEnt.pl",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/Style/Debug.pm",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/Style/Objects.pm",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/Style/Stream.pm",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/Style/Subs.pm",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser/Style/Tree.pm",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/XML/Parser.pm",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/XML/Parser/Expat/Expat.bundle",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/big5.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/euc-kr.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/ibm866.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/iso-8859-15.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/iso-8859-2.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/iso-8859-3.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/iso-8859-4.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/iso-8859-5.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/iso-8859-7.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/iso-8859-8.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/iso-8859-9.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/koi8-r.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/windows-1250.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/windows-1251.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/windows-1252.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/windows-1255.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/x-euc-jp-jisx0221.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/x-euc-jp-unicode.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/x-sjis-cp932.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/x-sjis-jdk117.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/x-sjis-jisx0221.enc",
+            "lib/perl5/vendor_perl/5.44/darwin-thread-multi-2level/auto/share/dist/XML-Parser/x-sjis-unicode.enc",
+            "sbom.spdx.json",
+            "share/man/man3/XML::Parser.3",
+            "share/man/man3/XML::Parser::Expat.3",
+            "share/man/man3/XML::Parser::Style::Debug.3",
+            "share/man/man3/XML::Parser::Style::Objects.3",
+            "share/man/man3/XML::Parser::Style::Stream.3",
+            "share/man/man3/XML::Parser::Style::Subs.3",
+            "share/man/man3/XML::Parser::Style::Tree.3"
+          ],
+          "installed_size": 633783
+        }
+      }
+    }
+  }
+}
