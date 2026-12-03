@@ -1,0 +1,169 @@
+{
+  "tt": {
+    "formula": {
+      "name": "tt",
+      "pkg_version": "2.16.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/t/tt.rb",
+      "tap_git_path": "Formula/t/tt.rb",
+      "tap_git_revision": "198cdfce8a8f0ee5b71a05fb7bc2de1d16701ca3",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Command-line utility to manage Tarantool applications",
+      "license": "BSD-2-Clause",
+      "homepage": "https://github.com/tarantool/tt"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-03T00:37:02Z",
+      "tags": {
+        "sequoia": {
+          "filename": "tt-2.16.0.sequoia.bottle.tar.gz",
+          "local_filename": "tt--2.16.0.sequoia.bottle.tar.gz",
+          "sha256": "02b38c1b0007f4bdca4eed4c8148f5f87160e8379f1faf72d41376f662d7c639",
+          "tab": {
+            "homebrew_version": "7.0.19-dirty",
+            "changed_files": [],
+            "linkage_files": [
+              "bin/tt"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796123964,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "ca-certificates",
+                "version": "2026-11-05",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "2026-11-05",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "openssl@3",
+                "version": "3.5.10",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "3.5.10",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+              "SPDXRef-Package-SPDXRef-openssl.40.3-3.2e.5.2e.10",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+                "name": "ca-certificates",
+                "versionInfo": "2026-11-05",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MPL-2.0",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-11-05",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.3-3.2e.5.2e.10",
+                "name": "openssl@3",
+                "versionInfo": "3.5.10",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/openssl%403-3.5.10.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "aefa11bee8cf6b23d622efdcf7fd99c45935a89f4f5d8d0f13a3d8fd20bc9cbd"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/openssl%403@3.5.10",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-tt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.3-3.2e.5.2e.10",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-tt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-tt-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/tt"
+          ],
+          "all_files": [
+            ".bottle/etc/tarantool/tt.yaml",
+            ".brew/tt.rb",
+            "CHANGELOG.md",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/tt",
+            "sbom.spdx.json",
+            "share/bash-completion/completions/tt",
+            "share/fish/vendor_completions.d/tt.fish",
+            "share/zsh/site-functions/_tt"
+          ],
+          "installed_size": 33573956
+        }
+      }
+    }
+  }
+}

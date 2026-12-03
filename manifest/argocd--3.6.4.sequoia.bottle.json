@@ -1,0 +1,92 @@
+{
+  "argocd": {
+    "formula": {
+      "name": "argocd",
+      "pkg_version": "3.6.4",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/a/argocd.rb",
+      "tap_git_path": "Formula/a/argocd.rb",
+      "tap_git_revision": "198cdfce8a8f0ee5b71a05fb7bc2de1d16701ca3",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "GitOps Continuous Delivery for Kubernetes",
+      "license": "Apache-2.0",
+      "homepage": "https://argoproj.github.io/cd/"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7",
+      "cellar": "any_skip_relocation",
+      "rebuild": 0,
+      "date": "2026-12-02T23:09:47Z",
+      "tags": {
+        "sequoia": {
+          "filename": "argocd-3.6.4.sequoia.bottle.tar.gz",
+          "local_filename": "argocd--3.6.4.sequoia.bottle.tar.gz",
+          "sha256": "9ca8bffd10cdcc0dea295b3f8b638dd4f6650f8414d1bde56cec84c57f996d6c",
+          "tab": {
+            "homebrew_version": "7.0.19-dirty",
+            "changed_files": [],
+            "linkage_files": [],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796164468,
+            "compiler": "clang",
+            "runtime_dependencies": [],
+            "source": {
+              "scm_revision": "79451a971995f2e3d61cb6dd222755f78c172afd"
+            },
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-argocd-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/argocd"
+          ],
+          "all_files": [
+            ".brew/argocd.rb",
+            "CHANGELOG.md",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/argocd",
+            "etc/bash_completion.d/argocd",
+            "sbom.spdx.json",
+            "share/fish/vendor_completions.d/argocd.fish",
+            "share/zsh/site-functions/_argocd"
+          ],
+          "installed_size": 316322798
+        }
+      }
+    }
+  }
+}
