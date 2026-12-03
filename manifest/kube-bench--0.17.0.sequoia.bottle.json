@@ -1,0 +1,95 @@
+{
+  "kube-bench": {
+    "formula": {
+      "name": "kube-bench",
+      "pkg_version": "0.17.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/k/kube-bench.rb",
+      "tap_git_path": "Formula/k/kube-bench.rb",
+      "tap_git_revision": "108debb5e66a8502fd012865cd58c029e67bddf4",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Checks Kubernetes deployment against security best practices (CIS Benchmark)",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/aquasecurity/kube-bench"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3",
+      "cellar": "any_skip_relocation",
+      "rebuild": 0,
+      "date": "2026-12-03T02:06:19Z",
+      "tags": {
+        "sequoia": {
+          "filename": "kube-bench-0.17.0.sequoia.bottle.tar.gz",
+          "local_filename": "kube-bench--0.17.0.sequoia.bottle.tar.gz",
+          "sha256": "2881f8c9f34291bbb9e752a5c2a568d87501586f14e321bca7ff6fc49dadbdeb",
+          "tab": {
+            "homebrew_version": "7.0.19-dirty",
+            "changed_files": [
+              "etc/bash_completion.d/kube-bench",
+              "share/fish/vendor_completions.d/kube-bench.fish",
+              "share/pwsh/completions/_kube-bench.ps1",
+              "share/zsh/site-functions/_kube-bench"
+            ],
+            "linkage_files": [],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796039774,
+            "compiler": "clang",
+            "runtime_dependencies": [],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-kube-bench-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/kube-bench"
+          ],
+          "all_files": [
+            ".brew/kube-bench.rb",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "NOTICE",
+            "README.md",
+            "bin/kube-bench",
+            "etc/bash_completion.d/kube-bench",
+            "sbom.spdx.json",
+            "share/fish/vendor_completions.d/kube-bench.fish",
+            "share/pwsh/completions/_kube-bench.ps1",
+            "share/zsh/site-functions/_kube-bench"
+          ],
+          "installed_size": 57365096
+        }
+      }
+    }
+  }
+}

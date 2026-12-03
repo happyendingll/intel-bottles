@@ -1,0 +1,261 @@
+{
+  "jellyfish": {
+    "formula": {
+      "name": "jellyfish",
+      "pkg_version": "2.3.1",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/j/jellyfish.rb",
+      "tap_git_path": "Formula/j/jellyfish.rb",
+      "tap_git_revision": "108debb5e66a8502fd012865cd58c029e67bddf4",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Fast, memory-efficient counting of DNA k-mers",
+      "license": "BSD-3-Clause OR GPL-3.0-or-later",
+      "homepage": "https://github.com/gmarcais/Jellyfish"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-03T02:05:44Z",
+      "tags": {
+        "sequoia": {
+          "filename": "jellyfish-2.3.1.sequoia.bottle.tar.gz",
+          "local_filename": "jellyfish--2.3.1.sequoia.bottle.tar.gz",
+          "sha256": "a71a4931646e42445503ecee0ff2636f5f9a1f065b5a07ee5e2059a1d59fb907",
+          "tab": {
+            "homebrew_version": "7.0.19-dirty",
+            "changed_files": [
+              "lib/pkgconfig/jellyfish-2.0.pc"
+            ],
+            "linkage_files": [
+              "bin/jellyfish",
+              "lib/libjellyfish-2.0.2.dylib"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1701917495,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "libdeflate",
+                "version": "1.27",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.27",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "xz",
+                "version": "5.8.4",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "5.8.4",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "htslib",
+                "version": "1.25",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.25",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-libdeflate-1.2e.27",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+              "SPDXRef-Package-SPDXRef-htslib-1.2e.25",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libdeflate-1.2e.27",
+                "name": "libdeflate",
+                "versionInfo": "1.27",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libdeflate-1.27.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "b2cf0e51d2f032b1e4b7a243f2ca0a792f5c04af4f434f17804890962951b2f7"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libdeflate@1.27",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "name": "xz",
+                "versionInfo": "5.8.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "0BSD AND GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/xz-5.8.4.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "1fdd8b21a8500839cdb78688605ec95cd885923fecbd87c12e89ac330cdf44b8"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/xz@5.8.4",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-htslib-1.2e.25",
+                "name": "htslib",
+                "versionInfo": "1.25",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT AND BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/htslib-1.25.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "735e8ed00ca013dd61d58d97518fb71556ceb8a8b47155e8510d75e06d109b6b"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/htslib@1.25",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libdeflate-1.2e.27",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-jellyfish"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-jellyfish"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-htslib-1.2e.25",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-jellyfish"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-jellyfish-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/jellyfish"
+          ],
+          "all_files": [
+            ".brew/jellyfish.rb",
+            "INSTALL_RECEIPT.json",
+            "LICENSE-BSD-3-Clause",
+            "LICENSE-GPL-3.0",
+            "README",
+            "bin/jellyfish",
+            "include/jellyfish-2.3.1/jellyfish/allocators_mmap.hpp",
+            "include/jellyfish-2.3.1/jellyfish/atomic_bits_array.hpp",
+            "include/jellyfish-2.3.1/jellyfish/atomic_field.hpp",
+            "include/jellyfish-2.3.1/jellyfish/atomic_gcc.hpp",
+            "include/jellyfish-2.3.1/jellyfish/backtrace.hpp",
+            "include/jellyfish-2.3.1/jellyfish/binary_dumper.hpp",
+            "include/jellyfish-2.3.1/jellyfish/bloom_common.hpp",
+            "include/jellyfish-2.3.1/jellyfish/bloom_counter2.hpp",
+            "include/jellyfish-2.3.1/jellyfish/bloom_filter.hpp",
+            "include/jellyfish-2.3.1/jellyfish/circular_buffer.hpp",
+            "include/jellyfish-2.3.1/jellyfish/compare_and_swap.hpp",
+            "include/jellyfish-2.3.1/jellyfish/cooperative_pool.hpp",
+            "include/jellyfish-2.3.1/jellyfish/cooperative_pool2.hpp",
+            "include/jellyfish-2.3.1/jellyfish/cpp_array.hpp",
+            "include/jellyfish-2.3.1/jellyfish/divisor.hpp",
+            "include/jellyfish-2.3.1/jellyfish/dumper.hpp",
+            "include/jellyfish-2.3.1/jellyfish/err.hpp",
+            "include/jellyfish-2.3.1/jellyfish/file_header.hpp",
+            "include/jellyfish-2.3.1/jellyfish/generator_manager.hpp",
+            "include/jellyfish-2.3.1/jellyfish/generic_file_header.hpp",
+            "include/jellyfish-2.3.1/jellyfish/hash_counter.hpp",
+            "include/jellyfish-2.3.1/jellyfish/int128.hpp",
+            "include/jellyfish-2.3.1/jellyfish/jellyfish.hpp",
+            "include/jellyfish-2.3.1/jellyfish/json.h",
+            "include/jellyfish-2.3.1/jellyfish/large_hash_array.hpp",
+            "include/jellyfish-2.3.1/jellyfish/large_hash_iterator.hpp",
+            "include/jellyfish-2.3.1/jellyfish/locks_pthread.hpp",
+            "include/jellyfish-2.3.1/jellyfish/mapped_file.hpp",
+            "include/jellyfish-2.3.1/jellyfish/mer_dna.hpp",
+            "include/jellyfish-2.3.1/jellyfish/mer_dna_bloom_counter.hpp",
+            "include/jellyfish-2.3.1/jellyfish/mer_heap.hpp",
+            "include/jellyfish-2.3.1/jellyfish/mer_iterator.hpp",
+            "include/jellyfish-2.3.1/jellyfish/mer_overlap_sequence_parser.hpp",
+            "include/jellyfish-2.3.1/jellyfish/mer_qual_iterator.hpp",
+            "include/jellyfish-2.3.1/jellyfish/misc.hpp",
+            "include/jellyfish-2.3.1/jellyfish/offsets_key_value.hpp",
+            "include/jellyfish-2.3.1/jellyfish/parser_common.hpp",
+            "include/jellyfish-2.3.1/jellyfish/rectangular_binary_matrix.hpp",
+            "include/jellyfish-2.3.1/jellyfish/sam_format.hpp",
+            "include/jellyfish-2.3.1/jellyfish/simple_circular_buffer.hpp",
+            "include/jellyfish-2.3.1/jellyfish/sorted_dumper.hpp",
+            "include/jellyfish-2.3.1/jellyfish/stdio_filebuf.hpp",
+            "include/jellyfish-2.3.1/jellyfish/storage.hpp",
+            "include/jellyfish-2.3.1/jellyfish/stream_iterator.hpp",
+            "include/jellyfish-2.3.1/jellyfish/stream_manager.hpp",
+            "include/jellyfish-2.3.1/jellyfish/text_dumper.hpp",
+            "include/jellyfish-2.3.1/jellyfish/thread_exec.hpp",
+            "include/jellyfish-2.3.1/jellyfish/time.hpp",
+            "include/jellyfish-2.3.1/jellyfish/token_ring.hpp",
+            "include/jellyfish-2.3.1/jellyfish/whole_sequence_parser.hpp",
+            "lib/libjellyfish-2.0.2.dylib",
+            "lib/libjellyfish-2.0.a",
+            "lib/libjellyfish-2.0.dylib",
+            "lib/pkgconfig/jellyfish-2.0.pc",
+            "sbom.spdx.json",
+            "share/man/man1/jellyfish.1"
+          ],
+          "installed_size": 1146423
+        }
+      }
+    }
+  }
+}
