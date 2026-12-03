@@ -2,27 +2,27 @@
   "hledger": {
     "formula": {
       "name": "hledger",
-      "pkg_version": "1.52.4",
+      "pkg_version": "2.0",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/h/hledger.rb",
       "tap_git_path": "Formula/h/hledger.rb",
-      "tap_git_revision": "ac4f863aa2e18294591221fbbae699617ae97bd2",
+      "tap_git_revision": "fcac39ab377d5fd19fcdf0892b2705fec056f6d9",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Easy plain text accounting with command-line, terminal and web UIs",
       "license": "GPL-3.0-or-later",
       "homepage": "https://hledger.org/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-1",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-09-14T06:11:34Z",
+      "date": "2026-12-03T11:03:59Z",
       "tags": {
         "sequoia": {
-          "filename": "hledger-1.52.4.sequoia.bottle.tar.gz",
-          "local_filename": "hledger--1.52.4.sequoia.bottle.tar.gz",
-          "sha256": "59440d46d59681d9889574d1e19b8cb25df957a54f3148e5422e5197031be658",
+          "filename": "hledger-2.0.sequoia.bottle.tar.gz",
+          "local_filename": "hledger--2.0.sequoia.bottle.tar.gz",
+          "sha256": "f47360a0f5e059cb93cf73a79992c824d014c2fab0dab8c28ee83b31e7aeba34",
           "tab": {
-            "homebrew_version": "7.0.1",
+            "homebrew_version": "7.0.19-dirty",
             "changed_files": [],
             "linkage_files": [
               "bin/hledger",
@@ -30,7 +30,7 @@
               "bin/hledger-web"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1789080705,
+            "source_modified_time": 1796173313,
             "compiler": "clang",
             "runtime_dependencies": [
               {
@@ -44,10 +44,10 @@
               },
               {
                 "full_name": "libyaml",
-                "version": "0.2.5",
+                "version": "0.2.7",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "0.2.5",
+                "pkg_version": "0.2.7",
                 "declared_directly": true,
                 "compatibility_version": 1
               }
@@ -65,12 +65,13 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
-              "SPDXRef-Package-SPDXRef-gmp-6.3.0",
+              "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+              "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
               "SPDXRef-Compiler"
             ],
             "packages": [
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-gmp-6.3.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
                 "name": "gmp",
                 "versionInfo": "6.3.0",
                 "filesAnalyzed": false,
@@ -93,6 +94,29 @@
                 ]
               },
               {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+                "name": "libyaml",
+                "versionInfo": "0.2.7",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libyaml-0.2.7.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "521e308fce2a2613ca09f58a4407e86063a42277c480b84fe3ae28270cb5ca69"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libyaml@0.2.7",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
                 "SPDXID": "SPDXRef-Compiler",
                 "name": "clang",
                 "versionInfo": "16.4",
@@ -107,7 +131,12 @@
             ],
             "relationships": [
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.3.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-hledger"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-hledger"
               },
@@ -141,7 +170,7 @@
             "share/man/man1/hledger-web.1.gz",
             "share/man/man1/hledger.1.gz"
           ],
-          "installed_size": 65951177
+          "installed_size": 90043724
         }
       }
     }
