@@ -1,0 +1,106 @@
+{
+  "shaderc": {
+    "formula": {
+      "name": "shaderc",
+      "pkg_version": "2026.5",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/s/shaderc.rb",
+      "tap_git_path": "Formula/s/shaderc.rb",
+      "tap_git_revision": "0718716f7e83bd13878287c3c37d523e96c8ba1c",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Collection of tools, libraries, and tests for Vulkan shader compilation",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/google/shaderc"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-05T00:07:09Z",
+      "tags": {
+        "sequoia": {
+          "filename": "shaderc-2026.5.sequoia.bottle.tar.gz",
+          "local_filename": "shaderc--2026.5.sequoia.bottle.tar.gz",
+          "sha256": "d937b59d2b363aef347d6112cbda7154688cf7cdf65e086710d23b88b5b4e797",
+          "tab": {
+            "homebrew_version": "7.0.19-dirty",
+            "changed_files": [
+              "lib/pkgconfig/shaderc.pc",
+              "lib/pkgconfig/shaderc_combined.pc",
+              "lib/pkgconfig/shaderc_static.pc"
+            ],
+            "linkage_files": [
+              "lib/libshaderc_shared.1.dylib"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796272415,
+            "compiler": "clang",
+            "runtime_dependencies": [],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-shaderc-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/glslc"
+          ],
+          "all_files": [
+            ".brew/shaderc.rb",
+            "AUTHORS",
+            "CHANGES",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/glslc",
+            "include/shaderc/env.h",
+            "include/shaderc/shaderc.h",
+            "include/shaderc/shaderc.hpp",
+            "include/shaderc/status.h",
+            "include/shaderc/visibility.h",
+            "lib/libshaderc.a",
+            "lib/libshaderc_combined.a",
+            "lib/libshaderc_shared.1.dylib",
+            "lib/libshaderc_shared.dylib",
+            "lib/pkgconfig/shaderc.pc",
+            "lib/pkgconfig/shaderc_combined.pc",
+            "lib/pkgconfig/shaderc_static.pc",
+            "license-checker.cfg",
+            "sbom.spdx.json"
+          ],
+          "installed_size": 32911719
+        }
+      }
+    }
+  }
+}
