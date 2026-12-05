@@ -2,41 +2,41 @@
   "titus": {
     "formula": {
       "name": "titus",
-      "pkg_version": "1.3.0",
+      "pkg_version": "1.3.1",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/t/titus.rb",
       "tap_git_path": "Formula/t/titus.rb",
-      "tap_git_revision": "c10e2192c3a9dd838a983f034033205b07ece5f3",
+      "tap_git_revision": "1974595c0aa94c12465c6a1e5458904479e63949",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "High-performance secrets scanner",
       "license": "Apache-2.0",
       "homepage": "https://github.com/praetorian-inc/titus"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-11-04T01:24:11Z",
+      "date": "2026-12-05T00:52:28Z",
       "tags": {
         "sequoia": {
-          "filename": "titus-1.3.0.sequoia.bottle.tar.gz",
-          "local_filename": "titus--1.3.0.sequoia.bottle.tar.gz",
-          "sha256": "28aea5ca3269fb05cb419879711b86905f6a82ec652d45b65d234a467a7a19cb",
+          "filename": "titus-1.3.1.sequoia.bottle.tar.gz",
+          "local_filename": "titus--1.3.1.sequoia.bottle.tar.gz",
+          "sha256": "03403ac04c51c4d7a517f932ab1e3ae071c3161ee7d839d47432e4e138a414ba",
           "tab": {
-            "homebrew_version": "7.0.12",
+            "homebrew_version": "7.0.19-dirty",
             "changed_files": [],
             "linkage_files": [
               "bin/titus"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1793643676,
+            "source_modified_time": 1796318812,
             "compiler": "clang",
             "runtime_dependencies": [
               {
                 "full_name": "vectorscan",
-                "version": "5.4.13",
+                "version": "5.4.14",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.4.13",
+                "pkg_version": "5.4.14",
                 "declared_directly": true,
                 "compatibility_version": 1
               }
@@ -54,9 +54,33 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-vectorscan-5.2e.4.2e.14",
               "SPDXRef-Compiler"
             ],
             "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-vectorscan-5.2e.4.2e.14",
+                "name": "vectorscan",
+                "versionInfo": "5.4.14",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/vectorscan-5.4.14.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cec74fe9e5b0525ccc09b39457d45cf9e9ab5f91510a5fe5a38b17c8650471b9"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/vectorscan@5.4.14",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
               {
                 "SPDXID": "SPDXRef-Compiler",
                 "name": "clang",
@@ -71,6 +95,11 @@
               }
             ],
             "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-vectorscan-5.2e.4.2e.14",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-titus"
+              },
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
@@ -94,7 +123,7 @@
             "share/pwsh/completions/_titus.ps1",
             "share/zsh/site-functions/_titus"
           ],
-          "installed_size": 57057183
+          "installed_size": 57073605
         }
       }
     }

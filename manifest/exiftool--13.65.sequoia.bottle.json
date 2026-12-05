@@ -2,27 +2,27 @@
   "exiftool": {
     "formula": {
       "name": "exiftool",
-      "pkg_version": "13.55_1",
+      "pkg_version": "13.65",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/e/exiftool.rb",
       "tap_git_path": "Formula/e/exiftool.rb",
-      "tap_git_revision": "2593eeb8de60aa5c746f2cdbf72ba6f617ac8aed",
+      "tap_git_revision": "1974595c0aa94c12465c6a1e5458904479e63949",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Perl lib for reading and writing EXIF metadata",
       "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
       "homepage": "https://exiftool.org"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-10-23T11:13:55Z",
+      "date": "2026-12-05T00:21:40Z",
       "tags": {
         "sequoia": {
-          "filename": "exiftool-13.55_1.sequoia.bottle.tar.gz",
-          "local_filename": "exiftool--13.55_1.sequoia.bottle.tar.gz",
-          "sha256": "f55387d076465f3505ed1b9dcbd28cc6fd692823dbfd1b491300303f53af3620",
+          "filename": "exiftool-13.65.sequoia.bottle.tar.gz",
+          "local_filename": "exiftool--13.65.sequoia.bottle.tar.gz",
+          "sha256": "52f509d6c9cda34bb2a588815da20669c4f3f4fdca23b09fe4b401984c8d26e2",
           "tab": {
-            "homebrew_version": "7.0.10",
+            "homebrew_version": "7.0.19-dirty",
             "changed_files": [
               "bin/exiftool",
               "libexec/bin/bro-perl",
@@ -38,7 +38,7 @@
               "libexec/lib/perl5/darwin-thread-multi-2level/auto/IO/Compress/Brotli/Brotli.bundle"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1775591691,
+            "source_modified_time": 1796330751,
             "compiler": "clang",
             "runtime_dependencies": [
               {
@@ -52,10 +52,10 @@
               },
               {
                 "full_name": "xz",
-                "version": "5.8.4",
+                "version": "5.8.5",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.8.4",
+                "pkg_version": "5.8.5",
                 "declared_directly": true,
                 "compatibility_version": 1
               }
@@ -74,7 +74,7 @@
           "sbom": {
             "documentDescribes": [
               "SPDXRef-Package-SPDXRef-brotli-1.2e.2.2e.1",
-              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
               "SPDXRef-Compiler"
             ],
             "packages": [
@@ -102,24 +102,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "name": "xz",
-                "versionInfo": "5.8.4",
+                "versionInfo": "5.8.5",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "0BSD AND GPL-2.0-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/xz-5.8.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "1fdd8b21a8500839cdb78688605ec95cd885923fecbd87c12e89ac330cdf44b8"
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/xz@5.8.4",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
                     "referenceType": "purl"
                   }
                 ]
@@ -144,7 +144,7 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-exiftool"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-exiftool"
               },
@@ -250,6 +250,7 @@
             "libexec/lib/perl5/Image/ExifTool/GIMP.pm",
             "libexec/lib/perl5/Image/ExifTool/GM.pm",
             "libexec/lib/perl5/Image/ExifTool/GPS.pm",
+            "libexec/lib/perl5/Image/ExifTool/Garmin.pm",
             "libexec/lib/perl5/Image/ExifTool/GeoTiff.pm",
             "libexec/lib/perl5/Image/ExifTool/Geolocation.dat",
             "libexec/lib/perl5/Image/ExifTool/Geolocation.pm",
@@ -317,6 +318,7 @@
             "libexec/lib/perl5/Image/ExifTool/MakerNotes.pm",
             "libexec/lib/perl5/Image/ExifTool/Matroska.pm",
             "libexec/lib/perl5/Image/ExifTool/Microsoft.pm",
+            "libexec/lib/perl5/Image/ExifTool/Mini.pm",
             "libexec/lib/perl5/Image/ExifTool/Minolta.pm",
             "libexec/lib/perl5/Image/ExifTool/MinoltaRaw.pm",
             "libexec/lib/perl5/Image/ExifTool/Motorola.pm",
@@ -388,6 +390,7 @@
             "libexec/lib/perl5/Image/ExifTool/Unknown.pm",
             "libexec/lib/perl5/Image/ExifTool/VCard.pm",
             "libexec/lib/perl5/Image/ExifTool/Validate.pm",
+            "libexec/lib/perl5/Image/ExifTool/Vivo.pm",
             "libexec/lib/perl5/Image/ExifTool/Vorbis.pm",
             "libexec/lib/perl5/Image/ExifTool/WPG.pm",
             "libexec/lib/perl5/Image/ExifTool/WTV.pm",
@@ -477,6 +480,7 @@
             "libexec/man/man3/Image::ExifTool::GIMP.3pm",
             "libexec/man/man3/Image::ExifTool::GM.3pm",
             "libexec/man/man3/Image::ExifTool::GPS.3pm",
+            "libexec/man/man3/Image::ExifTool::Garmin.3pm",
             "libexec/man/man3/Image::ExifTool::GeoTiff.3pm",
             "libexec/man/man3/Image::ExifTool::Geolocation.3pm",
             "libexec/man/man3/Image::ExifTool::Geotag.3pm",
@@ -543,6 +547,7 @@
             "libexec/man/man3/Image::ExifTool::MakerNotes.3pm",
             "libexec/man/man3/Image::ExifTool::Matroska.3pm",
             "libexec/man/man3/Image::ExifTool::Microsoft.3pm",
+            "libexec/man/man3/Image::ExifTool::Mini.3pm",
             "libexec/man/man3/Image::ExifTool::Minolta.3pm",
             "libexec/man/man3/Image::ExifTool::MinoltaRaw.3pm",
             "libexec/man/man3/Image::ExifTool::Motorola.3pm",
@@ -613,6 +618,7 @@
             "libexec/man/man3/Image::ExifTool::Unknown.3pm",
             "libexec/man/man3/Image::ExifTool::VCard.3pm",
             "libexec/man/man3/Image::ExifTool::Validate.3pm",
+            "libexec/man/man3/Image::ExifTool::Vivo.3pm",
             "libexec/man/man3/Image::ExifTool::Vorbis.3pm",
             "libexec/man/man3/Image::ExifTool::WPG.3pm",
             "libexec/man/man3/Image::ExifTool::WTV.3pm",
@@ -682,6 +688,7 @@
             "share/doc/exiftool/TagNames/GIMP.html",
             "share/doc/exiftool/TagNames/GM.html",
             "share/doc/exiftool/TagNames/GPS.html",
+            "share/doc/exiftool/TagNames/Garmin.html",
             "share/doc/exiftool/TagNames/GeoTiff.html",
             "share/doc/exiftool/TagNames/GoPro.html",
             "share/doc/exiftool/TagNames/Google.html",
@@ -722,6 +729,7 @@
             "share/doc/exiftool/TagNames/MacOS.html",
             "share/doc/exiftool/TagNames/Matroska.html",
             "share/doc/exiftool/TagNames/Microsoft.html",
+            "share/doc/exiftool/TagNames/Mini.html",
             "share/doc/exiftool/TagNames/Minolta.html",
             "share/doc/exiftool/TagNames/MinoltaRaw.html",
             "share/doc/exiftool/TagNames/Motorola.html",
@@ -783,6 +791,7 @@
             "share/doc/exiftool/TagNames/Trailer.html",
             "share/doc/exiftool/TagNames/Unknown.html",
             "share/doc/exiftool/TagNames/VCard.html",
+            "share/doc/exiftool/TagNames/Vivo.html",
             "share/doc/exiftool/TagNames/Vorbis.html",
             "share/doc/exiftool/TagNames/WPG.html",
             "share/doc/exiftool/TagNames/WTV.html",
@@ -877,6 +886,7 @@
             "share/man/man3/Image::ExifTool::GIMP.3pm",
             "share/man/man3/Image::ExifTool::GM.3pm",
             "share/man/man3/Image::ExifTool::GPS.3pm",
+            "share/man/man3/Image::ExifTool::Garmin.3pm",
             "share/man/man3/Image::ExifTool::GeoTiff.3pm",
             "share/man/man3/Image::ExifTool::Geolocation.3pm",
             "share/man/man3/Image::ExifTool::Geotag.3pm",
@@ -943,6 +953,7 @@
             "share/man/man3/Image::ExifTool::MakerNotes.3pm",
             "share/man/man3/Image::ExifTool::Matroska.3pm",
             "share/man/man3/Image::ExifTool::Microsoft.3pm",
+            "share/man/man3/Image::ExifTool::Mini.3pm",
             "share/man/man3/Image::ExifTool::Minolta.3pm",
             "share/man/man3/Image::ExifTool::MinoltaRaw.3pm",
             "share/man/man3/Image::ExifTool::Motorola.3pm",
@@ -1013,6 +1024,7 @@
             "share/man/man3/Image::ExifTool::Unknown.3pm",
             "share/man/man3/Image::ExifTool::VCard.3pm",
             "share/man/man3/Image::ExifTool::Validate.3pm",
+            "share/man/man3/Image::ExifTool::Vivo.3pm",
             "share/man/man3/Image::ExifTool::Vorbis.3pm",
             "share/man/man3/Image::ExifTool::WPG.3pm",
             "share/man/man3/Image::ExifTool::WTV.3pm",
@@ -1036,7 +1048,7 @@
             "share/man/man3/Image::ExifTool::ZISRAW.3pm",
             "share/man/man3/Image::ExifTool::iWork.3pm"
           ],
-          "installed_size": 36333643
+          "installed_size": 37841793
         }
       }
     }
