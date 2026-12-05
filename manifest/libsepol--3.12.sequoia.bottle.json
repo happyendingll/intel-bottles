@@ -1,0 +1,158 @@
+{
+  "libsepol": {
+    "formula": {
+      "name": "libsepol",
+      "pkg_version": "3.12",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/lib/libsepol.rb",
+      "tap_git_path": "Formula/lib/libsepol.rb",
+      "tap_git_revision": "7a11c6c0cd7df8d0beb4a9e07b39f455ec1498c9",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "SELinux binary policy manipulation library",
+      "license": "LGPL-2.1-or-later",
+      "homepage": "https://github.com/SELinuxProject/selinux"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-05T08:10:40Z",
+      "tags": {
+        "sequoia": {
+          "filename": "libsepol-3.12.sequoia.bottle.tar.gz",
+          "local_filename": "libsepol--3.12.sequoia.bottle.tar.gz",
+          "sha256": "3ca9881aae5c98ab24afce6c9b7df4a1d139ccab1370a6a0a29b489e12034159",
+          "tab": {
+            "homebrew_version": "7.0.19-dirty",
+            "changed_files": [
+              "lib/pkgconfig/libsepol.pc"
+            ],
+            "linkage_files": [
+              "bin/chkcon",
+              "bin/sepol_check_access",
+              "bin/sepol_compute_av",
+              "bin/sepol_compute_member",
+              "bin/sepol_compute_relabel",
+              "bin/sepol_validate_transition",
+              "lib/libsepol.2.dylib"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796233141,
+            "compiler": "clang",
+            "runtime_dependencies": [],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-libsepol-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/sepol_validate_transition",
+            "bin/sepol_compute_member",
+            "bin/sepol_compute_av",
+            "bin/sepol_check_access",
+            "bin/chkcon",
+            "bin/sepol_compute_relabel"
+          ],
+          "all_files": [
+            ".brew/libsepol.rb",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "bin/chkcon",
+            "bin/sepol_check_access",
+            "bin/sepol_compute_av",
+            "bin/sepol_compute_member",
+            "bin/sepol_compute_relabel",
+            "bin/sepol_validate_transition",
+            "include/sepol/boolean_record.h",
+            "include/sepol/booleans.h",
+            "include/sepol/cil/cil.h",
+            "include/sepol/context.h",
+            "include/sepol/context_record.h",
+            "include/sepol/debug.h",
+            "include/sepol/errcodes.h",
+            "include/sepol/handle.h",
+            "include/sepol/ibendport_record.h",
+            "include/sepol/ibendports.h",
+            "include/sepol/ibpkey_record.h",
+            "include/sepol/ibpkeys.h",
+            "include/sepol/iface_record.h",
+            "include/sepol/interfaces.h",
+            "include/sepol/kernel_to_cil.h",
+            "include/sepol/kernel_to_conf.h",
+            "include/sepol/module.h",
+            "include/sepol/module_to_cil.h",
+            "include/sepol/node_record.h",
+            "include/sepol/nodes.h",
+            "include/sepol/policydb/avrule_block.h",
+            "include/sepol/policydb/avtab.h",
+            "include/sepol/policydb/conditional.h",
+            "include/sepol/policydb/constraint.h",
+            "include/sepol/policydb/context.h",
+            "include/sepol/policydb/dtpath.h",
+            "include/sepol/policydb/ebitmap.h",
+            "include/sepol/policydb/expand.h",
+            "include/sepol/policydb/flask_types.h",
+            "include/sepol/policydb/hashtab.h",
+            "include/sepol/policydb/hierarchy.h",
+            "include/sepol/policydb/link.h",
+            "include/sepol/policydb/mls_types.h",
+            "include/sepol/policydb/module.h",
+            "include/sepol/policydb/polcaps.h",
+            "include/sepol/policydb/policydb.h",
+            "include/sepol/policydb/services.h",
+            "include/sepol/policydb/sidtab.h",
+            "include/sepol/policydb/symtab.h",
+            "include/sepol/policydb/util.h",
+            "include/sepol/policydb.h",
+            "include/sepol/port_record.h",
+            "include/sepol/ports.h",
+            "include/sepol/sepol.h",
+            "include/sepol/user_record.h",
+            "include/sepol/users.h",
+            "lib/libsepol.2.dylib",
+            "lib/libsepol.a",
+            "lib/libsepol.dylib",
+            "lib/pkgconfig/libsepol.pc",
+            "sbom.spdx.json",
+            "share/man/man3/sepol_check_context.3",
+            "share/man/man8/chkcon.8",
+            "share/man/man8/genpolbools.8",
+            "share/man/man8/genpolusers.8"
+          ],
+          "installed_size": 2019506
+        }
+      }
+    }
+  }
+}
