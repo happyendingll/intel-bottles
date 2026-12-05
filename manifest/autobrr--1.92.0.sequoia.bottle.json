@@ -1,32 +1,35 @@
 {
-  "edgevpn": {
+  "autobrr": {
     "formula": {
-      "name": "edgevpn",
-      "pkg_version": "0.37.3",
-      "path": "Library/Taps/homebrew/homebrew-core/Formula/e/edgevpn.rb",
-      "tap_git_path": "Formula/e/edgevpn.rb",
-      "tap_git_revision": "198cdfce8a8f0ee5b71a05fb7bc2de1d16701ca3",
+      "name": "autobrr",
+      "pkg_version": "1.92.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/a/autobrr.rb",
+      "tap_git_path": "Formula/a/autobrr.rb",
+      "tap_git_revision": "e805a245a117643bd1e6da4a58d67f65489c0935",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
-      "desc": "Immutable, decentralized, statically built p2p VPN",
-      "license": "Apache-2.0",
-      "homepage": "https://mudler.github.io/edgevpn"
+      "desc": "Modern, easy to use download automation for torrents and usenet",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://autobrr.com/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
       "cellar": "any_skip_relocation",
       "rebuild": 0,
-      "date": "2026-12-02T23:16:21Z",
+      "date": "2026-12-05T07:06:25Z",
       "tags": {
         "sequoia": {
-          "filename": "edgevpn-0.37.3.sequoia.bottle.tar.gz",
-          "local_filename": "edgevpn--0.37.3.sequoia.bottle.tar.gz",
-          "sha256": "a7a28016929e9b3dc9633d6235735288835ada9effaaef375e2772b0d406b085",
+          "filename": "autobrr-1.92.0.sequoia.bottle.tar.gz",
+          "local_filename": "autobrr--1.92.0.sequoia.bottle.tar.gz",
+          "sha256": "6751d2ddbb4b9de2c0a040830f3019ef1b33797aad926cd2eee406f630b5cf0d",
           "tab": {
             "homebrew_version": "7.0.19-dirty",
-            "changed_files": [],
+            "changed_files": [
+              "sh.brew.autobrr.plist",
+              "sh.brew.autobrr.service"
+            ],
             "linkage_files": [],
             "binary_relocation_files": [],
-            "source_modified_time": 1796140785,
+            "source_modified_time": 1796330438,
             "compiler": "clang",
             "runtime_dependencies": [],
             "arch": "x86_64",
@@ -62,22 +65,26 @@
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
-                "relatedSpdxElement": "SPDXRef-Archive-edgevpn-src"
+                "relatedSpdxElement": "SPDXRef-Archive-autobrr-src"
               }
             ]
           },
           "path_exec_files": [
-            "bin/edgevpn"
+            "bin/autobrrctl",
+            "bin/autobrr"
           ],
           "all_files": [
-            ".brew/edgevpn.rb",
+            ".brew/autobrr.rb",
             "INSTALL_RECEIPT.json",
             "LICENSE",
             "README.md",
-            "bin/edgevpn",
-            "sbom.spdx.json"
+            "bin/autobrr",
+            "bin/autobrrctl",
+            "sbom.spdx.json",
+            "sh.brew.autobrr.plist",
+            "sh.brew.autobrr.service"
           ],
-          "installed_size": 37215617
+          "installed_size": 65038715
         }
       }
     }
