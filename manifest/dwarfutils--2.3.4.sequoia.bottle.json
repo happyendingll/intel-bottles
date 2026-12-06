@@ -1,0 +1,149 @@
+{
+  "dwarfutils": {
+    "formula": {
+      "name": "dwarfutils",
+      "pkg_version": "2.3.4",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/d/dwarfutils.rb",
+      "tap_git_path": "Formula/d/dwarfutils.rb",
+      "tap_git_revision": "33cb9e5da01e914485a036a81a614536dc9cc566",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Dump and produce DWARF debug information in ELF objects",
+      "license": "BSD-2-Clause AND LGPL-2.1-or-later AND GPL-2.0-or-later",
+      "homepage": "https://www.prevanders.net/dwarf.html"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "cellar": "/usr/local/Cellar",
+      "rebuild": 0,
+      "date": "2026-12-05T22:57:17Z",
+      "tags": {
+        "sequoia": {
+          "filename": "dwarfutils-2.3.4.sequoia.bottle.tar.gz",
+          "local_filename": "dwarfutils--2.3.4.sequoia.bottle.tar.gz",
+          "sha256": "b8b5cd8a7d47fba04545f0ebea606aa0638583f27d75f26e61025f799381bd91",
+          "tab": {
+            "homebrew_version": "7.0.19-dirty",
+            "changed_files": [
+              "lib/pkgconfig/libdwarf.pc"
+            ],
+            "linkage_files": [
+              "bin/dwarfdump",
+              "lib/libdwarf.2.dylib"
+            ],
+            "binary_relocation_files": [
+              "bin/dwarfdump"
+            ],
+            "source_modified_time": 1796412445,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "zstd",
+                "version": "1.6.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.6.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [
+            {
+              "path": "bin/dwarfdump",
+              "string": "/usr/local/Cellar/dwarfutils/2.3.4/share/dwarfdump/dwarfdump.conf",
+              "offset": 225983
+            }
+          ],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "name": "zstd",
+                "versionInfo": "1.6.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-dwarfutils"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-dwarfutils-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/dwarfdump"
+          ],
+          "all_files": [
+            ".brew/dwarfutils.rb",
+            "AUTHORS",
+            "COPYING",
+            "ChangeLog",
+            "INSTALL_RECEIPT.json",
+            "NEWS",
+            "README",
+            "README.md",
+            "bin/dwarfdump",
+            "include/libdwarf-2/dwarf.h",
+            "include/libdwarf-2/libdwarf.h",
+            "lib/libdwarf.2.dylib",
+            "lib/libdwarf.a",
+            "lib/libdwarf.dylib",
+            "lib/pkgconfig/libdwarf.pc",
+            "sbom.spdx.json",
+            "share/dwarfdump/dwarfdump.conf",
+            "share/man/man1/dwarfdump.1"
+          ],
+          "installed_size": 4190623
+        }
+      }
+    }
+  }
+}
