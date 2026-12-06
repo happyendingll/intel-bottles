@@ -1,0 +1,213 @@
+{
+  "gmp-ecm": {
+    "formula": {
+      "name": "gmp-ecm",
+      "pkg_version": "7.0.7_1",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/g/gmp-ecm.rb",
+      "tap_git_path": "Formula/g/gmp-ecm.rb",
+      "tap_git_revision": "739951294898c6507aa93fbd65389a8ac1baca09",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Elliptic Curve Method for integer factorization",
+      "license": "GPL-3.0-or-later AND LGPL-3.0-or-later",
+      "homepage": "https://gitlab.inria.fr/zimmerma/ecm"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-06T08:41:20Z",
+      "tags": {
+        "sequoia": {
+          "filename": "gmp-ecm-7.0.7_1.sequoia.bottle.tar.gz",
+          "local_filename": "gmp-ecm--7.0.7_1.sequoia.bottle.tar.gz",
+          "sha256": "5d49425e1bba21030cfadc804835879c2ef91f2f1ee7badb1d5525e6b231ef95",
+          "tab": {
+            "homebrew_version": "7.0.19-dirty",
+            "changed_files": [],
+            "linkage_files": [
+              "bin/ecm",
+              "lib/libecm.1.dylib"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1779178030,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "gmp",
+                "version": "6.3.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "6.3.0",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "primesieve",
+                "version": "13.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "13.0",
+                "declared_directly": true,
+                "compatibility_version": 2
+              },
+              {
+                "full_name": "libomp",
+                "version": "23.1.7",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "23.1.7",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+              "SPDXRef-Package-SPDXRef-primesieve-13.2e.0",
+              "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.7",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+                "name": "gmp",
+                "versionInfo": "6.3.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/gmp-6.3.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "7e41871db2870f22ca46d68c902d6b4858f2c079dea3fcf588fc3b6f9ce9110c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gmp@6.3.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-primesieve-13.2e.0",
+                "name": "primesieve",
+                "versionInfo": "13.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-2-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/primesieve-13.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "577da985e0bff1869390948b262f3543f03fad4981303492fc2b9962bf464aa9"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/primesieve@13.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.7",
+                "name": "libomp",
+                "versionInfo": "23.1.7",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libomp-23.1.7.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "4abb283248b44c19e30b8c2ffdbe0da092bf6c2c11d2d3114bac3ff826f72554"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libomp@23.1.7",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-gmp-ecm"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-primesieve-13.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-gmp-ecm"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.7",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-gmp-ecm"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-gmp-ecm-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/ecm"
+          ],
+          "all_files": [
+            ".brew/gmp-ecm.rb",
+            "AUTHORS",
+            "COPYING",
+            "COPYING.LIB",
+            "ChangeLog",
+            "INSTALL_RECEIPT.json",
+            "NEWS",
+            "README",
+            "TODO",
+            "bin/ecm",
+            "include/ecm.h",
+            "lib/libecm.1.dylib",
+            "lib/libecm.a",
+            "lib/libecm.dylib",
+            "sbom.spdx.json",
+            "share/man/man1/ecm.1"
+          ],
+          "installed_size": 1566935
+        }
+      }
+    }
+  }
+}
