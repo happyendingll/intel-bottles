@@ -2,27 +2,27 @@
   "azure-storage-common-cpp": {
     "formula": {
       "name": "azure-storage-common-cpp",
-      "pkg_version": "12.15.0_1",
+      "pkg_version": "12.15.0_2",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/a/azure-storage-common-cpp.rb",
       "tap_git_path": "Formula/a/azure-storage-common-cpp.rb",
-      "tap_git_revision": "30132921b450f85e7a425c14be8d59c998782f7d",
+      "tap_git_revision": "2f9edd84d37720d62b8061e22fc14b50490a7873",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Provides common Azure Storage-related abstractions for Azure SDK",
       "license": "MIT",
       "homepage": "https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-common"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-2",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-10-11T20:53:53Z",
+      "date": "2026-12-06T02:38:56Z",
       "tags": {
         "sequoia": {
-          "filename": "azure-storage-common-cpp-12.15.0_1.sequoia.bottle.tar.gz",
-          "local_filename": "azure-storage-common-cpp--12.15.0_1.sequoia.bottle.tar.gz",
-          "sha256": "ea96bf390f4c2044ba0a38b437f926bf293d427426ba9549a6424ccbf27c7e00",
+          "filename": "azure-storage-common-cpp-12.15.0_2.sequoia.bottle.tar.gz",
+          "local_filename": "azure-storage-common-cpp--12.15.0_2.sequoia.bottle.tar.gz",
+          "sha256": "f5bc7844e2ce7b161aeaa864fbcbfdd2eaef782394b3b8ce1348bc45fd352652",
           "tab": {
-            "homebrew_version": "7.0.9",
+            "homebrew_version": "7.0.19-dirty",
             "changed_files": [],
             "linkage_files": [
               "lib/libazure-storage-common.12.15.0.dylib"
@@ -33,29 +33,30 @@
             "runtime_dependencies": [
               {
                 "full_name": "ca-certificates",
-                "version": "2026-09-25",
+                "version": "2026-12-03",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "2026-09-25",
+                "pkg_version": "2026-12-03",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
               {
                 "full_name": "openssl@4",
-                "version": "4.0.3",
+                "version": "4.1.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "4.0.3",
-                "declared_directly": true
+                "pkg_version": "4.1.1",
+                "declared_directly": true,
+                "compatibility_version": 1
               },
               {
                 "full_name": "azure-core-cpp",
-                "version": "1.16.4",
-                "revision": 1,
+                "version": "1.16.5",
+                "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.16.4_1",
+                "pkg_version": "1.16.5",
                 "declared_directly": true,
-                "compatibility_version": 2
+                "compatibility_version": 3
               }
             ],
             "arch": "x86_64",
@@ -71,77 +72,77 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
-              "SPDXRef-Package-SPDXRef-ca-certificates-2026-09-25",
-              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.0.2e.3",
-              "SPDXRef-Package-SPDXRef-azure-core-cpp-1.2e.16.2e.4.5f.1",
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+              "SPDXRef-Package-SPDXRef-azure-core-cpp-1.2e.16.2e.5",
               "SPDXRef-Compiler"
             ],
             "packages": [
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-09-25",
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
                 "name": "ca-certificates",
-                "versionInfo": "2026-09-25",
+                "versionInfo": "2026-12-03",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MPL-2.0",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:81804ad8a70a7a8d2a0a964d106765ff88716b310decaeffb4b4895a3252186a",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "81804ad8a70a7a8d2a0a964d106765ff88716b310decaeffb4b4895a3252186a"
+                    "checksumValue": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/ca-certificates@2026-09-25",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-12-03",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.0.2e.3",
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
                 "name": "openssl@4",
-                "versionInfo": "4.0.3",
+                "versionInfo": "4.1.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/openssl%404-4.0.3.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/openssl%404-4.1.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "10a582b518d61c9f6c16e4090277f6aa8b2a6222b38b6c855041213a47fb1b82"
+                    "checksumValue": "2eded3884ef898a1de716c2ac1a75ef2e4c9f0b474097dd74c76d6b4613e10b0"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/openssl%404@4.0.3",
+                    "referenceLocator": "pkg:brew/openssl%404@4.1.1",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-azure-core-cpp-1.2e.16.2e.4.5f.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-azure-core-cpp-1.2e.16.2e.5",
                 "name": "azure-core-cpp",
-                "versionInfo": "1.16.4_1",
+                "versionInfo": "1.16.5",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3/azure-core-cpp-1.16.4_1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/azure-core-cpp-1.16.5.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "51d96e4be5a88ad4a4c6b64007ed742f16b21b158ad07cf8b4781adaa502b56a"
+                    "checksumValue": "0bd6ea362edd4a23a933443b731841a48161ea355d36924a1afa887e08fc46de"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/azure-core-cpp@1.16.4_1",
+                    "referenceLocator": "pkg:brew/azure-core-cpp@1.16.5",
                     "referenceType": "purl"
                   }
                 ]
@@ -161,17 +162,17 @@
             ],
             "relationships": [
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-09-25",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-azure-storage-common-cpp"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.0.2e.3",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-azure-storage-common-cpp"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-azure-core-cpp-1.2e.16.2e.4.5f.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-azure-core-cpp-1.2e.16.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-azure-storage-common-cpp"
               },
@@ -221,7 +222,7 @@
             "share/azure-storage-common-cpp/azure-storage-common-cppTargets.cmake",
             "share/azure-storage-common-cpp/copyright"
           ],
-          "installed_size": 382012
+          "installed_size": 382139
         }
       }
     }
