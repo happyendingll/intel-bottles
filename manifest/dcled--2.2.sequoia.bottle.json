@@ -1,0 +1,108 @@
+{
+  "dcled": {
+    "formula": {
+      "name": "dcled",
+      "pkg_version": "2.2",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/d/dcled.rb",
+      "tap_git_path": "Formula/d/dcled.rb",
+      "tap_git_revision": "d10435bf9450771cd8a904b72c2ad3a6d98edd6f",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Linux driver for dream cheeky USB message board",
+      "license": "LicenseRef-Homebrew-cannot-represent",
+      "homepage": "https://www.jeffrika.com/~malakai/dcled/index.html"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3",
+      "cellar": "/usr/local/Cellar",
+      "rebuild": 0,
+      "date": "2026-12-08T10:09:48Z",
+      "tags": {
+        "sequoia": {
+          "filename": "dcled-2.2.sequoia.bottle.tar.gz",
+          "local_filename": "dcled--2.2.sequoia.bottle.tar.gz",
+          "sha256": "f8e88d1f0f9d648a72404938b268ebdfd7d578df14732338a55b7ffa24bb920c",
+          "tab": {
+            "homebrew_version": "7.0.20-dirty",
+            "changed_files": [
+              "README"
+            ],
+            "linkage_files": [
+              "bin/dcled"
+            ],
+            "binary_relocation_files": [
+              "bin/dcled"
+            ],
+            "source_modified_time": 1391912658,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "libusb",
+                "version": "1.0.30",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.0.30",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [
+            {
+              "path": "bin/dcled",
+              "string": "/usr/local/share/dcled",
+              "offset": 19272
+            }
+          ],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-dcled-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/dcled"
+          ],
+          "all_files": [
+            ".brew/dcled.rb",
+            "INSTALL_RECEIPT.json",
+            "README",
+            "bin/dcled",
+            "sbom.spdx.json",
+            "share/dcled/sga.dlf",
+            "share/dcled/small_inv.dlf"
+          ],
+          "installed_size": 70184
+        }
+      }
+    }
+  }
+}
