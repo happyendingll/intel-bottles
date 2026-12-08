@@ -2,10 +2,10 @@
   "letta-code": {
     "formula": {
       "name": "letta-code",
-      "pkg_version": "0.34.90",
+      "pkg_version": "0.34.93",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/l/letta-code.rb",
       "tap_git_path": "Formula/l/letta-code.rb",
-      "tap_git_revision": "0702f6619fbd00b6009ea5f16a8da0e199af6a96",
+      "tap_git_revision": "594bcf8187a5144ddc73e8333bc78d65de598d16",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Memory-first coding agent",
       "license": "Apache-2.0",
@@ -15,15 +15,16 @@
       "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
       "cellar": "/usr/local/Cellar",
       "rebuild": 0,
-      "date": "2026-12-07T06:05:53Z",
+      "date": "2026-12-08T09:50:27Z",
       "tags": {
         "sequoia": {
-          "filename": "letta-code-0.34.90.sequoia.bottle.tar.gz",
-          "local_filename": "letta-code--0.34.90.sequoia.bottle.tar.gz",
-          "sha256": "4294dcf16373e5b8d0ea57d5d525c8f73a65f3ed3cda69866521b125df9e8eef",
+          "filename": "letta-code-0.34.93.sequoia.bottle.tar.gz",
+          "local_filename": "letta-code--0.34.93.sequoia.bottle.tar.gz",
+          "sha256": "85fee61c11239b654f311fe4151b27408eca9ba8a366346e3208032e314dc43b",
           "tab": {
-            "homebrew_version": "7.0.19-dirty",
+            "homebrew_version": "7.0.20-dirty",
             "changed_files": [
+              "libexec/lib/node_modules/@letta-ai/letta-code/dist/letta.js",
               "libexec/lib/node_modules/@letta-ai/letta-code/letta.js",
               "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@anthropic-ai/sdk/bin/cli",
               "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@earendil-works/pi-ai/dist/cli.d.ts",
@@ -50,6 +51,7 @@
               "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/semver/bin/semver.js",
               "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/which/bin/node-which",
               "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-bundled-skill-scripts.js",
+              "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-code-comments.js",
               "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-exported-functions.js",
               "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-filename-casing.js",
               "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-layer-boundaries.js",
@@ -1002,19 +1004,19 @@
               },
               {
                 "full_name": "libgcrypt",
-                "version": "1.12.4",
+                "version": "1.12.5",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.12.4",
+                "pkg_version": "1.12.5",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
               {
                 "full_name": "libksba",
-                "version": "1.9.1",
+                "version": "1.9.2",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.9.1",
+                "pkg_version": "1.9.2",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -1122,7 +1124,7 @@
           "binary_relocation_diagnostics": [
             {
               "path": "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/node-pty/build/Release/spawn-helper",
-              "string": "/usr/local/Cellar/letta-code/0.34.90/libexec/lib/node_modules/@letta-ai/letta-code/node_modules/node-pty/build/../src/unix/",
+              "string": "/usr/local/Cellar/letta-code/0.34.93/libexec/lib/node_modules/@letta-ai/letta-code/node_modules/node-pty/build/../src/unix/",
               "offset": 12920
             }
           ],
@@ -1204,8 +1206,8 @@
               "SPDXRef-Package-SPDXRef-p11-kit-0.2e.26.2e.6",
               "SPDXRef-Package-SPDXRef-gnutls-3.2e.8.2e.14",
               "SPDXRef-Package-SPDXRef-libgpg-error-1.2e.62",
-              "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.4",
-              "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.1",
+              "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.5",
+              "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.2",
               "SPDXRef-Package-SPDXRef-gnupg-2.2e.5.2e.24.5f.1",
               "SPDXRef-Package-SPDXRef-gpgme-2.2e.3.2e.1",
               "SPDXRef-Package-SPDXRef-gpgmepp-2.2e.2.2e.0",
@@ -2965,47 +2967,47 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.5",
                 "name": "libgcrypt",
-                "versionInfo": "1.12.4",
+                "versionInfo": "1.12.5",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "LGPL-2.1-or-later AND GPL-2.0-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-1/libgcrypt-1.12.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/libgcrypt-1.12.5.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "5f792fbf2ed9926dca457f3cc8144e3cd46588ac3653daf82d80ffbbb8bd35e4"
+                    "checksumValue": "c2b9ec48b361c708c64067ea65ec8a665db21afb54dba50155251f5ece437bcc"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/libgcrypt@1.12.4",
+                    "referenceLocator": "pkg:brew/libgcrypt@1.12.5",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.2",
                 "name": "libksba",
-                "versionInfo": "1.9.1",
+                "versionInfo": "1.9.2",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "LGPL-3.0-or-later OR GPL-2.0-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/libksba-1.9.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/libksba-1.9.2.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "362b5f64ef2e375ab67733424d1e823f9399ad9803ecbb22cee82e1a3c33f3da"
+                    "checksumValue": "715d2a6c0ab3ac49c5285157173e08b11cf5e495d32de52ec108bf6daa9d2a0a"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/libksba@1.9.1",
+                    "referenceLocator": "pkg:brew/libksba@1.9.2",
                     "referenceType": "purl"
                   }
                 ]
@@ -3566,12 +3568,12 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-letta-code"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-letta-code"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.2",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-letta-code"
               },
@@ -3647,6 +3649,7 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/ask-user-question.js.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/channels-telegram.js",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/channels-telegram.js.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/letta.js",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/mcp-client.js",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/mcp-client.js.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/mcp-oauth.js",
@@ -3861,6 +3864,8 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/client.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/cloud-tools.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/cloud-tools.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/cloud-url.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/cloud-url.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/conversation-enqueue.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/conversation-enqueue.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/conversations.d.ts",
@@ -3879,6 +3884,12 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-originator-resolver.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-subprocess-broker.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-subprocess-broker.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-subprocess-catalog.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-subprocess-catalog.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-subprocess-client.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-subprocess-client.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-tool-names.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/mcp-tool-names.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/memfs-git-proxy.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/memfs-git-proxy.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/backend/api/metadata.d.ts",
@@ -4117,8 +4128,6 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/cli/subcommands/mcp-local-servers.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/cli/subcommands/mcp-search.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/cli/subcommands/mcp-search.d.ts.map",
-            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/cli/subcommands/mcp-tool-names.d.ts",
-            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/cli/subcommands/mcp-tool-names.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/cli/subcommands/mcp.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/cli/subcommands/mcp.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/constants.d.ts",
@@ -4211,6 +4220,8 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/mcp-oauth-identity.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/mcp-oauth-public.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/mcp-oauth-public.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/mcp-oauth-storage.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/mcp-oauth-storage.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/mcp-oauth.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/mcp-oauth.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/mcp-runtime.d.ts",
@@ -4441,6 +4452,10 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server-client.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server-payloads.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server-payloads.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server-requests.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server-requests.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server-transport.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server-transport.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-app-server.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/codex-model-catalog.d.ts",
@@ -4487,10 +4502,14 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/external-skill-workspaces.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/external-tool-call.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/external-tool-call.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/external-turn.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/external-turn.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/foreground-sleep.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/foreground-sleep.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/fork-prompt.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/fork-prompt.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/format-task-launch.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/format-task-launch.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/github-pull-request-cloud.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/github-pull-request-cloud.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/github-pull-request-diff.d.ts",
@@ -4565,6 +4584,8 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/remote-connect-retry.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/remote-external-coding-agent.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/remote-external-coding-agent.d.ts.map",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/remote-external-startup-errors.d.ts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/remote-external-startup-errors.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/remote-external-worker-computer.d.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/remote-external-worker-computer.d.ts.map",
             "libexec/lib/node_modules/@letta-ai/letta-code/dist/types/tools/impl/remote-follow-up-retry.d.ts",
@@ -15234,14 +15255,14 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/core/package.json",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/LICENSE",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/README.md",
-            "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/engine-compile-TjXc5OC8.d.mts",
+            "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/engine-compile-BZUZV_Ti.d.mts",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/engine-compile.d.mts",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/engine-compile.mjs",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/engine-raw.d.mts",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/engine-raw.mjs",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/index.d.mts",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/index.mjs",
-            "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/string-CFc1qfdw.mjs",
+            "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/dist/scanner-DWRCr2Rx.mjs",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/node_modules/@shikijs/types/LICENSE",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/node_modules/@shikijs/types/README.md",
             "libexec/lib/node_modules/@letta-ai/letta-code/node_modules/@shikijs/engine-javascript/node_modules/@shikijs/types/dist/index.d.mts",
@@ -34304,11 +34325,8 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/agent-watch/verify-pr-identity.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/agent-watch/verify-pr-identity.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/build-pypi.py",
-            "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/agent-watch.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/agent-watch.ts",
-            "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/aggregate-results.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/aggregate-results.ts",
-            "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/analysis.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/analysis.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/evidence.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/evidence.ts",
@@ -34324,6 +34342,7 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/update-tracker.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/builtin-skills-watch/update-tracker.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-bundled-skill-scripts.js",
+            "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-code-comments.js",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-exported-functions.js",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-filename-casing.js",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/check-layer-boundaries.js",
@@ -34338,9 +34357,7 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/agent-watch.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/docs-snapshot.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/docs-snapshot.ts",
-            "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/fixtures/historical-replays.json",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/github.ts",
-            "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/release-analysis.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/release-analysis.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/release-source.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/release-source.ts",
@@ -34356,7 +34373,6 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/update-tracker.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/claude-watch/update-tracker.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/codex-watch/agent-watch.ts",
-            "libexec/lib/node_modules/@letta-ai/letta-code/scripts/codex-watch/diff-models-json.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/codex-watch/diff-models-json.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/codex-watch/github.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/codex-watch/release-analysis.test.ts",
@@ -34379,7 +34395,6 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/mod-learning/learn-mod.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/pi-ai-watch/agent-watch.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/pi-ai-watch/github.ts",
-            "libexec/lib/node_modules/@letta-ai/letta-code/scripts/pi-ai-watch/release-analysis.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/pi-ai-watch/release-analysis.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/pi-ai-watch/tracker.test.ts",
             "libexec/lib/node_modules/@letta-ai/letta-code/scripts/pi-ai-watch/tracker.ts",
@@ -34482,7 +34497,7 @@
             "libexec/lib/node_modules/@letta-ai/letta-code/vendor/ink-text-input/build/index.js",
             "sbom.spdx.json"
           ],
-          "installed_size": 255868073
+          "installed_size": 255933940
         }
       }
     }
