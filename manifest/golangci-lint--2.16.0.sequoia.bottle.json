@@ -1,0 +1,132 @@
+{
+  "golangci-lint": {
+    "formula": {
+      "name": "golangci-lint",
+      "pkg_version": "2.16.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/g/golangci-lint.rb",
+      "tap_git_path": "Formula/g/golangci-lint.rb",
+      "tap_git_revision": "5db962f73e3608a9a8b34eb3efb3bfff4df735f7",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Fast linters runner for Go",
+      "license": "GPL-3.0-only",
+      "homepage": "https://golangci-lint.run/"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "cellar": "any_skip_relocation",
+      "rebuild": 0,
+      "date": "2026-12-10T07:29:55Z",
+      "tags": {
+        "sequoia": {
+          "filename": "golangci-lint-2.16.0.sequoia.bottle.tar.gz",
+          "local_filename": "golangci-lint--2.16.0.sequoia.bottle.tar.gz",
+          "sha256": "1cb60d382facebd0deae364d0c1d8865d9728ad4cad9198719113726d1a0c372",
+          "tab": {
+            "homebrew_version": "7.0.20-dirty",
+            "changed_files": [],
+            "linkage_files": [],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796817904,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "go",
+                "version": "1.27.5",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.27.5",
+                "declared_directly": true,
+                "compatibility_version": 15
+              }
+            ],
+            "source": {
+              "scm_revision": "4142a21e995c290ebc506d2009f7d12be660f01d"
+            },
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-go-1.2e.27.2e.5",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-go-1.2e.27.2e.5",
+                "name": "go",
+                "versionInfo": "1.27.5",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/go-1.27.5.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "b6f0a9e4534065258b9dac10cc83ccd65f62768462b51e0d138e05dddc4cb587"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/go@1.27.5",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-go-1.2e.27.2e.5",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-golangci-lint"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-golangci-lint-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/golangci-lint"
+          ],
+          "all_files": [
+            ".brew/golangci-lint.rb",
+            "CHANGELOG.md",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/golangci-lint",
+            "etc/bash_completion.d/golangci-lint",
+            "sbom.spdx.json",
+            "share/fish/vendor_completions.d/golangci-lint.fish",
+            "share/pwsh/completions/_golangci-lint.ps1",
+            "share/zsh/site-functions/_golangci-lint"
+          ],
+          "installed_size": 47452551
+        }
+      }
+    }
+  }
+}

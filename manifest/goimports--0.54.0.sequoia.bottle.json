@@ -1,0 +1,124 @@
+{
+  "goimports": {
+    "formula": {
+      "name": "goimports",
+      "pkg_version": "0.54.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/g/goimports.rb",
+      "tap_git_path": "Formula/g/goimports.rb",
+      "tap_git_revision": "5db962f73e3608a9a8b34eb3efb3bfff4df735f7",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Go formatter that additionally inserts import statements",
+      "license": "BSD-3-Clause",
+      "homepage": "https://pkg.go.dev/golang.org/x/tools/cmd/goimports"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "cellar": "any_skip_relocation",
+      "rebuild": 0,
+      "date": "2026-12-10T07:26:02Z",
+      "tags": {
+        "sequoia": {
+          "filename": "goimports-0.54.0.sequoia.bottle.tar.gz",
+          "local_filename": "goimports--0.54.0.sequoia.bottle.tar.gz",
+          "sha256": "d316a4acd2a7f83a01ddbac5fc4bf0eff7d699253d0b33a22910f1df9979b167",
+          "tab": {
+            "homebrew_version": "7.0.20-dirty",
+            "changed_files": [],
+            "linkage_files": [],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796858547,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "go",
+                "version": "1.27.5",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.27.5",
+                "declared_directly": true,
+                "compatibility_version": 15
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-go-1.2e.27.2e.5",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-go-1.2e.27.2e.5",
+                "name": "go",
+                "versionInfo": "1.27.5",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/go-1.27.5.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "b6f0a9e4534065258b9dac10cc83ccd65f62768462b51e0d138e05dddc4cb587"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/go@1.27.5",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-go-1.2e.27.2e.5",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-goimports"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-goimports-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/goimports"
+          ],
+          "all_files": [
+            ".brew/goimports.rb",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/goimports",
+            "sbom.spdx.json"
+          ],
+          "installed_size": 6620748
+        }
+      }
+    }
+  }
+}
