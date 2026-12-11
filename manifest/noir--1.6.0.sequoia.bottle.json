@@ -1,0 +1,253 @@
+{
+  "noir": {
+    "formula": {
+      "name": "noir",
+      "pkg_version": "1.6.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/n/noir.rb",
+      "tap_git_path": "Formula/n/noir.rb",
+      "tap_git_revision": "7579b5ede2db37eb5f9268b332602aa7164f951c",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Attack surface detector that identifies endpoints by static analysis",
+      "license": "MIT",
+      "homepage": "https://owasp.org/www-project-noir/"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-11T14:30:57Z",
+      "tags": {
+        "sequoia": {
+          "filename": "noir-1.6.0.sequoia.bottle.tar.gz",
+          "local_filename": "noir--1.6.0.sequoia.bottle.tar.gz",
+          "sha256": "4d9dca958c71ee6933639bcce17cab729f4ab07944189a7defcb28f414208d6d",
+          "tab": {
+            "homebrew_version": "7.0.21-dirty",
+            "changed_files": [],
+            "linkage_files": [
+              "bin/noir"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796912644,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "bdw-gc",
+                "version": "8.2.12",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "8.2.12",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libyaml",
+                "version": "0.2.7",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "0.2.7",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "ca-certificates",
+                "version": "2026-12-03",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "2026-12-03",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "openssl@4",
+                "version": "4.1.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.1.1",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "pcre2",
+                "version": "10.49",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "10.49",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.7",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+              "SPDXRef-Package-SPDXRef-pcre2-10.2e.49",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+                "name": "libyaml",
+                "versionInfo": "0.2.7",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libyaml-0.2.7.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "521e308fce2a2613ca09f58a4407e86063a42277c480b84fe3ae28270cb5ca69"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libyaml@0.2.7",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "name": "ca-certificates",
+                "versionInfo": "2026-12-03",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MPL-2.0",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-12-03",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+                "name": "openssl@4",
+                "versionInfo": "4.1.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/openssl%404-4.1.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2eded3884ef898a1de716c2ac1a75ef2e4c9f0b474097dd74c76d6b4613e10b0"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/openssl%404@4.1.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-pcre2-10.2e.49",
+                "name": "pcre2",
+                "versionInfo": "10.49",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/pcre2-10.49.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "a15c4625444924cb9c0c52dc427dfc576a8433855527a2fb1a6be2bff6751567"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/pcre2@10.49",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-noir"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-noir"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-noir"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-pcre2-10.2e.49",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-noir"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-noir-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/noir"
+          ],
+          "all_files": [
+            ".brew/noir.rb",
+            "CHANGELOG.md",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/noir",
+            "etc/bash_completion.d/noir",
+            "sbom.spdx.json",
+            "share/fish/vendor_completions.d/noir.fish",
+            "share/zsh/site-functions/_noir"
+          ],
+          "installed_size": 56101799
+        }
+      }
+    }
+  }
+}
