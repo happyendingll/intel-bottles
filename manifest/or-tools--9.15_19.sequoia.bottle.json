@@ -2,10 +2,10 @@
   "or-tools": {
     "formula": {
       "name": "or-tools",
-      "pkg_version": "9.15_18",
+      "pkg_version": "9.15_19",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/o/or-tools.rb",
       "tap_git_path": "Formula/o/or-tools.rb",
-      "tap_git_revision": "1747b89707124568adcb564c35b137384b59b731",
+      "tap_git_revision": "d53acd8de015b60912542f0c8669a401ca44e849",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Google's Operations Research tools",
       "license": "Apache-2.0",
@@ -15,14 +15,14 @@
       "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-12-04T02:22:33Z",
+      "date": "2026-12-13T18:20:22Z",
       "tags": {
         "sequoia": {
-          "filename": "or-tools-9.15_18.sequoia.bottle.tar.gz",
-          "local_filename": "or-tools--9.15_18.sequoia.bottle.tar.gz",
-          "sha256": "b040a633d533ebee16bcbfafa9221c730ea3ead6f15ba7904a41700f7f92c6fc",
+          "filename": "or-tools-9.15_19.sequoia.bottle.tar.gz",
+          "local_filename": "or-tools--9.15_19.sequoia.bottle.tar.gz",
+          "sha256": "5d1b48b99170faf0aee0239dd2e6bd6b7ff13b18b6b98b93467a151182cc8e4b",
           "tab": {
-            "homebrew_version": "7.0.19-dirty",
+            "homebrew_version": "7.0.21-dirty",
             "changed_files": [],
             "linkage_files": [
               "bin/fzn-cp-sat",
@@ -40,7 +40,7 @@
                 "full_name": "abseil",
                 "version": "20260817.0",
                 "revision": 0,
-                "bottle_rebuild": 1,
+                "bottle_rebuild": 0,
                 "pkg_version": "20260817.0",
                 "declared_directly": true,
                 "compatibility_version": 3
@@ -92,10 +92,10 @@
               },
               {
                 "full_name": "xz",
-                "version": "5.8.4",
+                "version": "5.8.5",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.8.4",
+                "pkg_version": "5.8.5",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -200,19 +200,19 @@
               },
               {
                 "full_name": "protobuf",
-                "version": "36.2",
+                "version": "37.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "36.2",
+                "pkg_version": "37.0",
                 "declared_directly": true,
-                "compatibility_version": 7
+                "compatibility_version": 8
               },
               {
                 "full_name": "re2",
-                "version": "2025-11-05",
-                "revision": 2,
+                "version": "2026-12-08",
+                "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "2025-11-05_2",
+                "pkg_version": "2026-12-08",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
@@ -292,7 +292,7 @@
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -302,18 +302,20 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
               "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
               "SPDXRef-Package-SPDXRef-isl-0.2e.28",
               "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
               "SPDXRef-Package-SPDXRef-libmpc-1.2e.4.2e.1",
               "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
-              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
               "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
               "SPDXRef-Package-SPDXRef-gcc-16.2e.2.2e.0",
               "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.7",
               "SPDXRef-Package-SPDXRef-eigen-5.2e.0.2e.1",
               "SPDXRef-Package-SPDXRef-highs-1.2e.16.2e.1",
-              "SPDXRef-Package-SPDXRef-protobuf-36.2e.2",
+              "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
+              "SPDXRef-Package-SPDXRef-re2-2026-12-08",
               "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
               "SPDXRef-Package-SPDXRef-boost-1.2e.92.2e.0.5f.1",
               "SPDXRef-Package-SPDXRef-ampl-asl-1.2e.0.2e.2",
@@ -325,6 +327,29 @@
               "SPDXRef-Compiler"
             ],
             "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
+                "name": "abseil",
+                "versionInfo": "20260817.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/abseil-20260817.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "c64c4b7ee9da698a54dbbc427c4bda17d1bdbbd13020789db9585e9283d69dec"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/abseil@20260817.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
               {
                 "SPDXID": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
                 "name": "gmp",
@@ -441,24 +466,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "name": "xz",
-                "versionInfo": "5.8.4",
+                "versionInfo": "5.8.5",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "0BSD AND GPL-2.0-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/xz-5.8.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "1fdd8b21a8500839cdb78688605ec95cd885923fecbd87c12e89ac330cdf44b8"
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/xz@5.8.4",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
                     "referenceType": "purl"
                   }
                 ]
@@ -579,24 +604,47 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-protobuf-36.2e.2",
+                "SPDXID": "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
                 "name": "protobuf",
-                "versionInfo": "36.2",
+                "versionInfo": "37.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-3-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/protobuf-36.2.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/protobuf-37.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "23c1b997672d8c907b7493086a0a785b885dcaf68851cd6d2a1e96d9f116314a"
+                    "checksumValue": "84685bd1408a89801bee0624920d595318f646748fbd12e2e33b84723faf1b7a"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/protobuf@36.2",
+                    "referenceLocator": "pkg:brew/protobuf@37.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-re2-2026-12-08",
+                "name": "re2",
+                "versionInfo": "2026-12-08",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3/re2-2026-12-08.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "476783287552c1f329d33d7219932220f29ecb5c3dfca8d74cec5f85d4bfd2f1"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/re2@2026-12-08",
                     "referenceType": "purl"
                   }
                 ]
@@ -800,6 +848,11 @@
             ],
             "relationships": [
               {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-or-tools"
+              },
+              {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-or-tools"
@@ -825,7 +878,7 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-or-tools"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-or-tools"
               },
@@ -855,7 +908,12 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-or-tools"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-protobuf-36.2e.2",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-or-tools"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-re2-2026-12-08",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-or-tools"
               },
@@ -1649,7 +1707,7 @@
             "share/or-tools/simple_routing_program.cc",
             "share/or-tools/simple_sat_program.cc"
           ],
-          "installed_size": 38117416
+          "installed_size": 37908498
         }
       }
     }
