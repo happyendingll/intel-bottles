@@ -2,27 +2,27 @@
   "pytorch": {
     "formula": {
       "name": "pytorch",
-      "pkg_version": "2.15.0",
+      "pkg_version": "2.15.0_1",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/p/pytorch.rb",
       "tap_git_path": "Formula/p/pytorch.rb",
-      "tap_git_revision": "f292b30bc3541fe6cce8ae5e852c91816fa3d399",
+      "tap_git_revision": "c38bd6dc4840c244f46d59cc74acc5671b6df027",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Tensors and dynamic neural networks",
       "license": "BSD-3-Clause",
       "homepage": "https://pytorch.org/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-11-01T00:28:59Z",
+      "date": "2026-12-13T23:45:31Z",
       "tags": {
         "sequoia": {
-          "filename": "pytorch-2.15.0.sequoia.bottle.tar.gz",
-          "local_filename": "pytorch--2.15.0.sequoia.bottle.tar.gz",
-          "sha256": "33ed024163cf6a385c34496f4435ce4d9681b9d446e1c995528ddfef58c3e3d0",
+          "filename": "pytorch-2.15.0_1.sequoia.bottle.tar.gz",
+          "local_filename": "pytorch--2.15.0_1.sequoia.bottle.tar.gz",
+          "sha256": "763a4caa89f354f5ab6ae7750f444cf6899c79dd0cac8030fcf40c2c2af2a50a",
           "tab": {
-            "homebrew_version": "7.0.11",
+            "homebrew_version": "7.0.21-dirty",
             "changed_files": [
               "libexec/bin/isympy",
               "libexec/bin/scikit-build",
@@ -49,7 +49,7 @@
                 "full_name": "abseil",
                 "version": "20260817.0",
                 "revision": 0,
-                "bottle_rebuild": 1,
+                "bottle_rebuild": 0,
                 "pkg_version": "20260817.0",
                 "declared_directly": true,
                 "compatibility_version": 3
@@ -74,10 +74,10 @@
               },
               {
                 "full_name": "libyaml",
-                "version": "0.2.5",
+                "version": "0.2.7",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "0.2.5",
+                "pkg_version": "0.2.7",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
@@ -119,28 +119,28 @@
               },
               {
                 "full_name": "lz4",
-                "version": "1.10.0",
+                "version": "1.11.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.10.0",
+                "pkg_version": "1.11.1",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
               {
                 "full_name": "xz",
-                "version": "5.8.4",
+                "version": "5.8.5",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.8.4",
+                "pkg_version": "5.8.5",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
               {
                 "full_name": "zstd",
-                "version": "1.5.7",
-                "revision": 1,
+                "version": "1.6.0",
+                "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.5.7_1",
+                "pkg_version": "1.6.0",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -155,10 +155,10 @@
               },
               {
                 "full_name": "libomp",
-                "version": "23.1.4",
+                "version": "23.1.7",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "23.1.4",
+                "pkg_version": "23.1.7",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
@@ -173,28 +173,28 @@
               },
               {
                 "full_name": "numpy",
-                "version": "2.5.4",
+                "version": "2.5.5",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "2.5.4",
+                "pkg_version": "2.5.5",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
               {
                 "full_name": "protobuf",
-                "version": "36.2",
+                "version": "37.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "36.2",
+                "pkg_version": "37.0",
                 "declared_directly": true,
-                "compatibility_version": 7
+                "compatibility_version": 8
               },
               {
                 "full_name": "onnx",
                 "version": "1.23.2",
-                "revision": 0,
+                "revision": 2,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.23.2",
+                "pkg_version": "1.23.2_2",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
@@ -220,7 +220,7 @@
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -230,24 +230,49 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
               "SPDXRef-Package-SPDXRef-eigen-5.2e.0.2e.1",
               "SPDXRef-Package-SPDXRef-libuv-1.2e.53.2e.0",
+              "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
               "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
               "SPDXRef-Package-SPDXRef-isl-0.2e.28",
               "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
               "SPDXRef-Package-SPDXRef-libmpc-1.2e.4.2e.1",
-              "SPDXRef-Package-SPDXRef-lz4-1.2e.10.2e.0",
-              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
-              "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
               "SPDXRef-Package-SPDXRef-gcc-16.2e.2.2e.0",
-              "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.4",
-              "SPDXRef-Package-SPDXRef-numpy-2.2e.5.2e.4",
-              "SPDXRef-Package-SPDXRef-protobuf-36.2e.2",
-              "SPDXRef-Package-SPDXRef-onnx-1.2e.23.2e.2",
+              "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.7",
+              "SPDXRef-Package-SPDXRef-numpy-2.2e.5.2e.5",
+              "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
+              "SPDXRef-Package-SPDXRef-onnx-1.2e.23.2e.2.5f.2",
               "SPDXRef-Package-SPDXRef-pybind11-3.2e.1.2e.0.5f.1",
               "SPDXRef-Compiler"
             ],
             "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
+                "name": "abseil",
+                "versionInfo": "20260817.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/abseil-20260817.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "c64c4b7ee9da698a54dbbc427c4bda17d1bdbbd13020789db9585e9283d69dec"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/abseil@20260817.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
               {
                 "SPDXID": "SPDXRef-Package-SPDXRef-eigen-5.2e.0.2e.1",
                 "name": "eigen",
@@ -290,6 +315,29 @@
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
                     "referenceLocator": "pkg:brew/libuv@1.53.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+                "name": "libyaml",
+                "versionInfo": "0.2.7",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libyaml-0.2.7.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "521e308fce2a2613ca09f58a4407e86063a42277c480b84fe3ae28270cb5ca69"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libyaml@0.2.7",
                     "referenceType": "purl"
                   }
                 ]
@@ -387,70 +435,70 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.10.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
                 "name": "lz4",
-                "versionInfo": "1.10.0",
+                "versionInfo": "1.11.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-2-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/lz4-1.10.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/lz4-1.11.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "c84d653155571488c94bf002adf7adf3a2d161c795a2c5bde77232e79a5b0629"
+                    "checksumValue": "61fd55fe974e1d83b53032a92715d5ccd7d7eb5dce6bb98f7b082aa51fc9a63f"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/lz4@1.10.0",
+                    "referenceLocator": "pkg:brew/lz4@1.11.1",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "name": "xz",
-                "versionInfo": "5.8.4",
+                "versionInfo": "5.8.5",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "0BSD AND GPL-2.0-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/xz-5.8.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "1fdd8b21a8500839cdb78688605ec95cd885923fecbd87c12e89ac330cdf44b8"
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/xz@5.8.4",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "name": "zstd",
-                "versionInfo": "1.5.7_1",
+                "versionInfo": "1.6.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:8b2443dfa62b9d28cf0321e0e670bb096b2680fe72739999228291f36018311f",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "8b2443dfa62b9d28cf0321e0e670bb096b2680fe72739999228291f36018311f"
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/zstd@1.5.7_1",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -479,93 +527,93 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.7",
                 "name": "libomp",
-                "versionInfo": "23.1.4",
+                "versionInfo": "23.1.7",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-3/libomp-23.1.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libomp-23.1.7.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "a602dbde3d3aa941266f91dcd70adfc5154f644ab5c7c35dcd5ca7387a75cc6f"
+                    "checksumValue": "4abb283248b44c19e30b8c2ffdbe0da092bf6c2c11d2d3114bac3ff826f72554"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/libomp@23.1.4",
+                    "referenceLocator": "pkg:brew/libomp@23.1.7",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-numpy-2.2e.5.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-numpy-2.2e.5.2e.5",
                 "name": "numpy",
-                "versionInfo": "2.5.4",
+                "versionInfo": "2.5.5",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-2/numpy-2.5.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/numpy-2.5.5.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "c2d7f1974bc842f3453ce253425e0b68cad7c233f58658c5ad9517dfd4a8f731"
+                    "checksumValue": "228463e8caa3decd7097453f537323da74efe0b1770060821e446058d3f642c5"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/numpy@2.5.4",
+                    "referenceLocator": "pkg:brew/numpy@2.5.5",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-protobuf-36.2e.2",
+                "SPDXID": "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
                 "name": "protobuf",
-                "versionInfo": "36.2",
+                "versionInfo": "37.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-3-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/protobuf-36.2.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/protobuf-37.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "23c1b997672d8c907b7493086a0a785b885dcaf68851cd6d2a1e96d9f116314a"
+                    "checksumValue": "84685bd1408a89801bee0624920d595318f646748fbd12e2e33b84723faf1b7a"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/protobuf@36.2",
+                    "referenceLocator": "pkg:brew/protobuf@37.0",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-onnx-1.2e.23.2e.2",
+                "SPDXID": "SPDXRef-Package-SPDXRef-onnx-1.2e.23.2e.2.5f.2",
                 "name": "onnx",
-                "versionInfo": "1.23.2",
+                "versionInfo": "1.23.2_2",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-2/onnx-1.23.2.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/onnx-1.23.2_2.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "5265cf616ed409baca79b4b8dd4a53e99164e1a4a25fa995606562cded5938bd"
+                    "checksumValue": "fe56ece72715ed89c8f61c2e307472ec52b3f7d29d33017a3b60648a1cfcb3a7"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/onnx@1.23.2",
+                    "referenceLocator": "pkg:brew/onnx@1.23.2_2",
                     "referenceType": "purl"
                   }
                 ]
@@ -608,12 +656,22 @@
             ],
             "relationships": [
               {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
+              },
+              {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-eigen-5.2e.0.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-libuv-1.2e.53.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
@@ -638,17 +696,17 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.10.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
@@ -658,22 +716,22 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.7",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-numpy-2.2e.5.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-numpy-2.2e.5.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-protobuf-36.2e.2",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-onnx-1.2e.23.2e.2",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-onnx-1.2e.23.2e.2.5f.2",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pytorch"
               },
@@ -16463,7 +16521,7 @@
             "libexec/share/man/man1/isympy.1",
             "sbom.spdx.json"
           ],
-          "installed_size": 481544170
+          "installed_size": 481546121
         }
       }
     }
