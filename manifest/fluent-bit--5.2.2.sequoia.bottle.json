@@ -2,27 +2,27 @@
   "fluent-bit": {
     "formula": {
       "name": "fluent-bit",
-      "pkg_version": "5.2.1",
+      "pkg_version": "5.2.2",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/f/fluent-bit.rb",
       "tap_git_path": "Formula/f/fluent-bit.rb",
-      "tap_git_revision": "dd844ff3e27d5fc78e8a9e1b80177047722b022c",
+      "tap_git_revision": "c620c3066dd33b31c23b86ae95b90b4059f5f8ab",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Fast and Lightweight Logs and Metrics processor",
       "license": "Apache-2.0",
       "homepage": "https://fluentbit.io"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-11-26T00:31:51Z",
+      "date": "2026-12-16T08:21:02Z",
       "tags": {
         "sequoia": {
-          "filename": "fluent-bit-5.2.1.sequoia.bottle.tar.gz",
-          "local_filename": "fluent-bit--5.2.1.sequoia.bottle.tar.gz",
-          "sha256": "bd96a8dca31be13e43784befdba844fcb9279d949acaf3794a8f73ca758fe16a",
+          "filename": "fluent-bit-5.2.2.sequoia.bottle.tar.gz",
+          "local_filename": "fluent-bit--5.2.2.sequoia.bottle.tar.gz",
+          "sha256": "d22c964792d38a8d513081cc953b7f4438448258de221e4fd0e00a1678b14170",
           "tab": {
-            "homebrew_version": "7.0.16",
+            "homebrew_version": "7.0.21-dirty",
             "changed_files": [
               "include/fluent-bit/tls/flb_tls_info.h"
             ],
@@ -31,41 +31,42 @@
               "lib/fluent-bit/libfluent-bit.dylib"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1795537365,
+            "source_modified_time": 1797282128,
             "compiler": "clang",
             "runtime_dependencies": [
               {
                 "full_name": "libyaml",
                 "version": "0.2.7",
                 "revision": 0,
+                "bottle_rebuild": 0,
                 "pkg_version": "0.2.7",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
               {
                 "full_name": "luajit",
-                "version": "2.1.1795119671",
+                "version": "2.1.1795877850",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "2.1.1795119671",
+                "pkg_version": "2.1.1795877850",
                 "declared_directly": true,
-                "compatibility_version": 40
+                "compatibility_version": 42
               },
               {
                 "full_name": "ca-certificates",
-                "version": "2026-11-05",
+                "version": "2026-12-03",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "2026-11-05",
+                "pkg_version": "2026-12-03",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
               {
                 "full_name": "openssl@4",
-                "version": "4.1.0",
+                "version": "4.1.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "4.1.0",
+                "pkg_version": "4.1.1",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
@@ -73,6 +74,7 @@
                 "full_name": "zstd",
                 "version": "1.6.0",
                 "revision": 0,
+                "bottle_rebuild": 0,
                 "pkg_version": "1.6.0",
                 "declared_directly": false,
                 "compatibility_version": 1
@@ -81,7 +83,7 @@
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -91,77 +93,125 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
-              "SPDXRef-Package-SPDXRef-luajit-2.2e.1.2e.1795119671",
-              "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
-              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
+              "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+              "SPDXRef-Package-SPDXRef-luajit-2.2e.1.2e.1795877850",
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
               "SPDXRef-Compiler"
             ],
             "packages": [
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-luajit-2.2e.1.2e.1795119671",
-                "name": "luajit",
-                "versionInfo": "2.1.1795119671",
+                "SPDXID": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+                "name": "libyaml",
+                "versionInfo": "0.2.7",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/luajit-2.1.1795119671.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libyaml-0.2.7.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "34fa386da413e721a594439a8e84c21711516b25963384a55e369da619fd2e27"
+                    "checksumValue": "521e308fce2a2613ca09f58a4407e86063a42277c480b84fe3ae28270cb5ca69"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/luajit@2.1.1795119671",
+                    "referenceLocator": "pkg:brew/libyaml@0.2.7",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+                "SPDXID": "SPDXRef-Package-SPDXRef-luajit-2.2e.1.2e.1795877850",
+                "name": "luajit",
+                "versionInfo": "2.1.1795877850",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/luajit-2.1.1795877850.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "17bae6c0ab04b40cf28e225c2d4f6e3f719667c3bbaf909d8aac76cadd912fe3"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/luajit@2.1.1795877850",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
                 "name": "ca-certificates",
-                "versionInfo": "2026-11-05",
+                "versionInfo": "2026-12-03",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MPL-2.0",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9"
+                    "checksumValue": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/ca-certificates@2026-11-05",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-12-03",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
                 "name": "openssl@4",
-                "versionInfo": "4.1.0",
+                "versionInfo": "4.1.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/openssl%404-4.1.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/openssl%404-4.1.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "b71a557c18e08e7936de46e9605814faee8228581d0dfdf40b0d74050a3bb559"
+                    "checksumValue": "2eded3884ef898a1de716c2ac1a75ef2e4c9f0b474097dd74c76d6b4613e10b0"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/openssl%404@4.1.0",
+                    "referenceLocator": "pkg:brew/openssl%404@4.1.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "name": "zstd",
+                "versionInfo": "1.6.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -181,17 +231,27 @@
             ],
             "relationships": [
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-luajit-2.2e.1.2e.1795119671",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-fluent-bit"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-luajit-2.2e.1.2e.1795877850",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-fluent-bit"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-fluent-bit"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-fluent-bit"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-fluent-bit"
               },
@@ -333,6 +393,7 @@
             "include/fluent-bit/flb_pack_json.h",
             "include/fluent-bit/flb_parser.h",
             "include/fluent-bit/flb_parser_decoder.h",
+            "include/fluent-bit/flb_parser_limits.h",
             "include/fluent-bit/flb_pipe.h",
             "include/fluent-bit/flb_plugin.h",
             "include/fluent-bit/flb_plugin_alias.h",
@@ -429,7 +490,7 @@
             "lib/fluent-bit/libfluent-bit.dylib",
             "sbom.spdx.json"
           ],
-          "installed_size": 23766230
+          "installed_size": 23857677
         }
       }
     }

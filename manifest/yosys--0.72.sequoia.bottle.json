@@ -2,27 +2,27 @@
   "yosys": {
     "formula": {
       "name": "yosys",
-      "pkg_version": "0.71",
+      "pkg_version": "0.72",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/y/yosys.rb",
       "tap_git_path": "Formula/y/yosys.rb",
-      "tap_git_revision": "51a85ae4935a5984aa83f08216cfd711c5968041",
+      "tap_git_revision": "c620c3066dd33b31c23b86ae95b90b4059f5f8ab",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Framework for Verilog RTL synthesis",
       "license": "ISC",
       "homepage": "https://yosyshq.net/yosys/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
       "cellar": "/usr/local/Cellar",
       "rebuild": 0,
-      "date": "2026-11-13T08:01:03Z",
+      "date": "2026-12-16T09:34:20Z",
       "tags": {
         "sequoia": {
-          "filename": "yosys-0.71.sequoia.bottle.tar.gz",
-          "local_filename": "yosys--0.71.sequoia.bottle.tar.gz",
-          "sha256": "4c5beb7551951dab06eb61af19aaf3ac2ed0b416e99bdfe401c5368fd45855b8",
+          "filename": "yosys-0.72.sequoia.bottle.tar.gz",
+          "local_filename": "yosys--0.72.sequoia.bottle.tar.gz",
+          "sha256": "0f9e932af4f4977d4ac96d5e09db80c98c3929bdf911ee7f2df6b05b2c84eaf8",
           "tab": {
-            "homebrew_version": "7.0.13",
+            "homebrew_version": "7.0.21-dirty",
             "changed_files": [
               "bin/yosys-config",
               "share/yosys/include/kernel/yosys_config.h"
@@ -34,7 +34,7 @@
             "binary_relocation_files": [
               "bin/yosys"
             ],
-            "source_modified_time": 1794466754,
+            "source_modified_time": 1797319327,
             "compiler": "clang",
             "runtime_dependencies": [
               {
@@ -75,18 +75,18 @@
               },
               {
                 "full_name": "tomlplusplus",
-                "version": "3.4.0",
+                "version": "3.5.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "3.4.0",
+                "pkg_version": "3.5.1",
                 "declared_directly": true,
-                "compatibility_version": 1
+                "compatibility_version": 2
               }
             ],
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -96,8 +96,8 @@
           "binary_relocation_diagnostics": [
             {
               "path": "bin/yosys",
-              "string": "/usr/local/Cellar/yosys/0.71/share/yosys/",
-              "offset": 14453418
+              "string": "/usr/local/Cellar/yosys/0.72/share/yosys/",
+              "offset": 12098443
             }
           ],
           "sbom": {
@@ -105,6 +105,7 @@
               "SPDXRef-Package-SPDXRef-fmt-12.2e.2.2e.1",
               "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
               "SPDXRef-Package-SPDXRef-tcl-tk-9.2e.1.2e.0",
+              "SPDXRef-Package-SPDXRef-tomlplusplus-3.2e.5.2e.1",
               "SPDXRef-Compiler"
             ],
             "packages": [
@@ -178,6 +179,29 @@
                 ]
               },
               {
+                "SPDXID": "SPDXRef-Package-SPDXRef-tomlplusplus-3.2e.5.2e.1",
+                "name": "tomlplusplus",
+                "versionInfo": "3.5.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/tomlplusplus/blobs/sha256:9f5ccc0fba3d61f0e6b5035e1eab6acf609296369ee4dbd2fac7d8f6795494f8",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "9f5ccc0fba3d61f0e6b5035e1eab6acf609296369ee4dbd2fac7d8f6795494f8"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/tomlplusplus@3.5.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
                 "SPDXID": "SPDXRef-Compiler",
                 "name": "clang",
                 "versionInfo": "16.4",
@@ -203,6 +227,11 @@
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-tcl-tk-9.2e.1.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-yosys"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-tomlplusplus-3.2e.5.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-yosys"
               },
@@ -556,7 +585,7 @@
             "share/yosys/xilinx/xc7_dsp_map.v",
             "share/yosys/xilinx/xcu_dsp_map.v"
           ],
-          "installed_size": 64253771
+          "installed_size": 69757728
         }
       }
     }

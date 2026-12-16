@@ -2,33 +2,33 @@
   "arturo": {
     "formula": {
       "name": "arturo",
-      "pkg_version": "0.10.0_2",
+      "pkg_version": "0.11.0",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/a/arturo.rb",
       "tap_git_path": "Formula/a/arturo.rb",
-      "tap_git_revision": "f9be971960aef68aeb78fe2ee6f03409fb3e9b5d",
+      "tap_git_revision": "c620c3066dd33b31c23b86ae95b90b4059f5f8ab",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Simple, modern and portable programming language for efficient scripting",
       "license": "MIT",
       "homepage": "https://arturo-lang.io/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-11-14T23:48:08Z",
+      "date": "2026-12-16T07:58:35Z",
       "tags": {
         "sequoia": {
-          "filename": "arturo-0.10.0_2.sequoia.bottle.tar.gz",
-          "local_filename": "arturo--0.10.0_2.sequoia.bottle.tar.gz",
-          "sha256": "97f5932731637ef4ce00968f78666eac6d0b39ebc0b69255e1b0b948ccd0c2f3",
+          "filename": "arturo-0.11.0.sequoia.bottle.tar.gz",
+          "local_filename": "arturo--0.11.0.sequoia.bottle.tar.gz",
+          "sha256": "687780345217465facc1a147e060d212c5f5e7b18bb3d3ac60e4982256ef821d",
           "tab": {
-            "homebrew_version": "7.0.13",
+            "homebrew_version": "7.0.21-dirty",
             "changed_files": [],
             "linkage_files": [
               "bin/arturo"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1768462993,
+            "source_modified_time": 1797078450,
             "compiler": "clang",
             "runtime_dependencies": [
               {
@@ -48,30 +48,12 @@
                 "pkg_version": "4.2.2",
                 "declared_directly": true,
                 "compatibility_version": 1
-              },
-              {
-                "full_name": "ca-certificates",
-                "version": "2026-11-05",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "2026-11-05",
-                "declared_directly": false,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "openssl@4",
-                "version": "4.1.0",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "4.1.0",
-                "declared_directly": true,
-                "compatibility_version": 1
               }
             ],
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -83,8 +65,6 @@
             "documentDescribes": [
               "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
               "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
-              "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
-              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
               "SPDXRef-Compiler"
             ],
             "packages": [
@@ -135,52 +115,6 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
-                "name": "ca-certificates",
-                "versionInfo": "2026-11-05",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "MPL-2.0",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/ca-certificates@2026-11-05",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
-              {
-                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
-                "name": "openssl@4",
-                "versionInfo": "4.1.0",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/openssl%404-4.1.0.sequoia.bottle.tar.gz",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "b71a557c18e08e7936de46e9605814faee8228581d0dfdf40b0d74050a3bb559"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/openssl%404@4.1.0",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
-              {
                 "SPDXID": "SPDXRef-Compiler",
                 "name": "clang",
                 "versionInfo": "16.4",
@@ -205,16 +139,6 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-arturo"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
-                "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-arturo"
-              },
-              {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
-                "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-arturo"
-              },
-              {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
                 "relatedSpdxElement": "SPDXRef-Archive-arturo-src"
@@ -232,7 +156,7 @@
             "bin/arturo",
             "sbom.spdx.json"
           ],
-          "installed_size": 5430026
+          "installed_size": 9013843
         }
       }
     }

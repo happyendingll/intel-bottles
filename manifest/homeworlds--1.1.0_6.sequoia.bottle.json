@@ -1,42 +1,42 @@
 {
-  "gambit": {
+  "homeworlds": {
     "formula": {
-      "name": "gambit",
-      "pkg_version": "16.7.0_1",
-      "path": "Library/Taps/homebrew/homebrew-core/Formula/g/gambit.rb",
-      "tap_git_path": "Formula/g/gambit.rb",
-      "tap_git_revision": "a8eebec3bf6d72f2a996c924be7c0ac1e1e9436f",
+      "name": "homeworlds",
+      "pkg_version": "1.1.0_6",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/h/homeworlds.rb",
+      "tap_git_path": "Formula/h/homeworlds.rb",
+      "tap_git_revision": "c620c3066dd33b31c23b86ae95b90b4059f5f8ab",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
-      "desc": "Software tools for game theory",
-      "license": "GPL-2.0-or-later AND Zlib",
-      "homepage": "https://www.gambit-project.org/"
+      "desc": "C++ framework for the game of Binary Homeworlds",
+      "license": "BSD-2-Clause",
+      "homepage": "https://github.com/Quuxplusone/Homeworlds/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-10-12T12:36:22Z",
+      "date": "2026-12-16T08:33:09Z",
       "tags": {
         "sequoia": {
-          "filename": "gambit-16.7.0_1.sequoia.bottle.tar.gz",
-          "local_filename": "gambit--16.7.0_1.sequoia.bottle.tar.gz",
-          "sha256": "b17037a9fe7fd279407f80d7d9268af91085fbbd1c30fdcfbbb3d12eb33fa4b0",
+          "filename": "homeworlds-1.1.0_6.sequoia.bottle.tar.gz",
+          "local_filename": "homeworlds--1.1.0_6.sequoia.bottle.tar.gz",
+          "sha256": "2cba040a91ff8b9653924053af170c91fc8ba57a8cfbe40913d5ec3f55c9a5d1",
           "tab": {
-            "homebrew_version": "7.0.9",
+            "homebrew_version": "7.0.21-dirty",
             "changed_files": [],
             "linkage_files": [
-              "bin/gambit"
+              "bin/homeworlds-wx"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1783784332,
+            "source_modified_time": 1738096422,
             "compiler": "clang",
             "runtime_dependencies": [
               {
                 "full_name": "jpeg-turbo",
-                "version": "3.2.0",
+                "version": "3.2.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "3.2.0",
+                "pkg_version": "3.2.1",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -69,27 +69,28 @@
               },
               {
                 "full_name": "xz",
-                "version": "5.8.4",
+                "version": "5.8.5",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.8.4",
+                "pkg_version": "5.8.5",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
               {
                 "full_name": "lz4",
-                "version": "1.10.0",
+                "version": "1.11.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.10.0",
-                "declared_directly": false
+                "pkg_version": "1.11.1",
+                "declared_directly": false,
+                "compatibility_version": 1
               },
               {
                 "full_name": "zstd",
-                "version": "1.5.7",
-                "revision": 1,
+                "version": "1.6.0",
+                "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.5.7_1",
+                "pkg_version": "1.6.0",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -113,18 +114,18 @@
               },
               {
                 "full_name": "wxwidgets",
-                "version": "3.3.4",
+                "version": "3.4.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "3.3.4",
+                "pkg_version": "3.4.0",
                 "declared_directly": true,
-                "compatibility_version": 3
+                "compatibility_version": 4
               }
             ],
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -134,38 +135,38 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
-              "SPDXRef-Package-SPDXRef-jpeg-turbo-3.2e.2.2e.0",
+              "SPDXRef-Package-SPDXRef-jpeg-turbo-3.2e.2.2e.1",
               "SPDXRef-Package-SPDXRef-libpng-1.2e.6.2e.59",
               "SPDXRef-Package-SPDXRef-giflib-6.2e.1.2e.3",
               "SPDXRef-Package-SPDXRef-webp-1.2e.6.2e.0",
-              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
-              "SPDXRef-Package-SPDXRef-lz4-1.2e.10.2e.0",
-              "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
               "SPDXRef-Package-SPDXRef-libtiff-4.2e.7.2e.2",
               "SPDXRef-Package-SPDXRef-pcre2-10.2e.49",
-              "SPDXRef-Package-SPDXRef-wxwidgets-3.2e.3.2e.4",
+              "SPDXRef-Package-SPDXRef-wxwidgets-3.2e.4.2e.0",
               "SPDXRef-Compiler"
             ],
             "packages": [
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-jpeg-turbo-3.2e.2.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-jpeg-turbo-3.2e.2.2e.1",
                 "name": "jpeg-turbo",
-                "versionInfo": "3.2.0",
+                "versionInfo": "3.2.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "IJG AND Zlib AND BSD-3-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/jpeg-turbo-3.2.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/jpeg-turbo-3.2.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "ab6e54c4ceaa0b1535994c00b64471b2b5f531b8267ef1ae27f399e3e1c0f587"
+                    "checksumValue": "08604a4526542209098e03ace1ee6ae9344016b3e17796431e3a4d23f4948e7b"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/jpeg-turbo@3.2.0",
+                    "referenceLocator": "pkg:brew/jpeg-turbo@3.2.1",
                     "referenceType": "purl"
                   }
                 ]
@@ -240,70 +241,70 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "name": "xz",
-                "versionInfo": "5.8.4",
+                "versionInfo": "5.8.5",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "0BSD AND GPL-2.0-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/xz-5.8.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "1fdd8b21a8500839cdb78688605ec95cd885923fecbd87c12e89ac330cdf44b8"
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/xz@5.8.4",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.10.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
                 "name": "lz4",
-                "versionInfo": "1.10.0",
+                "versionInfo": "1.11.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-2-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/lz4-1.10.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/lz4-1.11.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "c84d653155571488c94bf002adf7adf3a2d161c795a2c5bde77232e79a5b0629"
+                    "checksumValue": "61fd55fe974e1d83b53032a92715d5ccd7d7eb5dce6bb98f7b082aa51fc9a63f"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/lz4@1.10.0",
+                    "referenceLocator": "pkg:brew/lz4@1.11.1",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "name": "zstd",
-                "versionInfo": "1.5.7_1",
+                "versionInfo": "1.6.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:8b2443dfa62b9d28cf0321e0e670bb096b2680fe72739999228291f36018311f",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "8b2443dfa62b9d28cf0321e0e670bb096b2680fe72739999228291f36018311f"
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/zstd@1.5.7_1",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -355,24 +356,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-wxwidgets-3.2e.3.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-wxwidgets-3.2e.4.2e.0",
                 "name": "wxwidgets",
-                "versionInfo": "3.3.4",
+                "versionInfo": "3.4.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "LGPL-2.0-or-later WITH WxWindows-exception-3.1",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-2/wxwidgets-3.3.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/wxwidgets-3.4.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "a8fcb816af7d67c3d4c0234289e826f60b1f15209d5151e77b48eb52484efca3"
+                    "checksumValue": "58cea7327adb3b3b037be767f63f284f61d0055669f6e11ee88bedf85aeb49fb"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/wxwidgets@3.3.4",
+                    "referenceLocator": "pkg:brew/wxwidgets@3.4.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -392,230 +393,76 @@
             ],
             "relationships": [
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-jpeg-turbo-3.2e.2.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-jpeg-turbo-3.2e.2.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-libpng-1.2e.6.2e.59",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-giflib-6.2e.1.2e.3",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-webp-1.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.10.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-libtiff-4.2e.7.2e.2",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-pcre2-10.2e.49",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-wxwidgets-3.2e.3.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-wxwidgets-3.2e.4.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gambit"
+                "relatedSpdxElement": "SPDXRef-Bottle-homeworlds"
               },
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
-                "relatedSpdxElement": "SPDXRef-Archive-gambit-src"
+                "relatedSpdxElement": "SPDXRef-Archive-homeworlds-src"
               }
             ]
           },
           "path_exec_files": [
-            "bin/gambit-gnm",
-            "bin/gambit-enumpure",
-            "bin/gambit-enumpoly",
-            "bin/gambit-ipa",
-            "bin/gambit-logit",
-            "bin/gambit-enummixed",
-            "bin/gambit-lp",
-            "bin/gambit-lcp",
-            "bin/gambit",
-            "bin/gambit-simpdiv",
-            "bin/gambit-convert",
-            "bin/gambit-liap"
+            "bin/homeworlds-wx",
+            "bin/homeworlds-cli"
           ],
           "all_files": [
-            ".brew/gambit.rb",
-            "AUTHORS",
-            "COPYING",
-            "ChangeLog",
+            ".brew/homeworlds.rb",
             "INSTALL_RECEIPT.json",
-            "NEWS",
+            "LICENSE",
             "README.md",
-            "bin/gambit",
-            "bin/gambit-convert",
-            "bin/gambit-enummixed",
-            "bin/gambit-enumpoly",
-            "bin/gambit-enumpure",
-            "bin/gambit-gnm",
-            "bin/gambit-ipa",
-            "bin/gambit-lcp",
-            "bin/gambit-liap",
-            "bin/gambit-logit",
-            "bin/gambit-lp",
-            "bin/gambit-simpdiv",
-            "sbom.spdx.json",
-            "share/gambit/contrib/games/2s2x2x2.efg",
-            "share/gambit/contrib/games/2smp.efg",
-            "share/gambit/contrib/games/2x2.nfg",
-            "share/gambit/contrib/games/2x2a.nfg",
-            "share/gambit/contrib/games/2x2const.nfg",
-            "share/gambit/contrib/games/2x2x2.efg",
-            "share/gambit/contrib/games/2x2x2.nfg",
-            "share/gambit/contrib/games/2x2x2x2.nfg",
-            "share/gambit/contrib/games/2x2x2x2x2.nfg",
-            "share/gambit/contrib/games/3x3x3.nfg",
-            "share/gambit/contrib/games/4cards.efg",
-            "share/gambit/contrib/games/5x4x3.nfg",
-            "share/gambit/contrib/games/8x2x2.nfg",
-            "share/gambit/contrib/games/8x8.nfg",
-            "share/gambit/contrib/games/artist1.efg",
-            "share/gambit/contrib/games/artist2.efg",
-            "share/gambit/contrib/games/badgame1.efg",
-            "share/gambit/contrib/games/badgame2.efg",
-            "share/gambit/contrib/games/bayes1a.efg",
-            "share/gambit/contrib/games/bayes2a.efg",
-            "share/gambit/contrib/games/bcp2.efg",
-            "share/gambit/contrib/games/bcp3.efg",
-            "share/gambit/contrib/games/bcp4.efg",
-            "share/gambit/contrib/games/bhg1.efg",
-            "share/gambit/contrib/games/bhg2.efg",
-            "share/gambit/contrib/games/bhg3.efg",
-            "share/gambit/contrib/games/bhg4.efg",
-            "share/gambit/contrib/games/bhg5.efg",
-            "share/gambit/contrib/games/caro2.efg",
-            "share/gambit/contrib/games/cent2.efg",
-            "share/gambit/contrib/games/cent2.nfg",
-            "share/gambit/contrib/games/cent3.efg",
-            "share/gambit/contrib/games/cent4.efg",
-            "share/gambit/contrib/games/cent6.efg",
-            "share/gambit/contrib/games/centcs10.efg",
-            "share/gambit/contrib/games/centcs6.efg",
-            "share/gambit/contrib/games/condjury.efg",
-            "share/gambit/contrib/games/coord2.efg",
-            "share/gambit/contrib/games/coord2.nfg",
-            "share/gambit/contrib/games/coord2ts.efg",
-            "share/gambit/contrib/games/coord3.efg",
-            "share/gambit/contrib/games/coord3.nfg",
-            "share/gambit/contrib/games/coord333.nfg",
-            "share/gambit/contrib/games/coord4.efg",
-            "share/gambit/contrib/games/coord4.nfg",
-            "share/gambit/contrib/games/cs.efg",
-            "share/gambit/contrib/games/csg1.nfg",
-            "share/gambit/contrib/games/csg2.nfg",
-            "share/gambit/contrib/games/csg3.nfg",
-            "share/gambit/contrib/games/csg4.nfg",
-            "share/gambit/contrib/games/deg1.nfg",
-            "share/gambit/contrib/games/deg2.nfg",
-            "share/gambit/contrib/games/e04.efg",
-            "share/gambit/contrib/games/e04.nfg",
-            "share/gambit/contrib/games/e05.efg",
-            "share/gambit/contrib/games/e06.efg",
-            "share/gambit/contrib/games/e07.efg",
-            "share/gambit/contrib/games/e07.nfg",
-            "share/gambit/contrib/games/e08.efg",
-            "share/gambit/contrib/games/e09.efg",
-            "share/gambit/contrib/games/e10.efg",
-            "share/gambit/contrib/games/e10a.efg",
-            "share/gambit/contrib/games/e13.efg",
-            "share/gambit/contrib/games/e16.efg",
-            "share/gambit/contrib/games/e17.efg",
-            "share/gambit/contrib/games/e18.efg",
-            "share/gambit/contrib/games/g1.efg",
-            "share/gambit/contrib/games/g1.nfg",
-            "share/gambit/contrib/games/g2.efg",
-            "share/gambit/contrib/games/g2.nfg",
-            "share/gambit/contrib/games/g3.efg",
-            "share/gambit/contrib/games/g3.nfg",
-            "share/gambit/contrib/games/holdout.efg",
-            "share/gambit/contrib/games/holdout7.efg",
-            "share/gambit/contrib/games/hs1.efg",
-            "share/gambit/contrib/games/jury_mr.efg",
-            "share/gambit/contrib/games/jury_un.efg",
-            "share/gambit/contrib/games/km1.efg",
-            "share/gambit/contrib/games/km2.efg",
-            "share/gambit/contrib/games/km3.efg",
-            "share/gambit/contrib/games/km6.efg",
-            "share/gambit/contrib/games/loopback.nfg",
-            "share/gambit/contrib/games/mixdom.nfg",
-            "share/gambit/contrib/games/mixdom2.nfg",
-            "share/gambit/contrib/games/montyhal.efg",
-            "share/gambit/contrib/games/my_2-1.efg",
-            "share/gambit/contrib/games/my_2-4.efg",
-            "share/gambit/contrib/games/my_2-8.efg",
-            "share/gambit/contrib/games/my_3-3a.efg",
-            "share/gambit/contrib/games/my_3-3b.efg",
-            "share/gambit/contrib/games/my_3-3c.efg",
-            "share/gambit/contrib/games/my_3-3d.efg",
-            "share/gambit/contrib/games/my_3-3e.efg",
-            "share/gambit/contrib/games/my_3-4.efg",
-            "share/gambit/contrib/games/myerson.efg",
-            "share/gambit/contrib/games/nim.efg",
-            "share/gambit/contrib/games/nim7.efg",
-            "share/gambit/contrib/games/oneill.nfg",
-            "share/gambit/contrib/games/palf.efg",
-            "share/gambit/contrib/games/palf2.efg",
-            "share/gambit/contrib/games/palf3.efg",
-            "share/gambit/contrib/games/pd.nfg",
-            "share/gambit/contrib/games/perfect1.nfg",
-            "share/gambit/contrib/games/perfect2.nfg",
-            "share/gambit/contrib/games/perfect3.nfg",
-            "share/gambit/contrib/games/pvw.efg",
-            "share/gambit/contrib/games/pvw2.efg",
-            "share/gambit/contrib/games/sh3.efg",
-            "share/gambit/contrib/games/sh3.nfg",
-            "share/gambit/contrib/games/stengel.nfg",
-            "share/gambit/contrib/games/sww1.efg",
-            "share/gambit/contrib/games/sww1.nfg",
-            "share/gambit/contrib/games/sww2.efg",
-            "share/gambit/contrib/games/sww3.efg",
-            "share/gambit/contrib/games/tim.efg",
-            "share/gambit/contrib/games/todd1.nfg",
-            "share/gambit/contrib/games/todd2.nfg",
-            "share/gambit/contrib/games/todd3.nfg",
-            "share/gambit/contrib/games/ttt.efg",
-            "share/gambit/contrib/games/vd.efg",
-            "share/gambit/contrib/games/vd.nfg",
-            "share/gambit/contrib/games/w_ex1.efg",
-            "share/gambit/contrib/games/w_ex2.efg",
-            "share/gambit/contrib/games/wilson1.efg",
-            "share/gambit/contrib/games/wink3.nfg",
-            "share/gambit/contrib/games/winkels.nfg",
-            "share/gambit/contrib/games/work1.efg",
-            "share/gambit/contrib/games/work2.efg",
-            "share/gambit/contrib/games/work3.efg",
-            "share/gambit/contrib/games/yamamoto.nfg",
-            "share/gambit/contrib/games/zero.nfg"
+            "bin/homeworlds-cli",
+            "bin/homeworlds-wx",
+            "sbom.spdx.json"
           ],
-          "installed_size": 23413874
+          "installed_size": 511514
         }
       }
     }
