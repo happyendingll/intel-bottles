@@ -1,0 +1,171 @@
+{
+  "xdelta": {
+    "formula": {
+      "name": "xdelta",
+      "pkg_version": "3.3.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/x/xdelta.rb",
+      "tap_git_path": "Formula/x/xdelta.rb",
+      "tap_git_revision": "03c5797bd8f148e293bd81118fef494ec4909e1a",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Binary diff, differential compression tools",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://github.com/jmacd/xdelta"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-16T06:50:54Z",
+      "tags": {
+        "sequoia": {
+          "filename": "xdelta-3.3.0.sequoia.bottle.tar.gz",
+          "local_filename": "xdelta--3.3.0.sequoia.bottle.tar.gz",
+          "sha256": "604fdf37b543d6533f704ff2c40796348a3aa6346ca4e10c8e98c0e40257fadc",
+          "tab": {
+            "homebrew_version": "7.0.21-dirty",
+            "changed_files": [],
+            "linkage_files": [
+              "bin/xdelta3"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1797143312,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "blake3",
+                "version": "1.8.9",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.8.9",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "xz",
+                "version": "5.8.5",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "5.8.5",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-blake3-1.2e.8.2e.9",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-blake3-1.2e.8.2e.9",
+                "name": "blake3",
+                "versionInfo": "1.8.9",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "CC0-1.0 OR Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/blake3-1.8.9.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "00e18b091bd3e152cae79f33ed3189b61919a9bbb7b94ab4cf289e7813607f79"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/blake3@1.8.9",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+                "name": "xz",
+                "versionInfo": "5.8.5",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "0BSD AND GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-blake3-1.2e.8.2e.9",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-xdelta"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-xdelta"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-xdelta-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/xdelta3"
+          ],
+          "all_files": [
+            ".brew/xdelta.rb",
+            "INSTALL_RECEIPT.json",
+            "README.md",
+            "bin/xdelta3",
+            "include/xdelta3.h",
+            "lib/cmake/xdelta3/xdelta3Config.cmake",
+            "lib/cmake/xdelta3/xdelta3ConfigVersion.cmake",
+            "lib/cmake/xdelta3/xdelta3Targets-release.cmake",
+            "lib/cmake/xdelta3/xdelta3Targets.cmake",
+            "lib/libxdelta3.a",
+            "lib/pkgconfig/xdelta3.pc",
+            "sbom.spdx.json",
+            "share/man/man1/xdelta3.1"
+          ],
+          "installed_size": 329479
+        }
+      }
+    }
+  }
+}
