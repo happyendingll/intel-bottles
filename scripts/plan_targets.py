@@ -1,36 +1,31 @@
 #!/usr/bin/env python3
-"""Decide which formulae need bottles and schedule them by dependency level.
+"""Plan a bounded refresh on the candidate tap. Explicit manual roots bypass cadence."""
 
-Ordering is the whole point. In an earlier design every unbottled formula was built
-concurrently, so six qt* jobs each spent ~70 minutes rebuilding qtbase from source before
-touching their own (tiny) build -- qtquicktimeline took 97 minutes, qtbase itself took 83.
-Publishing qtbase first means those jobs pour it instead.
-
-So formulae are grouped into waves by dependency depth: wave 0 is everything with no
-unbottled dependency, wave 1 is everything whose unbottled dependencies are all in wave 0,
-and so on. Each wave publishes before the next starts, so every job builds exactly one
-formula and pours the rest.
-
-Emits wave0..waveN as GitHub Actions outputs, each a JSON array of matrix entries.
-"""
-
+import argparse
 import json
 import os
-import subprocess
-import sys
+import re
+from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 import brewinfo
+from refresh_policy import MATRIX_LIMIT, MAX_WAVES, manual_waves, schedule
 
 REPO = Path(__file__).resolve().parent.parent
-MAX_WAVES = 5  # anything deeper folds into the last wave and rebuilds its own deps
+POLICY = REPO / "refresh-policy.json"
+STATE = REPO / "refresh-state.json"
+FAILURES = REPO / "build-failures.json"
 
 
-def brew(*args: str) -> str:
-    proc = subprocess.run(["brew", *args], capture_output=True, text=True)
-    if proc.returncode != 0:
-        sys.exit(f"brew {' '.join(args)} failed:\n{proc.stderr}")
-    return proc.stdout
+def save(path: Path, value: dict) -> None:
+    path.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n")
+
+
+def validate_names(names: list[str]) -> None:
+    for name in names:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9@+_.-]*", name):
+            raise ValueError(f"expected a short homebrew-core Formula name, got {name!r}")
 
 
 def read_list(path: Path) -> list[str]:
@@ -41,38 +36,6 @@ def read_list(path: Path) -> list[str]:
         for line in path.read_text().splitlines()
         if line.strip() and not line.startswith("#")
     ]
-
-
-def unbottled(targets: list[str]) -> list[str]:
-    """Formulae Homebrew would compile from source here.
-
-    Asks brew directly (Formula#bottled?); see brewinfo.py for why bottle.stable.files
-    cannot be used under HOMEBREW_NO_INSTALL_FROM_API.
-    """
-    needs, _bottled, missing = brewinfo.classify(targets)
-    if missing:
-        print(f"note: no longer in homebrew-core: {', '.join(sorted(missing))}", file=sys.stderr)
-    return needs
-
-
-def dependency_map(formulae: list[str]) -> dict[str, set[str]]:
-    """formula -> its dependencies, restricted to the set we care about."""
-    if not formulae:
-        return {}
-    out = brew(
-        "deps", "--formula", "--include-build", "--full-name", "--for-each", *formulae
-    )
-    interesting = set(formulae)
-    deps: dict[str, set[str]] = {}
-    for line in out.splitlines():
-        if ":" not in line:
-            continue
-        name, _, rest = line.partition(":")
-        name = name.strip().split("/")[-1]
-        if name not in interesting:
-            continue
-        deps[name] = {d.split("/")[-1] for d in rest.split() if d.split("/")[-1] in interesting}
-    return deps
 
 
 def runner_for(name: str, timeout_cap: int | None = None) -> dict:
@@ -91,53 +54,72 @@ def runner_for(name: str, timeout_cap: int | None = None) -> dict:
     }
 
 
-def levels(deps: dict[str, set[str]]) -> dict[str, int]:
-    """Dependency depth per formula. Cycles, if any, land in the final wave."""
-    level: dict[str, int] = {}
-    remaining = dict(deps)
-    while remaining:
-        ready = [n for n, children in remaining.items() if all(c in level for c in children)]
-        if not ready:  # cycle -- schedule the rest last and let them build their own deps
-            for n in remaining:
-                level[n] = MAX_WAVES - 1
-            break
-        for n in ready:
-            level[n] = min(
-                max([level[c] for c in remaining[n]] + [-1]) + 1, MAX_WAVES - 1
-            )
-        for n in ready:
-            remaining.pop(n)
-    return level
+def make_plan(targets: list[str], override: list[str], policy: dict, state: dict,
+              failures: dict, excluded: set[str], today) -> dict:
+    names = list(dict.fromkeys(override or targets))
+    validate_names(names)
+    if override and len(names) > MATRIX_LIMIT:
+        raise ValueError("split manual requests into batches of at most 256 roots")
+    graph = brewinfo.bottle_graph(names)
+    missing = [name for name in names if not graph[name]["bottled"]]
+    deps = {
+        n: set(brewinfo.dependency_closure(graph, n))
+        for n, meta in graph.items() if not meta["bottled"]
+    }
+    info = {n: {k: v for k, v in meta.items() if k != "deps"} for n, meta in graph.items()}
+    if override:
+        unknown = [n for n in names if info[n]["unsupported"] == "unresolved"]
+        if unknown:
+            raise ValueError(f"unknown manual roots: {unknown}")
+        waves = manual_waves({n: deps[n].intersection(missing) for n in missing})
+        return {"waves": waves, "selected": {n: info[n] for n in missing}, "deferred": {},
+                "manual": True, "environment": policy["environment"]}
+
+    # Changing a Formula, build environment or published version invalidates
+    # the old failure. An expired cooldown keeps its streak until a real success.
+    for name in list(failures):
+        if name not in info:
+            continue
+        meta = info[name]
+        failure = failures[name]
+        if (meta["bottled"] or failure["version"] != meta["version"]
+                or failure["recipe"] != meta["recipe"]
+                or failure["environment"] != policy["environment"]):
+            del failures[name]
+    plan = schedule(missing, deps, info, policy, state, failures, excluded, today)
+    plan["manual"] = False
+    return plan
 
 
 def main() -> None:
-    targets = read_list(REPO / "targets.txt")
-    if not targets:
-        print("targets.txt has no held formulae -- nothing to plan")
-        emit({}, [])
-        return
-
-    missing = unbottled(targets)
-    if not missing:
-        emit({}, [])
-        return
-
-    deps = dependency_map(missing)
-
-    excluded = set(read_list(REPO / "exclude.txt"))
-    if excluded:
-        blocked = {n for n, c in deps.items() if c & excluded} | (excluded & set(missing))
-        if blocked:
-            print(f"note: excluded from building: {', '.join(sorted(blocked))}", file=sys.stderr)
-        missing = [m for m in missing if m not in blocked]
-        deps = {k: v - blocked for k, v in deps.items() if k not in blocked}
-
-    depth = levels(deps)
-    waves: dict[int, list[str]] = {}
-    for name in missing:
-        waves.setdefault(depth.get(name, 0), []).append(name)
-
-    emit(waves, missing)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--reserve", action="store_true", help="persist UTC budget reservations")
+    args = parser.parse_args()
+    policy = json.loads(POLICY.read_text())
+    state = json.loads(STATE.read_text())
+    failures = json.loads(FAILURES.read_text())
+    plan = make_plan(read_list(REPO / "targets.txt"), os.environ.get("OVERRIDE", "").split(),
+                     policy, state, failures, set(read_list(REPO / "exclude.txt")),
+                     datetime.now(timezone.utc).date())
+    if args.output:
+        save(args.output, plan)
+    if args.reserve and not plan["manual"]:
+        save(STATE, state)
+        save(FAILURES, failures)
+    if not plan["manual"]:
+        counts = Counter(reason.split(" by ")[0] for reason in plan["deferred"].values())
+        summary = (f"Deferred {len(plan['deferred'])}: {dict(sorted(counts.items()))}. "
+                   f"UTC reservations: {plan['reserved']['jobs']}/{policy['daily_limit']} jobs, "
+                   f"{plan['reserved']['minutes']}/{policy['runner_minutes']} runner-min.\n")
+        print(summary)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+                stream.write(summary + "\n")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
+            stream.write(f"strict_wave={json.dumps(not plan['manual'])}\n")
+    emit(plan["waves"], list(plan["selected"]))
 
 
 def emit(
@@ -145,6 +127,11 @@ def emit(
     missing: list[str],
     timeout_cap: int | None = None,
 ) -> None:
+    validate_names(missing)
+    if sum(map(len, waves.values())) != len(missing) or any(
+        i not in range(MAX_WAVES) or len(batch) > MATRIX_LIMIT for i, batch in waves.items()
+    ):
+        raise ValueError("invalid wave size or unassigned job")
     lines = [f"{len(missing)} formulae need a bottle, in {len(waves)} wave(s)"]
     for index in range(MAX_WAVES):
         names = sorted(waves.get(index, []))

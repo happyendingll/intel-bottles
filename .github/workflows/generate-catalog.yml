@@ -1,65 +1,30 @@
 name: generate prewarm catalog
 
-# Runs only after a build-bottles workflow hands off its completed build graph.
-# Manual Formula override builds do not hand off. Generation and bottle classification
-# run together on the target platform, so catalog.txt never contains an audit backlog.
-# The manual entry point remains available for regeneration without a preceding build.
-
+# Updating recommendations never starts a compilation.
 on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Number of recommended Formulae to keep in catalog.txt
-        required: true
+        description: Number of recommendations to keep
         default: 100
+        required: true
         type: number
-  workflow_run:
-    workflows: ["build bottles"]
-    types: [completed]
 
 concurrency:
-  group: generate-prewarm-catalog
+  group: intel-bottles-writer
+  queue: max
   cancel-in-progress: false
 
 permissions:
-  actions: read
   contents: write
 
 jobs:
-  gate:
-    name: check build handoff
-    runs-on: ubuntu-latest
-    outputs:
-      proceed: ${{ steps.route.outputs.proceed }}
-    steps:
-      - name: Look for the build handoff marker
-        id: marker
-        if: github.event_name == 'workflow_run'
-        continue-on-error: true
-        uses: actions/download-artifact@v8
-        with:
-          name: build-complete
-          path: ${{ runner.temp }}/build-complete
-          github-token: ${{ github.token }}
-          run-id: ${{ github.event.workflow_run.id }}
-
-      - name: Decide whether to generate the catalog
-        id: route
-        env:
-          MARKER_OUTCOME: ${{ steps.marker.outcome }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$MARKER_OUTCOME" = success ]; then
-            echo "proceed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "proceed=false" >> "$GITHUB_OUTPUT"
-            echo "No build handoff marker; skipping the catalog."
-          fi
-
   generate:
-    needs: gate
-    if: needs.gate.outputs.proceed == 'true'
-    runs-on: macos-15-intel
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ fromJSON(vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      CORE_BRANCH: intel-candidate
       HOMEBREW_CORE_GIT_REMOTE: https://github.com/${{ github.repository_owner }}/homebrew-core
       HOMEBREW_NO_INSTALL_FROM_API: 1
       HOMEBREW_NO_ANALYTICS: 1
@@ -67,64 +32,15 @@ jobs:
       HOMEBREW_NO_ENV_HINTS: 1
     steps:
       - uses: actions/checkout@v7
-
-      - name: Download build pipeline context
-        if: github.event_name == 'workflow_run'
-        uses: actions/download-artifact@v8
         with:
-          name: pipeline-context
-          path: ${{ runner.temp }}/pipeline-context
-          github-token: ${{ github.token }}
-          run-id: ${{ github.event.workflow_run.id }}
+          ref: main
 
-      - name: Create pipeline context for a manual run
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          mkdir -p "$RUNNER_TEMP/pipeline-context"
-          python3 scripts/pipeline_context.py create \
-            --output "$RUNNER_TEMP/pipeline-context/pipeline-context.json" \
-            --stage catalog \
-            --run-id "$GITHUB_RUN_ID" \
-            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-
-      - name: Add catalog run to pipeline context
-        if: github.event_name == 'workflow_run'
-        run: |
-          python3 scripts/pipeline_context.py conclude \
-            "$RUNNER_TEMP/pipeline-context/pipeline-context.json" \
-            --stage build \
-            --conclusion "${{ github.event.workflow_run.conclusion }}"
-          python3 scripts/pipeline_context.py stamp \
-            "$RUNNER_TEMP/pipeline-context/pipeline-context.json" \
-            --stage catalog \
-            --run-id "$GITHUB_RUN_ID" \
-            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-
-      - name: Forward pipeline context
-        uses: actions/upload-artifact@v7
-        with:
-          name: pipeline-context
-          path: ${{ runner.temp }}/pipeline-context/pipeline-context.json
-          retention-days: 7
-
-      - name: Point Homebrew at the fork (retry once)
+      - name: Point Homebrew at the candidate
         run: ./scripts/retry.sh ./scripts/prepare_homebrew.sh
 
-      - name: Generate recommended catalog (retry once)
-        run: >-
-          ./scripts/retry.sh python3 scripts/generate_catalog.py
-          --limit '${{ inputs.limit || 100 }}'
-          --write
-
-      - name: Commit catalog when changed
+      - name: Generate recommendations
+        env:
+          LIMIT: ${{ inputs.limit }}
         run: |
-          git add catalog.txt
-          if git diff --cached --quiet; then
-            echo "catalog.txt is already current"
-            exit 0
-          fi
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git commit -m "Refresh recommended prewarm catalog"
-          ./scripts/retry.sh git pull --rebase origin main
-          ./scripts/retry.sh git push origin HEAD:main
+          ./scripts/retry.sh python3 scripts/generate_catalog.py --limit "$LIMIT" --write
+          ./scripts/record_changes.sh "Refresh recommended prewarm catalog" catalog.txt

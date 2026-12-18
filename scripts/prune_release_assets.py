@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote, unquote, urlparse
@@ -151,12 +152,39 @@ def verify_manifest_snapshot(repo: str) -> None:
 def verify_no_active_workflows(repo: str) -> None:
     """Do not race a workflow that may be publishing assets and manifests."""
     for status in ("queued", "in_progress"):
-        runs = gh_json(api_path(repo, f"actions/runs?status={status}&per_page=1"))
-        count = runs.get("total_count") if isinstance(runs, dict) else None
-        if not isinstance(count, int):
+        runs = gh_json(api_path(repo, f"actions/runs?status={status}&per_page=100"))
+        if not isinstance(runs, dict) or not isinstance(runs.get("workflow_runs"), list):
             sys.exit(f"cannot verify {status} Actions runs")
-        if count:
-            sys.exit(f"refusing deletion while {count} Actions run(s) are {status}")
+        items = runs["workflow_runs"]
+        if len(items) != runs.get("total_count") or any(
+            str(item["id"]) != os.environ.get("GITHUB_RUN_ID") for item in items
+        ):
+            sys.exit(f"refusing deletion while another run is {status} or status is incomplete")
+
+
+def verify_fork_references(core: Path, repo: str, manifest_dir: Path = MANIFEST) -> None:
+    """A failed stable promotion can leave main using older Release assets."""
+    from promote_stable import matches
+
+    paths = {}
+    for path in manifest_dir.glob("*.bottle.json"):
+        item, = json.loads(path.read_text()).values()
+        paths[item["formula"]["tap_git_path"]] = item["bottle"]
+
+    prefix = f"https://github.com/{repo}/releases/download/"
+    if not paths or not (core / "Formula").is_dir():
+        sys.exit("missing manifest or core tree")
+    references = 0
+    for path in (core / "Formula").rglob("*.rb"):
+        source = path.read_text()
+        if prefix not in source:
+            continue
+        rel = path.relative_to(core).as_posix()
+        if rel not in paths or not matches(source, paths[rel]):
+            sys.exit(f"fork still references a non-current bottle in {rel}, refusing cleanup")
+        references += 1
+    if not references:
+        sys.exit("no managed bottles found in fork, refusing cleanup")
 
 
 def main() -> None:
@@ -173,7 +201,13 @@ def main() -> None:
     )
     parser.add_argument("--delete", action="store_true", help="delete orphan bottle assets")
     parser.add_argument("--yes", action="store_true", help="skip --delete confirmation")
+    parser.add_argument("--core", type=Path, action="append", default=[],
+                        help="also protect a checked-out homebrew-core branch")
+    parser.add_argument("--min-age-days", type=int, default=14)
     args = parser.parse_args()
+    if args.min_age_days < 0:
+        parser.error("min-age-days must not be negative")
+    cutoff = datetime.now(timezone.utc) - timedelta(days=args.min_age_days)
     if args.yes and not args.delete:
         parser.error("--yes requires --delete")
 
@@ -182,6 +216,10 @@ def main() -> None:
         parser.error("cannot determine GitHub repository; pass --repo OWNER/REPO")
 
     verify_manifest_snapshot(repo)
+    if args.delete and len(args.core) < 2:
+        parser.error("deletion needs both --core stable and --core candidate checkouts")
+    for directory in args.core:
+        verify_fork_references(directory, repo)
     references, manifest_count = active_assets(repo)
     releases_endpoint = api_path(repo, "releases?per_page=100")
     releases = flatten_pages(gh_json(releases_endpoint, paginate=True), releases_endpoint)
@@ -230,6 +268,9 @@ def main() -> None:
             if not isinstance(asset_id, int) or not isinstance(size, int):
                 sys.exit(f"Release asset has invalid id/size: {tag}/{filename}")
             unused_bytes += size
+            if datetime.fromisoformat(asset["created_at"].replace("Z", "+00:00")) > cutoff:
+                print(f"  grace period: {filename}")
+                continue
             orphans.append((tag, asset_id, filename, size))
         print(
             f"{tag}: {len(bottle_assets)} bottle assets, {len(live)} referenced, "

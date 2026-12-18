@@ -63,6 +63,37 @@ class PipelineContextTests(unittest.TestCase):
             self.assertEqual("11", context["runs"]["build"]["id"])
             self.assertEqual("cancelled", context["runs"]["build"]["conclusion"])
 
+    def test_build_report_distinguishes_deferred_and_unpublished_work(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifests = root / "manifest"
+            manifests.mkdir()
+            write_manifest(manifests, "go", "2.0")
+            write_manifest(manifests, "waiting", "1.0")
+            context = root / "context.json"
+            context.write_text(json.dumps({
+                "baseline_manifests": {"go": "1.0", "waiting": "1.0"},
+                "targets": ["go", "waiting"],
+                "refresh": {
+                    "counts": {"published": 1, "network": 1},
+                    "deferred": {"waiting": "blocked by beagle"},
+                    "reserved": {"day": "2026-12-18", "jobs": 2, "minutes": 32},
+                    "issues": {"tool": "network"},
+                },
+            }))
+            output = root / "report.md"
+            MODULE.render_report(Namespace(
+                context=context, manifest_dir=manifests, output=output,
+                failures_file=root / "absent",
+                build_results="plan=success,wave0=success,promote=skipped",
+            ))
+            report = output.read_text()
+            self.assertIn("已预留 2 个任务", report)
+            self.assertIn("等待依赖 beagle", report)
+            self.assertIn("`tool` · 网络异常", report)
+            self.assertIn("稳定分支更新未确认", report)
+            self.assertNotIn("新增预热失败", report)
+
     def test_report_separates_updates_additions_pending_and_failures(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

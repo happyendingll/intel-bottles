@@ -1,34 +1,28 @@
 #!/usr/bin/env bash
-#
-# Rebuild the homebrew-core fork as: upstream plus bottle blocks that still match it.
-#
-# The fork is never hand-edited and never merged -- it is hard-reset onto upstream and the
-# plan from apply_manifest.py is replayed on top, so merge conflicts cannot happen.
-#
-# When upstream advances a formula, its stale bottle is omitted. The following
-# build-bottles run then sees the new formula as unbottled and publishes its replacement.
+# Build a candidate snapshot. Only the final promotion job publishes to main.
 
 set -euo pipefail
-
 : "${FORK_REPO:?FORK_REPO must be set}"
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CORE_REPO="$(brew --repo homebrew/core)"
-
-echo "==> rebuilding $CORE_REPO from upstream"
 cd "$CORE_REPO"
 git remote get-url upstream >/dev/null 2>&1 \
   || git remote add upstream https://github.com/Homebrew/homebrew-core.git
-git fetch --quiet upstream main
-git fetch --quiet origin main
+git fetch --quiet --no-tags --depth=1 upstream +refs/heads/main:refs/remotes/upstream/main
+git fetch --quiet --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
-# Keep the fork's history linear. Resetting hard onto upstream and force-pushing rewrote
-# history every night, and a consumer running `brew update` could then no longer
-# fast-forward -- it left git conflict markers inside formula files, which made brew fail
-# with a Ruby syntax error. Instead: start from the fork's current main, swap the working
-# tree to upstream's content with read-tree, and commit that as an ordinary child. Same
-# resulting content, but every push fast-forwards.
-git checkout -q -B main origin/main
+# Start from the previous candidate so the build branch also fast-forwards.
+# A network error is not evidence that the branch does not exist.
+previous="$(git ls-remote origin refs/heads/intel-candidate)"
+if [ -n "$previous" ]; then
+  git fetch --quiet --no-tags --depth=1 origin \
+    +refs/heads/intel-candidate:refs/remotes/origin/intel-candidate
+  git checkout -q -B intel-candidate origin/intel-candidate
+  git remote set-head origin intel-candidate
+else
+  git checkout -q -B intel-candidate origin/main
+fi
 git read-tree --reset -u upstream/main
 
 # Upstream currently gives every macOS host an ARM-only JDK 27 Boot JDK. Keep
@@ -71,8 +65,8 @@ fi
 
 # targets.txt is a generated refresh queue, not the full maintained set. Every successful
 # bottle is represented by an active manifest; when one becomes stale, apply_manifest emits
-# HELD and the following build-bottles run refreshes it. New prewarm successes therefore join
-# this maintenance loop automatically.
+# HELD and the planner checks eligibility and budget. New prewarm successes therefore join
+# this maintenance loop only after an explicit manual prewarm.
 TARGETS_TMP="$(mktemp)"
 trap 'rm -f "$TARGETS_TMP"' EXIT
 {
@@ -86,32 +80,11 @@ trap - EXIT
 HELD_COUNT="$(awk 'NF && $1 !~ /^#/ { count++ } END { print count + 0 }' "$REPO_DIR/targets.txt")"
 echo "==> wrote $HELD_COUNT held formulae to targets.txt"
 
-if [ -z "$PLAN" ]; then
-  echo "nothing in the manifest to apply"
-else
-  # awk intentionally accepts a plan with no APPLY rows. grep under `set -o pipefail`
-  # would turn that valid empty case into a sync failure.
-  JSONS="$(printf '%s\n' "$PLAN" | awk -F '\t' '$1 == "APPLY" { print $2 }' | tr '\n' ' ')"
-  # awk emits nothing when there are no APPLY rows. Avoid ${JSONS// /}: on the
-  # macOS runner's Bash 3.2, replacing spaces in ~200 KB of paths takes hours.
-  if [ -n "$JSONS" ]; then
-    echo "==> re-applying bottle blocks"
-    # shellcheck disable=SC2086 -- our own paths, no whitespace
-    brew bottle --merge --write --no-commit $JSONS
-  fi
-fi
+printf '%s\n' "$PLAN" | python3 scripts/replay_bottles.py "$CORE_REPO"
 
 cd "$CORE_REPO"
 git add -A
-if git diff --cached --quiet; then
-  echo "==> fork already matches upstream plus our blocks, nothing to push"
-  exit 0
+if ! git diff --cached --quiet; then
+  git commit -q -m "Candidate sync + Intel bottle blocks ($(date -u +%Y-%m-%d))"
 fi
-git commit -q -m "Upstream sync + Intel bottle blocks ($(date -u +%Y-%m-%d))"
-
-echo "==> pushing (fast-forward)"
-if ! git push origin main; then
-  echo "push was rejected -- the fork moved unexpectedly. Refusing to force." >&2
-  echo "Inspect $CORE_REPO before retrying." >&2
-  exit 1
-fi
+git push origin HEAD:refs/heads/intel-candidate

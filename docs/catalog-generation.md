@@ -5,9 +5,8 @@ Homebrew 的完整 Formula 集合自动生成，不是手工维护的清单，�
 维护的 bottle。
 
 具体实现位于 [`scripts/generate_catalog.py`](../scripts/generate_catalog.py)。
-[`generate prewarm catalog`](../.github/workflows/generate-catalog.yml) workflow 会在每次
-`build bottles` 成功后，通过 `macos-15-intel` runner 运行该脚本。也可以手动执行该
-workflow，并调整输出数量；默认保留 100 个候选 Formula。
+[`generate prewarm catalog`](../.github/workflows/generate-catalog.yml) 需手动运行，默认保留 100 个候选 Formula。
+生成推荐后需要单独手动启动预热，默认选择 10 个，最多 100 个。
 
 ## 整体流程
 
@@ -60,7 +59,7 @@ Formula API 的元数据符合以下任一条件时直接排除：
 - 要求的最低 macOS 版本高于 macOS 15；
 - 允许的最高 macOS 版本低于 macOS 15。
 
-### `targets.txt`：已有 bottle 的强制更新队列
+### `targets.txt`：已有 bottle 的待更新队列
 
 [`targets.txt`](../targets.txt) 中的 Formula 不进入可选预热。这些包已经由项目维护，
 只是上游版本发生了变化，应该交给优先级更高的 `build bottles` 更新。
@@ -77,9 +76,10 @@ runner 时间上限的包、Intel 构建已损坏的包，以及被 Homebrew 移
 ### `prewarm-failures.txt`：预热失败隔离区
 
 [`prewarm-failures.txt`](../prewarm-failures.txt) 保存之前预热失败或超时的可选 Formula。
-生成 catalog 时会排除这些 Formula 及其递归依赖者，避免每天重复消耗 runner 时间。
+生成 catalog 时会排除这些 Formula 及其递归依赖者，避免重复消耗 runner 时间。
 
-后续手动重试成功后，对应 Formula 可以从该隔离文件中自动移除。
+只记录有构建诊断的包自身失败或明确的构建超时。网络、runner、依赖或上传故障不加入隔离。
+后续手动重试并成功发布后，对应 Formula 会从该文件中移除。
 
 ### `catalog-policy.json`：优先使用上游二进制
 

@@ -3,62 +3,43 @@
 
 import argparse
 import json
-from datetime import datetime
 from pathlib import Path
-from typing import Any
 
+from build_outcomes import PENALTIES, job_result, jobs_from, read_diagnostics
 from plan_targets import REPO, read_list
 
 FAILURES = REPO / "prewarm-failures.txt"
-FAILED_CONCLUSIONS = {"failure", "timed_out"}
-TIMEOUT_SECONDS = 60 * 60
 
 
-def jobs_from(payload: Any) -> list[dict[str, Any]]:
-    """Accept one jobs API response or gh api --paginate --slurp output."""
-    pages = payload if isinstance(payload, list) else [payload]
-    jobs = []
-    for page in pages:
-        if isinstance(page, dict):
-            jobs.extend(job for job in page.get("jobs", []) if isinstance(job, dict))
-    return jobs
-
-
-def elapsed_seconds(job: dict[str, Any]) -> float:
-    """Return wall-clock job duration, or zero for incomplete/invalid timestamps."""
-    try:
-        started = datetime.fromisoformat(str(job["started_at"]).replace("Z", "+00:00"))
-        completed = datetime.fromisoformat(
-            str(job["completed_at"]).replace("Z", "+00:00")
-        )
-    except (KeyError, TypeError, ValueError):
-        return 0
-    return max(0, (completed - started).total_seconds())
+def prewarm_outcomes(stage, jobs, diagnostics, published):
+    marker = f" / {stage} / "
+    failed: set[str] = set()
+    succeeded: set[str] = set()
+    for job in jobs:
+        name = str(job.get("name") or "")
+        if marker not in name:
+            continue
+        formula = name.rsplit(" / ", 1)[-1]
+        kind = job_result(job, diagnostics.get(formula))
+        if kind in PENALTIES:
+            failed.add(formula)
+        elif published and kind == "success":
+            succeeded.add(formula)
+    return failed, succeeded
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", required=True)
     parser.add_argument("--jobs-json", type=Path, required=True)
+    parser.add_argument("--diagnostics", type=Path, required=True)
+    parser.add_argument("--published", action="store_true")
     args = parser.parse_args()
 
-    marker = f" / {args.stage} / "
-    failed: set[str] = set()
-    succeeded: set[str] = set()
-    payload = json.loads(args.jobs_json.read_text())
-    for job in jobs_from(payload):
-        name = str(job.get("name") or "")
-        if marker not in name:
-            continue
-        formula = name.rsplit(" / ", 1)[-1]
-        conclusion = job.get("conclusion")
-        if conclusion == "success":
-            succeeded.add(formula)
-        elif conclusion in FAILED_CONCLUSIONS or (
-            conclusion == "cancelled" and elapsed_seconds(job) >= TIMEOUT_SECONDS
-        ):
-            failed.add(formula)
-
+    jobs = jobs_from(json.loads(args.jobs_json.read_text()))
+    failed, succeeded = prewarm_outcomes(
+        args.stage, jobs, read_diagnostics(args.diagnostics), args.published
+    )
     quarantined = set(read_list(FAILURES))
     quarantined.difference_update(succeeded)
     quarantined.update(failed)

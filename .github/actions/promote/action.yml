@@ -1,0 +1,24 @@
+name: Promote verified candidate
+description: Publish a stable, fast-forward-only homebrew-core snapshot
+inputs:
+  token:
+    description: Token for the core fork
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: ${{ github.repository_owner }}/homebrew-core
+        token: ${{ inputs.token }}
+        ref: intel-candidate
+        path: candidate-core
+        fetch-depth: 1
+    - name: Verify candidate and publish stable main
+      shell: bash
+      run: |
+        ./scripts/retry.sh git -C candidate-core fetch --no-tags --depth=1 origin \
+          +refs/heads/main:refs/remotes/origin/main
+        git -C candidate-core config user.name "github-actions[bot]"
+        git -C candidate-core config user.email "github-actions[bot]@users.noreply.github.com"
+        python3 scripts/promote_stable.py candidate-core --publish

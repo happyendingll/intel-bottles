@@ -1,0 +1,48 @@
+name: audit and clean obsolete bottle assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: Delete only unreferenced bottles older than 14 days
+        type: boolean
+        default: false
+
+concurrency:
+  group: intel-bottles-writer
+  queue: max
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/homebrew-core
+          ref: main
+          path: stable-core
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/homebrew-core
+          ref: intel-candidate
+          path: candidate-core
+          persist-credentials: false
+      - name: Audit both live branches and the active manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DELETE: ${{ inputs.delete }}
+        run: |
+          args=(--core stable-core --core candidate-core --min-age-days 14)
+          if [ "$DELETE" = true ]; then args+=(--delete --yes); fi
+          python3 scripts/prune_release_assets.py "${args[@]}"

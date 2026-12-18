@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   audit:
-    runs-on: macos-15-intel
+    runs-on: ${{ fromJSON(vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     timeout-minutes: 120
     env:
       HOMEBREW_CORE_GIT_REMOTE: https://github.com/Homebrew/homebrew-core

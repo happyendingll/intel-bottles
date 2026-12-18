@@ -1,25 +1,25 @@
 name: sync fork
 
-# Keeps the repository owner's homebrew-core fork equal to upstream plus our bottle blocks.
-# Runs daily so new formula versions arrive; anything whose version moved loses its stale
-# bottle here and gets picked up by the next build run.
-
+# Only the candidate branch changes here. Clients follow stable main.
 on:
   workflow_dispatch:
   schedule:
     - cron: "23 14 * * *"
 
 concurrency:
-  group: sync-fork
-  cancel-in-progress: true
+  group: intel-bottles-writer
+  queue: max
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
   sync:
-    runs-on: macos-15-intel
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ fromJSON(vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
       FORK_REPO: ${{ github.repository_owner }}/homebrew-core
       HOMEBREW_CORE_GIT_REMOTE: https://github.com/${{ github.repository_owner }}/homebrew-core
       HOMEBREW_NO_INSTALL_FROM_API: 1
@@ -28,55 +28,33 @@ jobs:
       HOMEBREW_NO_ENV_HINTS: 1
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
 
       - name: Point Homebrew at the fork (retry once)
         run: ./scripts/retry.sh ./scripts/prepare_homebrew.sh
 
       - name: Authenticate the fork remote
+        env:
+          FORK_TOKEN: ${{ secrets.FORK_TOKEN }}
         run: |
           git config --global user.name  "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git -C "$(brew --repo homebrew/core)" remote set-url origin \
-            "https://x-access-token:${{ secrets.FORK_TOKEN }}@github.com/${FORK_REPO}.git"
+          git -C "$(brew --repo homebrew/core)" remote set-url --push origin \
+            "https://x-access-token:${FORK_TOKEN}@github.com/${FORK_REPO}.git"
 
       - name: Sync (retry once)
         env:
           SYNC_PLAN_PATH: ${{ runner.temp }}/sync-plan.tsv
         run: ./scripts/retry.sh ./scripts/sync_fork.sh
 
-      - name: Record held refresh queue
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add targets.txt
-          if ! git diff --cached --quiet; then
-            git commit -m "targets: refresh held bottles ($(date -u +%Y-%m-%d))"
-            ./scripts/retry.sh git pull --rebase --autostash
-            ./scripts/retry.sh git push
-          else
-            echo "targets.txt already matches the held queue"
-          fi
-
-      - name: Retire obsolete manifests
+      - name: Commit the candidate revision, held queue and retirements together
         run: |
           python3 scripts/retire_manifests.py \
             --plan "$RUNNER_TEMP/sync-plan.tsv" \
             --candidates "$RUNNER_TEMP/retired-manifests"
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A -- manifest/
-          if ! git diff --cached --quiet; then
-            git commit -m "manifest: retire obsolete bottles ($(date -u +%Y-%m-%d))"
-            ./scripts/retry.sh git pull --rebase --autostash
-            ./scripts/retry.sh git push
-          fi
-
-      - name: Delete retired bottle assets
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: >-
-          ./scripts/retry.sh python3 scripts/delete_replaced_assets.py
-          --candidates "$RUNNER_TEMP/retired-manifests"
+          git -C "$(brew --repo homebrew/core)" rev-parse HEAD > candidate.txt
+          ./scripts/record_changes.sh "sync: record Intel candidate" candidate.txt targets.txt manifest/
 
       - name: Capture pipeline baseline
         run: |

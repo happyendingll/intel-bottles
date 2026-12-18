@@ -9,9 +9,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  # Share the normal build queue so a scheduled build cannot start another LLVM
-  # source build or race this workflow while it publishes to homebrew-core.
-  group: build-bottles
+  group: intel-bottles-writer
+  queue: max
   cancel-in-progress: false
 
 permissions:
@@ -20,6 +19,7 @@ permissions:
 
 jobs:
   llvm:
+    if: github.ref == 'refs/heads/main'
     name: LLVM non-PGO build
     uses: ./.github/workflows/_build-stage.yml
     with:
@@ -31,3 +31,15 @@ jobs:
       llvm_single_stage: true
     secrets:
       FORK_TOKEN: ${{ secrets.FORK_TOKEN }}
+
+  promote:
+    needs: llvm
+    if: needs.llvm.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: ./.github/actions/promote
+        with:
+          token: ${{ secrets.FORK_TOKEN }}

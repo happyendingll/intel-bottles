@@ -110,6 +110,10 @@ def main() -> None:
 
     try:
         selected = choose_tag(args.base_tag, releases, existing, assets)
+        # Never overwrite a live asset. A retry after a partial upload can
+        # use a fresh tag even when the old Release has spare capacity.
+        if numbered and selected == current["tag_name"] and existing & assets:
+            selected = next_tag(args.base_tag, max(n for n, _ in numbered))
         old_url = f"https://github.com/{args.repo}/releases/download/{args.base_tag}"
         new_url = f"https://github.com/{args.repo}/releases/download/{selected}"
         retarget_json(jsons, old_url, new_url)

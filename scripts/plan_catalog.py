@@ -1,19 +1,14 @@
-#!/usr/bin/env python3
-"""Select a bounded daily batch of optional Formulae for bottle prewarming.
+"""Select a small, explicitly requested batch of optional Formulae."""
 
-The mandatory targets are handled by build-bottles.yml first. This planner runs against
-the resulting fork, removes anything that already has a usable bottle, and schedules at
-most WARM_LIMIT optional roots. Daily hash ordering prevents a repeatedly failing formula
-from permanently blocking the rest of the catalog without requiring persistent state.
-"""
-
+import json
 import hashlib
 import os
 import sys
 from datetime import datetime, timezone
 
 import brewinfo
-from plan_targets import REPO, emit, levels, read_list
+from plan_targets import POLICY, REPO, emit, read_list, validate_names
+from refresh_policy import manual_waves, tier
 
 WARM_TIMEOUT_MINUTES = 60
 
@@ -22,30 +17,9 @@ def unique(items: list[str]) -> list[str]:
     return list(dict.fromkeys(items))
 
 
-def dependencies(formulae: list[str]) -> dict[str, set[str]]:
-    """Return each formula's complete build dependency set."""
-    if not formulae:
-        return {}
-
-    from plan_targets import brew
-
-    output = brew(
-        "deps", "--formula", "--include-build", "--full-name", "--for-each", *formulae
-    )
-    result = {name: set() for name in formulae}
-    for line in output.splitlines():
-        if ":" not in line:
-            continue
-        name, _, rest = line.partition(":")
-        short = name.strip().split("/")[-1]
-        if short in result:
-            result[short] = {item.split("/")[-1] for item in rest.split()}
-    return result
-
-
 def main() -> None:
     try:
-        limit = int(os.environ.get("WARM_LIMIT", "100"))
+        limit = int(os.environ.get("WARM_LIMIT", "10"))
     except ValueError:
         sys.exit("WARM_LIMIT must be an integer")
     if not 1 <= limit <= 100:
@@ -59,22 +33,20 @@ def main() -> None:
         excluded.update(read_list(REPO / "prewarm-failures.txt"))
     candidates = [name for name in catalog if name not in targets and name not in excluded]
 
-    needs, bottled, missing = brewinfo.classify(candidates)
-    if missing:
-        print(f"note: no longer in homebrew-core: {', '.join(sorted(missing))}", file=sys.stderr)
-    print(
-        f"catalog: {len(candidates)} candidates, {len(bottled)} already bottled, "
-        f"{len(needs)} need a bottle"
-    )
-    if not needs:
-        emit({}, [], timeout_cap=WARM_TIMEOUT_MINUTES)
-        return
-
-    all_deps = dependencies(needs)
-    blocked = {name for name in needs if all_deps.get(name, set()) & excluded}
+    validate_names(candidates)
+    graph = brewinfo.bottle_graph(candidates)
+    needs = [n for n in candidates if not graph[n]["bottled"]]
+    policy = json.loads(POLICY.read_text())
+    unavailable = {
+        n for n, meta in graph.items()
+        if not meta["bottled"] and (meta["unsupported"] or n in targets or n in excluded
+                                    or tier(n, policy) == "manual")
+    }
+    all_deps = {name: set(brewinfo.dependency_closure(graph, name)) for name in needs}
+    blocked = {name for name in needs if name in unavailable or all_deps[name] & unavailable}
     if blocked:
         print(
-            "note: blocked by exclude.txt: " + ", ".join(sorted(blocked)),
+            "note: unavailable optional roots: " + ", ".join(sorted(blocked)),
             file=sys.stderr,
         )
     buildable = [name for name in needs if name not in blocked]
@@ -97,11 +69,7 @@ def main() -> None:
     selected_deps = {
         name: all_deps.get(name, set()) & selected_set for name in selected
     }
-    depth = levels(selected_deps)
-    waves: dict[int, list[str]] = {}
-    for name in selected:
-        waves.setdefault(depth.get(name, 0), []).append(name)
-    emit(waves, selected, timeout_cap=WARM_TIMEOUT_MINUTES)
+    emit(manual_waves(selected_deps), selected, timeout_cap=WARM_TIMEOUT_MINUTES)
 
 
 if __name__ == "__main__":

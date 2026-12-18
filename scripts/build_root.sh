@@ -76,11 +76,11 @@ print(json.load(sys.stdin)["formulae"][0]["urls"]["stable"]["checksum"])
 fetch_with_limit() {
   local limit="$1" formula="$2"
   if command -v gtimeout >/dev/null 2>&1; then
-    gtimeout "$limit" brew fetch --deps --build-bottle --retry "$formula"
+    gtimeout "$limit" brew fetch --deps --build-bottle "$formula"
   elif command -v timeout >/dev/null 2>&1; then
-    timeout "$limit" brew fetch --deps --build-bottle --retry "$formula"
+    timeout "$limit" brew fetch --deps --build-bottle "$formula"
   else
-    brew fetch --deps --build-bottle --retry "$formula" &
+    brew fetch --deps --build-bottle "$formula" &
     local pid=$! rc=0
     ( sleep "$limit"; kill -TERM "$pid" 2>/dev/null ) >/dev/null 2>&1 &
     local watchdog=$!
@@ -90,41 +90,48 @@ fetch_with_limit() {
   fi
 }
 
-# swift-protobuf 1.39 needs Swift 6.2. The Intel Sequoia image defaults to
-# Xcode 16.4, so its Formula asks Homebrew to build Swift 6.4 from source.
-# Xcode 26 is already installed on that image and provides Swift 6.2. Select
-# it for this chain and remove only the Formula's OS-version fallback on this
-# disposable runner, before Homebrew resolves the dependency graph.
-if [ "$ROOT" = "swift-protobuf" ] || [ "$ROOT" = "protoc-gen-grpc-swift" ] || \
-    brew deps --formula -n --include-build "$ROOT" | grep -Fxq swift-protobuf; then
-  xcode_app="/Applications/Xcode_26.0.1.app"
-  if [ ! -d "$xcode_app/Contents/Developer" ]; then
-    echo "Xcode 26.0.1 is missing; cannot use Swift 6.2 for swift-protobuf" >&2
-    exit 1
+TODO="$(python3 "$SCRIPT_DIR/filter_unbottled.py" --root "$ROOT")"
+if [ -z "$TODO" ]; then
+  echo "==> $ROOT: already bottled, nothing to do"
+  exit 0
+fi
+
+# Homebrew filters DEVELOPER_DIR in build subprocesses. On disposable hosted
+# machines set the actual active developer path too. Never use sudo on a local
+# or self-hosted Mac. Prefer a runner's existing Swift 6.2+ installation.
+if grep -Eq '^(swift-protobuf|protoc-gen-grpc-swift|swiftly|swiftdraw|xcresultparser)$' <<< "$TODO"; then
+  if ! xcrun swift --version | grep -Eq 'Swift version (6\.([2-9]|[1-9][0-9]+)|[7-9]\.)'; then
+    xcode_app="$(python3 - <<'PY'
+from pathlib import Path
+import re
+paths = [p for p in Path("/Applications").glob("Xcode_26*.app")
+         if re.fullmatch(r"Xcode_26(?:\.\d+)*\.app", p.name) and (p / "Contents/Developer").is_dir()]
+if not paths:
+    raise SystemExit("Xcode 26 is missing")
+print(max(paths, key=lambda p: tuple(map(int, p.stem.split("_")[1].split(".")))))
+PY
+)"
+    export DEVELOPER_DIR="$xcode_app/Contents/Developer"
+    if [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
+      sudo -n /usr/bin/xcode-select --switch "$DEVELOPER_DIR"
+    fi
   fi
-  export DEVELOPER_DIR="$xcode_app/Contents/Developer"
   swift_version="$(xcrun swift --version)"
-  echo "selected $DEVELOPER_DIR: $swift_version"
-  if ! grep -Eq 'Swift version 6\.(2|3|4)([.[:space:]]|$)' <<< "$swift_version"; then
+  echo "selected $(xcode-select -p): $swift_version"
+  if ! grep -Eq 'Swift version (6\.([2-9]|[1-9][0-9]+)|[7-9]\.)' <<< "$swift_version"; then
     echo "selected Xcode does not provide Swift 6.2 or newer" >&2
     exit 1
   fi
+fi
+if grep -Fxq swift-protobuf <<< "$TODO"; then
   swift_protobuf_formula="$(brew --repo homebrew/core)/Formula/s/swift-protobuf.rb"
   python3 "$SCRIPT_DIR/patch_swift_protobuf_xcode.py" "$swift_protobuf_formula"
   brew ruby -- -c "$swift_protobuf_formula"
   git -C "$(brew --repo homebrew/core)" diff --check -- Formula/s/swift-protobuf.rb
-fi
-
-CHAIN="$(brew deps --formula -n --include-build "$ROOT"; echo "$ROOT")"
-if [ -n "${swift_protobuf_formula:-}" ] && grep -Fxq swift <<< "$CHAIN"; then
-  echo "Swift remains in $ROOT's build chain after selecting Xcode 26" >&2
-  exit 1
-fi
-TODO="$(python3 "$SCRIPT_DIR/filter_unbottled.py" $CHAIN)"
-
-if [ -z "$TODO" ]; then
-  echo "==> $ROOT: everything in its chain is already bottled, nothing to do"
-  exit 0
+  if brew deps --formula --include-build swift-protobuf | grep -Fxq swift; then
+    echo "Swift remains in the build chain after selecting Xcode 26" >&2
+    exit 1
+  fi
 fi
 
 if [ "${CI:-}" = true ]; then
@@ -171,6 +178,7 @@ fi
 cd "$OUT_DIR"
 
 for formula in $TODO; do
+  echo "bottle build started: $formula"
   echo "::group::build $formula"
   df -h / | tail -1
 
@@ -201,6 +209,11 @@ for formula in $TODO; do
       break
     fi
 
+    if grep -Eiq 'reports different checksum|SHA-?256 mismatch|checksum mismatch' "$fetchlog"; then
+      echo "checksum mismatch; refusing to retry the same source" >&2
+      exit 1
+    fi
+
     # Some formulae pull resources with tools the runner image does not ship -- netpbm
     # fetches its documentation over svn. Homebrew names exactly what is missing, so
     # install it and retry immediately rather than backing off against a fixed problem.
@@ -211,8 +224,10 @@ for formula in $TODO; do
       continue
     fi
 
-    echo "    fetch attempt $attempt failed or exceeded ${FETCH_LIMIT_SECONDS}s; backing off 30s"
-    sleep 30
+    if [ "$attempt" != 3 ]; then
+      echo "    fetch attempt $attempt failed or exceeded ${FETCH_LIMIT_SECONDS}s; backing off 30s"
+      sleep 30
+    fi
   done
   if [ "$fetched" != 1 ]; then
     echo "    could not download sources for $formula" >&2
@@ -234,7 +249,11 @@ for formula in $TODO; do
   # -- brew then exits non-zero even though the formula we care about built fine. That is
   # what killed pygobject3: it printed its own success line and still failed the job.
   # Force the links and retry once rather than losing a build to a preinstalled file.
-  if ! brew install --build-bottle --display-times "$formula"; then
+  install_log="$(mktemp)"
+  if ! brew install --build-bottle --display-times "$formula" 2>&1 | tee "$install_log"; then
+    if ! grep -Eiq "Target .*already exists|Could not symlink|brew link.*(step|failed)" "$install_log"; then
+      exit 1
+    fi
     echo "    install failed; forcing dependency links and retrying once"
     for dep in $(brew deps --formula --include-build "$formula") "$formula"; do
       brew link --overwrite --force "$dep" >/dev/null 2>&1 || true
@@ -242,6 +261,7 @@ for formula in $TODO; do
     brew install --build-bottle --display-times "$formula"
   fi
 
+  rm -f "$install_log" "$fetchlog"
   brew bottle --json --no-rebuild --root-url "$BOTTLE_ROOT_URL" "$formula"
   echo "::endgroup::"
 done

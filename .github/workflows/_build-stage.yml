@@ -1,12 +1,21 @@
 name: build stage
 
-# Reusable: builds one stage's root formulae, then publishes everything that stage produced.
-# Called twice by build-bottles.yml -- once for shared/heavy roots, once for the rest, so the
-# second stage pours the first stage's output instead of rebuilding it.
-
+# Callers hold the shared writer lock. Recovery only runs the publish job.
 on:
   workflow_call:
+    outputs:
+      published:
+        description: Whether the full publish step completed
+        value: ${{ jobs.publish.outputs.published }}
     inputs:
+      recover_run:
+        description: Trusted completed build run for publish-only recovery
+        type: string
+        default: ''
+      strict_wave:
+        description: Wait for missing dependencies instead of recompiling them
+        type: boolean
+        default: false
       formulae:
         description: JSON array of root formulae to build
         required: true
@@ -33,6 +42,8 @@ on:
         required: true
 
 env:
+  CORE_BRANCH: intel-candidate
+  HOMEBREW_NO_AUTO_UPDATE: 1
   BOTTLE_ROOT_URL: https://github.com/${{ github.repository }}/releases/download/${{ inputs.release_tag }}
   EXPECTED_BOTTLE_TAG: sequoia
   RELEASE_TAG: ${{ inputs.release_tag }}
@@ -49,11 +60,11 @@ env:
 
 jobs:
   build:
-    # Each matrix entry carries its own runner, so qtwebengine can go to a self-hosted
-    # Intel machine (no 6-hour ceiling) while everything else stays on GitHub's free
-    # macos-15-intel. See runners.json.
+    if: inputs.recover_run == ''
+    permissions:
+      contents: read
     name: ${{ inputs.stage }} / ${{ matrix.entry.formula }}
-    runs-on: ${{ matrix.entry.labels }}
+    runs-on: ${{ matrix.entry.profile != 'selfhosted' && vars.INTEL_RUNNER_LABELS && fromJSON(vars.INTEL_RUNNER_LABELS) || matrix.entry.labels }}
     timeout-minutes: ${{ matrix.entry.timeout }}
     continue-on-error: ${{ inputs.allow_failure }}
     strategy:
@@ -63,126 +74,133 @@ jobs:
         entry: ${{ fromJSON(inputs.formulae) }}
     steps:
       - uses: actions/checkout@v7
-
-      - name: Report disk
-        # Kept as one line for diagnostics. There used to be an Xcode-deleting cleanup
-        # step here, added on GitHub's documented 14 GB figure; the runner actually has
-        # ~160 GB free, so it cost ~5 min a job (3.1 h across a full run) for nothing.
-        run: df -h /
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
 
       - name: Point Homebrew at the fork
         run: |
-          ./scripts/prepare_homebrew.sh
-          git -C "$(brew --repo homebrew/core)" remote -v
+          df -h /
+          ./scripts/retry.sh ./scripts/prepare_homebrew.sh
           actual_tag="$(brew ruby -e 'puts Utils::Bottles.tag')"
           echo "bottle tag: $actual_tag"
-          if [ "$actual_tag" != "$EXPECTED_BOTTLE_TAG" ]; then
-            echo "ERROR: expected bottle tag $EXPECTED_BOTTLE_TAG, got $actual_tag" >&2
-            exit 1
-          fi
+          test "$actual_tag" = "$EXPECTED_BOTTLE_TAG"
 
       - name: Build and bottle
+        id: bottle
+        shell: bash
         env:
+          FORMULA: ${{ matrix.entry.formula }}
           BOTTLE_OUT_DIR: ${{ github.workspace }}/bottles
           LLVM_SINGLE_STAGE: ${{ inputs.llvm_single_stage }}
-        run: ./scripts/build_root.sh "${{ matrix.entry.formula }}"
+          STRICT_WAVE: ${{ inputs.strict_wave }}
+        run: |
+          set -o pipefail
+          ./scripts/build_root.sh "$FORMULA" 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Classify failed build
+        if: failure() && steps.bottle.outcome == 'failure'
+        env:
+          FORMULA: ${{ matrix.entry.formula }}
+        run: python3 scripts/build_outcomes.py diagnose "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/$FORMULA.json"
+
+      - name: Upload diagnostic
+        if: failure() && steps.bottle.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: diagnostic-${{ inputs.stage }}-${{ matrix.entry.formula }}
+          path: ${{ runner.temp }}/${{ matrix.entry.formula }}.json
+          retention-days: 7
+          overwrite: true
 
       - name: Upload bottles
-        if: always()
+        if: always() && !cancelled()
         uses: actions/upload-artifact@v7
         with:
           name: bottles-${{ inputs.stage }}-${{ matrix.entry.formula }}
           path: bottles/
           if-no-files-found: ignore
+          compression-level: 0
           retention-days: 7
+          overwrite: true
 
   publish:
     name: publish ${{ inputs.stage }}
     needs: build
-    if: always()
-    runs-on: macos-15-intel
+    if: always() && !cancelled()
+    runs-on: ${{ fromJSON(vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     permissions:
       actions: read
       contents: write
+    outputs:
+      published: ${{ steps.record.outputs.published }}
+    env:
+      RECOVER_RUN: ${{ inputs.recover_run }}
+      STAGE: ${{ inputs.stage }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Check the recovery source before downloading
+        if: inputs.recover_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RECOVER_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RECOVER_RUN" > "$RUNNER_TEMP/source.json"
+          python3 scripts/stage_bottles.py --check-run "$RUNNER_TEMP/source.json"
 
       - uses: actions/download-artifact@v8
         with:
           pattern: bottles-${{ inputs.stage }}-*
           path: bottles/
-          # Unmerged: one directory per job. Merging collapses same-named bottles from
-          # jobs that each built a shared dependency, which is how a tarball and a
-          # checksum from different builds got published together.
           merge-multiple: false
+          github-token: ${{ inputs.recover_run && github.token || '' }}
+          run-id: ${{ inputs.recover_run || github.run_id }}
 
-      - name: Point Homebrew at the fork
-        run: ./scripts/prepare_homebrew.sh
+      - name: Point Homebrew at the candidate
+        run: ./scripts/retry.sh ./scripts/prepare_homebrew.sh
 
       - name: Authenticate the fork remote
-        run: |
-          git config --global user.name  "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git -C "$(brew --repo homebrew/core)" remote set-url origin \
-            "https://x-access-token:${{ secrets.FORK_TOKEN }}@github.com/${FORK_REPO}.git"
-
-      - name: Publish
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORK_TOKEN: ${{ secrets.FORK_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git -C "$(brew --repo homebrew/core)" remote set-url --push origin \
+            "https://x-access-token:${FORK_TOKEN}@github.com/${FORK_REPO}.git"
+
+      - name: Verify and publish the batch
+        env:
+          GH_TOKEN: ${{ github.token }}
           BOTTLE_DIR: ${{ github.workspace }}/bottles
-          STAGE: ${{ inputs.stage }}
         run: ./scripts/publish.sh
 
-      - name: Record manifest
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Record manifest and candidate revision
+        id: record
         run: |
-          if ls bottles/.staged/*.bottle.json >/dev/null 2>&1; then
-            replaced="$RUNNER_TEMP/replaced-manifests"
-            rm -rf -- "$replaced"
-            mkdir -p "$replaced"
-            for new in bottles/.staged/*.bottle.json; do
-              base="$(basename "$new")"
-              formula="${base%%--*}"
-              for old in manifest/"$formula"--*.bottle.json; do
-                [ -e "$old" ] || continue
-                [ "$(basename "$old")" = "$base" ] && continue
-                # Only current manifests are operational; Git history retains replaced ones.
-                cp "$old" "$replaced/"
-                rm -- "$old"
-              done
-            done
-            cp bottles/.staged/*.bottle.json manifest/
-            git add manifest/
-            if [ -n "$(git status --porcelain)" ]; then
-              git commit -m "manifest: ${{ inputs.stage }} ($(date -u +%Y-%m-%d))"
-              git pull --rebase --autostash
-              git push
-            fi
-          fi
+          ./scripts/record_manifest.sh
+          echo "published=true" >> "$GITHUB_OUTPUT"
 
-      - name: Delete replaced bottle assets
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: >-
-          python3 scripts/delete_replaced_assets.py
-          --candidates "$RUNNER_TEMP/replaced-manifests"
+      - name: Download prewarm diagnostics
+        if: ${{ !cancelled() && startsWith(inputs.stage, 'warm-') }}
+        uses: actions/download-artifact@v8
+        with:
+          pattern: diagnostic-${{ inputs.stage }}-*
+          path: ${{ runner.temp }}/diagnostics
+          merge-multiple: true
 
       - name: Record prewarm failures
-        if: always() && startsWith(inputs.stage, 'warm-')
+        if: ${{ !cancelled() && startsWith(inputs.stage, 'warm-') }}
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          STAGE: ${{ inputs.stage }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED: ${{ steps.record.outputs.published }}
         run: |
-          gh api --paginate --slurp \
-            "/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" \
-            > "$RUNNER_TEMP/prewarm-jobs.json"
-          python3 scripts/update_prewarm_failures.py \
-            --stage "$STAGE" \
-            --jobs-json "$RUNNER_TEMP/prewarm-jobs.json"
-          git add prewarm-failures.txt
-          if ! git diff --cached --quiet; then
-            git commit -m "prewarm failures: $STAGE ($(date -u +%Y-%m-%d))"
-            git pull --rebase --autostash
-            git push
-          fi
+          ./scripts/fetch_jobs.sh "$RUNNER_TEMP/prewarm-jobs.json"
+          args=(--stage "$STAGE" --jobs-json "$RUNNER_TEMP/prewarm-jobs.json")
+          if [ "$PUBLISHED" = true ]; then args+=(--published); fi
+          python3 scripts/update_prewarm_failures.py "${args[@]}" \
+            --diagnostics "$RUNNER_TEMP/diagnostics"
+          ./scripts/record_changes.sh "prewarm failures: $STAGE" prewarm-failures.txt

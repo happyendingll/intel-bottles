@@ -1,0 +1,46 @@
+name: recover published bottles
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed build-bottles run ID with unexpired artifacts
+        required: true
+        type: string
+      wave:
+        description: Publish this wave without rebuilding
+        required: true
+        type: choice
+        options: [wave0, wave1, wave2, wave3, wave4]
+
+concurrency:
+  group: intel-bottles-writer
+  queue: max
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/_build-stage.yml
+    with:
+      formulae: '[]'
+      stage: ${{ inputs.wave }}
+      recover_run: ${{ inputs.run_id }}
+    secrets:
+      FORK_TOKEN: ${{ secrets.FORK_TOKEN }}
+
+  promote:
+    needs: recover
+    if: needs.recover.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: ./.github/actions/promote
+        with:
+          token: ${{ secrets.FORK_TOKEN }}

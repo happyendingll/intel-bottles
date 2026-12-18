@@ -30,9 +30,8 @@ def main() -> None:
     for path in sorted(MANIFEST.glob("*.bottle.json")):
         try:
             data = json.loads(path.read_text())
-        except json.JSONDecodeError:
-            print(f"skipping unreadable {path.name}", file=sys.stderr)
-            continue
+        except json.JSONDecodeError as exc:
+            sys.exit(f"invalid active manifest {path.name}: {exc}")
         for full_name, payload in data.items():
             formula = payload.get("formula") or {}
             entries.append(
@@ -70,7 +69,7 @@ def main() -> None:
             continue
         now = upstream.get(entry["name"])
         if now is None:
-            dropped.append((entry, "no longer in homebrew-core"))
+            sys.exit(f"Homebrew failed to resolve the existing Formula {entry['name']}; refusing DROP")
         elif now == entry["version"]:
             current.append(entry)
         elif entry["revision"] and entry["path"]:
@@ -105,7 +104,7 @@ def main() -> None:
     )
     for entry, now in held:
         print(
-            f"  hold: {entry['name']} stays at {entry['version']} (upstream {now}) "
+            f"  hold: {entry['name']} manifest {entry['version']} (candidate {now}) "
             f"until CI bottles it",
             file=sys.stderr,
         )

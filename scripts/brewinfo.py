@@ -16,7 +16,9 @@ Formula names are passed via HOMEBREW_FORMULAE because brew strips non-HOMEBREW_
 from the environment it hands to `brew ruby`.
 """
 
+import json
 import os
+from pathlib import Path
 import subprocess
 
 _RUBY = """
@@ -82,3 +84,35 @@ def all_bottles(names: list[str]) -> set[str]:
         for name, state, _, bottle_tag in _run(names)
         if state == "bottled" and bottle_tag == "all"
     }
+
+
+def bottle_graph(names: list[str]) -> dict[str, dict]:
+    if not names:
+        return {}
+    code = Path(__file__).with_name("bottle_graph.rb").read_text()
+    result = subprocess.run(
+        ["brew", "ruby", "-e", code], capture_output=True, text=True,
+        env=dict(os.environ, HOMEBREW_FORMULAE=" ".join(names), HOMEBREW_DEVELOPER="1"),
+    )
+    if result.returncode:
+        raise RuntimeError(f"could not inspect Homebrew dependencies:\n{result.stderr}")
+    graph = json.loads(result.stdout)
+    if not isinstance(graph, dict) or not set(names) <= graph.keys():
+        raise ValueError("incomplete Homebrew dependency graph")
+    return graph
+
+
+def dependency_closure(graph: dict[str, dict], root: str) -> list[str]:
+    """Return dependencies in build order with each name included once."""
+    visited = {root}
+    ordered = []
+
+    def visit(name):
+        for child in graph[name]["deps"]:
+            if child not in visited:
+                visited.add(child)
+                visit(child)
+                ordered.append(child)
+
+    visit(root)
+    return ordered

@@ -21,7 +21,7 @@ fi
 
 attempt=1
 while true; do
-  echo "==> attempt $attempt/$attempts: $*"
+  echo "==> attempt $attempt/$attempts: $1" >&2
   "$@"
   status=$?
   if [ "$status" -eq 0 ]; then

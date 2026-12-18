@@ -29,53 +29,18 @@ set -euo pipefail
 
 STAGING="$BOTTLE_DIR/.staged"
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-rm -rf "$STAGING"
-mkdir -p "$STAGING"
-
+python3 "$REPO_DIR/scripts/stage_bottles.py"
 shopt -s nullglob
-kept=0
-skipped=0
-
-for json in "$BOTTLE_DIR"/*.bottle.json "$BOTTLE_DIR"/*/*.bottle.json; do
-  base="$(basename "$json" .json)"
-  tarball="$(dirname "$json")/${base}.tar.gz"
-
-  if [ ! -f "$tarball" ]; then
-    echo "==> $base: no tarball beside the json, skipping" >&2
-    skipped=$((skipped + 1))
-    continue
+verified=("$STAGING"/*.bottle.json)
+if [ "${#verified[@]}" -eq 0 ]; then
+  # A planned missing wave with zero valid pairs is not a successful
+  # publication. Do not unblock later waves or promote an empty batch.
+  if [ "$STAGE" = llvm-single-stage ]; then
+    echo "==> LLVM already bottled or no output"
+    exit 0
   fi
-
-  expected="$(python3 -c '
-import json, sys
-d = json.load(open(sys.argv[1]))
-tags = next(iter(d.values()))["bottle"]["tags"]
-expected_tag = sys.argv[2]
-if set(tags) != {expected_tag}:
-    raise SystemExit(f"expected only bottle tag {expected_tag!r}, got {sorted(tags)!r}")
-print(tags[expected_tag]["sha256"])
-' "$json" "$EXPECTED_BOTTLE_TAG")"
-  actual="$(shasum -a 256 "$tarball" | cut -d" " -f1)"
-
-  if [ "$expected" != "$actual" ]; then
-    echo "==> $base: checksum mismatch (json=$expected file=$actual), refusing to publish" >&2
-    skipped=$((skipped + 1))
-    continue
-  fi
-
-  if [ -e "$STAGING/$(basename "$tarball")" ]; then
-    echo "==> $base: duplicate build from another job, keeping the first verified copy"
-    continue
-  fi
-
-  cp "$json" "$tarball" "$STAGING/"
-  kept=$((kept + 1))
-done
-
-echo "==> $kept bottle(s) verified, $skipped skipped"
-if [ "$kept" -eq 0 ]; then
-  echo "==> nothing to publish"
-  exit 0
+  echo "no verified bottles for $STAGE; stopping publication" >&2
+  exit 1
 fi
 
 cd "$STAGING"
@@ -104,14 +69,14 @@ if ! gh release view "$RELEASE_TAG" -R "$BOTTLES_REPO" >/dev/null 2>&1; then
     --notes "Rolling release of macOS Intel bottles. Managed by CI; do not delete."
 fi
 echo "==> uploading $(ls ./*.bottle.tar.gz | wc -l | tr -d " ") asset(s)"
-gh release upload "$RELEASE_TAG" ./*.bottle.tar.gz --clobber -R "$BOTTLES_REPO"
+gh release upload "$RELEASE_TAG" ./*.bottle.tar.gz -R "$BOTTLES_REPO"
 
 cd "$CORE_REPO"
 if [ -n "$(git status --porcelain)" ]; then
   git add -A
   git commit -m "Intel bottles: $STAGE ($(date -u +%Y-%m-%d))"
-  git push origin HEAD:main
-  echo "==> pushed bottle blocks to the fork"
+  git push origin HEAD:refs/heads/intel-candidate
+  echo "==> pushed bottle blocks to intel-candidate"
 else
   echo "==> fork unchanged"
 fi
