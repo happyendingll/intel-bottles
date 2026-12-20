@@ -1,0 +1,137 @@
+{
+  "kalign": {
+    "formula": {
+      "name": "kalign",
+      "pkg_version": "4.0.1",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/k/kalign.rb",
+      "tap_git_path": "Formula/k/kalign.rb",
+      "tap_git_revision": "e7cdd4566f3035da4e053b5099b15e02f9e6ada3",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Fast multiple sequence alignment program for biological sequences",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/TimoLassmann/kalign"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-20T18:56:57Z",
+      "tags": {
+        "sequoia": {
+          "filename": "kalign-4.0.1.sequoia.bottle.tar.gz",
+          "local_filename": "kalign--4.0.1.sequoia.bottle.tar.gz",
+          "sha256": "cf914ba7f26c46d62d27159649d49679eb15c3018d9c933d04534bd443a30512",
+          "tab": {
+            "homebrew_version": "7.0.21-dirty",
+            "changed_files": [],
+            "linkage_files": [
+              "lib/libkalign.4.0.1.dylib"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1797488905,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "libomp",
+                "version": "23.1.8",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "23.1.8",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+                "name": "libomp",
+                "versionInfo": "23.1.8",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/libomp-23.1.8.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cf390b1ac1fac2d19b397f71166ce6f5dbbe259c609238564cde55db848c1799"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libomp@23.1.8",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-kalign"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-kalign-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/kalign"
+          ],
+          "all_files": [
+            ".brew/kalign.rb",
+            "AUTHORS",
+            "COPYING",
+            "ChangeLog",
+            "INSTALL_RECEIPT.json",
+            "README.md",
+            "bin/kalign",
+            "include/kalign/kalign.h",
+            "include/kalign/kalign_export.h",
+            "lib/cmake/kalign/kalignConfig.cmake",
+            "lib/cmake/kalign/kalignConfigVersion.cmake",
+            "lib/cmake/kalign/kalignTargets-release.cmake",
+            "lib/cmake/kalign/kalignTargets.cmake",
+            "lib/libkalign.4.0.1.dylib",
+            "lib/libkalign.4.dylib",
+            "lib/libkalign.dylib",
+            "sbom.spdx.json"
+          ],
+          "installed_size": 760424
+        }
+      }
+    }
+  }
+}

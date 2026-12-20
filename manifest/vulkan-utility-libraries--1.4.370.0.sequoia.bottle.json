@@ -1,0 +1,140 @@
+{
+  "vulkan-utility-libraries": {
+    "formula": {
+      "name": "vulkan-utility-libraries",
+      "pkg_version": "1.4.370.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/v/vulkan-utility-libraries.rb",
+      "tap_git_path": "Formula/v/vulkan-utility-libraries.rb",
+      "tap_git_revision": "e7cdd4566f3035da4e053b5099b15e02f9e6ada3",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Utility Libraries for Vulkan",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/KhronosGroup/Vulkan-Utility-Libraries"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
+      "cellar": "any_skip_relocation",
+      "rebuild": 0,
+      "date": "2026-12-20T19:25:30Z",
+      "tags": {
+        "sequoia": {
+          "filename": "vulkan-utility-libraries-1.4.370.0.sequoia.bottle.tar.gz",
+          "local_filename": "vulkan-utility-libraries--1.4.370.0.sequoia.bottle.tar.gz",
+          "sha256": "e83feff401617ef84563e05c21b84b0a3849f5de67c327f289ee8422db0b676a",
+          "tab": {
+            "homebrew_version": "7.0.21-dirty",
+            "changed_files": [],
+            "linkage_files": [],
+            "binary_relocation_files": [],
+            "source_modified_time": 1796496169,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "vulkan-headers",
+                "version": "1.4.370.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.4.370.0",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-vulkan-headers-1.2e.4.2e.370.2e.0",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-vulkan-headers-1.2e.4.2e.370.2e.0",
+                "name": "vulkan-headers",
+                "versionInfo": "1.4.370.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/vulkan-headers/blobs/sha256:d8a051e013b3801dbe4dc861b3a701bbd602e922f154350aced59d094f106559",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "d8a051e013b3801dbe4dc861b3a701bbd602e922f154350aced59d094f106559"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/vulkan-headers@1.4.370.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-vulkan-headers-1.2e.4.2e.370.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-vulkan-utility-libraries"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-vulkan-utility-libraries-src"
+              }
+            ]
+          },
+          "path_exec_files": [],
+          "all_files": [
+            ".brew/vulkan-utility-libraries.rb",
+            "INSTALL_RECEIPT.json",
+            "LICENSE.md",
+            "README.md",
+            "include/vulkan/layer/vk_layer_settings.h",
+            "include/vulkan/layer/vk_layer_settings.hpp",
+            "include/vulkan/utility/vk_concurrent_unordered_map.hpp",
+            "include/vulkan/utility/vk_dispatch_table.h",
+            "include/vulkan/utility/vk_format_utils.h",
+            "include/vulkan/utility/vk_safe_struct.hpp",
+            "include/vulkan/utility/vk_safe_struct_utils.hpp",
+            "include/vulkan/utility/vk_small_containers.hpp",
+            "include/vulkan/utility/vk_sparse_range_map.hpp",
+            "include/vulkan/utility/vk_struct_helper.hpp",
+            "include/vulkan/vk_enum_string_helper.h",
+            "lib/cmake/VulkanUtilityLibraries/VulkanUtilityLibraries-targets-release.cmake",
+            "lib/cmake/VulkanUtilityLibraries/VulkanUtilityLibraries-targets.cmake",
+            "lib/cmake/VulkanUtilityLibraries/VulkanUtilityLibrariesConfig.cmake",
+            "lib/cmake/VulkanUtilityLibraries/VulkanUtilityLibrariesConfigVersion.cmake",
+            "lib/libVulkanLayerSettings.a",
+            "lib/libVulkanSafeStruct.a",
+            "sbom.spdx.json",
+            "share/vulkan/layers_settings_schema.json",
+            "share/vulkan/validate_json_schema.py"
+          ],
+          "installed_size": 8546162
+        }
+      }
+    }
+  }
+}
