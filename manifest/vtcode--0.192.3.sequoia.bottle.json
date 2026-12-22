@@ -1,0 +1,166 @@
+{
+  "vtcode": {
+    "formula": {
+      "name": "vtcode",
+      "pkg_version": "0.192.3",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/v/vtcode.rb",
+      "tap_git_path": "Formula/v/vtcode.rb",
+      "tap_git_revision": "94fc5231c48d9480483626260e9aaa21d13ac46f",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "CLI Semantic Coding Agent",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://vinhnx.github.io"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
+      "cellar": "any_skip_relocation",
+      "rebuild": 0,
+      "date": "2026-12-22T03:05:12Z",
+      "tags": {
+        "sequoia": {
+          "filename": "vtcode-0.192.3.sequoia.bottle.tar.gz",
+          "local_filename": "vtcode--0.192.3.sequoia.bottle.tar.gz",
+          "sha256": "78d9dee3e878183fa8bcc0dec0e776cad2e9f6bf824d725025ca29f23fa94db0",
+          "tab": {
+            "homebrew_version": "7.0.22-dirty",
+            "changed_files": [],
+            "linkage_files": [],
+            "binary_relocation_files": [],
+            "source_modified_time": 1153704088,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "pcre2",
+                "version": "10.50",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "10.50",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "ripgrep",
+                "version": "16.0.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "16.0.0",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+              "SPDXRef-Package-SPDXRef-ripgrep-16.2e.0.2e.0",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+                "name": "pcre2",
+                "versionInfo": "10.50",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/pcre2-10.50.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "c0a000074b511b0196cb254cee79bae4eac2730c91298f4bafe171a3cba10658"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/pcre2@10.50",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ripgrep-16.2e.0.2e.0",
+                "name": "ripgrep",
+                "versionInfo": "16.0.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Unlicense",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/ripgrep-16.0.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "b3877dc31b3860d86f65761698ebe3ed468ca877b5d13bc86401ef1eb42fd4bc"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/ripgrep@16.0.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-vtcode"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ripgrep-16.2e.0.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-vtcode"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-vtcode-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/vtcode"
+          ],
+          "all_files": [
+            ".brew/vtcode.rb",
+            ".crates.toml",
+            ".crates2.json",
+            "CHANGELOG.md",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "LICENSE-MIT",
+            "README.md",
+            "bin/vtcode",
+            "sbom.spdx.json"
+          ],
+          "installed_size": 44126869
+        }
+      }
+    }
+  }
+}
