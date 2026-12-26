@@ -2,34 +2,34 @@
   "onnx": {
     "formula": {
       "name": "onnx",
-      "pkg_version": "1.23.2_2",
+      "pkg_version": "1.24.0_1",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/o/onnx.rb",
       "tap_git_path": "Formula/o/onnx.rb",
-      "tap_git_revision": "d53acd8de015b60912542f0c8669a401ca44e849",
+      "tap_git_revision": "13bedbb8057fe078db76d65202485dea05a984a7",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Open standard for machine learning interoperability",
       "license": "Apache-2.0",
       "homepage": "https://onnx.ai/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-12-13T17:35:10Z",
+      "date": "2026-12-26T00:28:44Z",
       "tags": {
         "sequoia": {
-          "filename": "onnx-1.23.2_2.sequoia.bottle.tar.gz",
-          "local_filename": "onnx--1.23.2_2.sequoia.bottle.tar.gz",
-          "sha256": "fe56ece72715ed89c8f61c2e307472ec52b3f7d29d33017a3b60648a1cfcb3a7",
+          "filename": "onnx-1.24.0_1.sequoia.bottle.tar.gz",
+          "local_filename": "onnx--1.24.0_1.sequoia.bottle.tar.gz",
+          "sha256": "4cf20d61b732ad605a16a1fa3ecc9309323088d0f2afbd423a89a25dd241760a",
           "tab": {
-            "homebrew_version": "7.0.21-dirty",
+            "homebrew_version": "7.0.22-dirty",
             "changed_files": [],
             "linkage_files": [
               "lib/libonnx.dylib",
               "lib/libonnx_proto.dylib"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1791241389,
+            "source_modified_time": 1797562412,
             "compiler": "clang",
             "runtime_dependencies": [
               {
@@ -43,12 +43,12 @@
               },
               {
                 "full_name": "protobuf",
-                "version": "37.0",
+                "version": "37.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "37.0",
+                "pkg_version": "37.1",
                 "declared_directly": true,
-                "compatibility_version": 8
+                "compatibility_version": 9
               }
             ],
             "arch": "x86_64",
@@ -65,7 +65,7 @@
           "sbom": {
             "documentDescribes": [
               "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
-              "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
+              "SPDXRef-Package-SPDXRef-protobuf-37.2e.1",
               "SPDXRef-Compiler"
             ],
             "packages": [
@@ -93,24 +93,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-protobuf-37.2e.1",
                 "name": "protobuf",
-                "versionInfo": "37.0",
+                "versionInfo": "37.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-3-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/protobuf-37.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/protobuf-37.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "84685bd1408a89801bee0624920d595318f646748fbd12e2e33b84723faf1b7a"
+                    "checksumValue": "f0303e26c960d408724819f261655f45b94f035ab83d410279f84fd2212ac496"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/protobuf@37.0",
+                    "referenceLocator": "pkg:brew/protobuf@37.1",
                     "referenceType": "purl"
                   }
                 ]
@@ -135,7 +135,7 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-onnx"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-protobuf-37.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-protobuf-37.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-onnx"
               },
@@ -226,14 +226,21 @@
             "include/onnx/version_converter/adapters/compatible.h",
             "include/onnx/version_converter/adapters/dropout_11_12.h",
             "include/onnx/version_converter/adapters/extend_supported_types.h",
+            "include/onnx/version_converter/adapters/gemm_29_28.h",
             "include/onnx/version_converter/adapters/gemm_6_7.h",
             "include/onnx/version_converter/adapters/gemm_7_6.h",
             "include/onnx/version_converter/adapters/gridsample_19_20.h",
             "include/onnx/version_converter/adapters/group_normalization_20_21.h",
+            "include/onnx/version_converter/adapters/group_normalization_21_20.h",
+            "include/onnx/version_converter/adapters/hamming_window.h",
             "include/onnx/version_converter/adapters/maxpool_8_7.h",
+            "include/onnx/version_converter/adapters/mean_variance_normalization_29_28.h",
+            "include/onnx/version_converter/adapters/nd_indices_29_28.h",
             "include/onnx/version_converter/adapters/no_previous_version.h",
             "include/onnx/version_converter/adapters/optional_ops.h",
             "include/onnx/version_converter/adapters/pad_10_11.h",
+            "include/onnx/version_converter/adapters/pad_18_17.h",
+            "include/onnx/version_converter/adapters/pad_19_18.h",
             "include/onnx/version_converter/adapters/q_dq_21_20.h",
             "include/onnx/version_converter/adapters/quantize_linear_28_27.h",
             "include/onnx/version_converter/adapters/range_27_26.h",
@@ -242,6 +249,7 @@
             "include/onnx/version_converter/adapters/reshape_4_5.h",
             "include/onnx/version_converter/adapters/reshape_5_4.h",
             "include/onnx/version_converter/adapters/resize_10_11.h",
+            "include/onnx/version_converter/adapters/resize_12_13.h",
             "include/onnx/version_converter/adapters/resize_18_17.h",
             "include/onnx/version_converter/adapters/scan_8_9.h",
             "include/onnx/version_converter/adapters/scan_9_8.h",
@@ -272,7 +280,7 @@
             "lib/libonnx_proto.dylib",
             "sbom.spdx.json"
           ],
-          "installed_size": 6881421
+          "installed_size": 7084348
         }
       }
     }
