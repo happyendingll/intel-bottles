@@ -33,11 +33,17 @@ def choose(run, repo, jobs, annotations, artifacts):
             continue
         if publish:
             wave = publish[2]
-            if not any(not a["expired"] and a["name"].startswith(f"bottles-{wave}-") for a in artifacts()):
+            live = {a["name"] for a in artifacts() if not a["expired"]}
+            if not any(name.startswith(f"bottles-{wave}-") for name in live):
                 return None
             # Do not re-run the build matrix or downstream waves against a newer snapshot.
+            inputs = {"run_id": str(run["id"]), "wave": wave}
+            # Automatic waves have one pair per job and an Intel plan. Manual
+            # jobs may also contain unplanned dependencies and require Homebrew.
+            if run["event"] == "workflow_run" and "pipeline-context" in live:
+                inputs["exact_snapshot"] = True
             return ("actions/workflows/recover-bottles.yml/dispatches",
-                    {"ref": "main", "inputs": {"run_id": str(run["id"]), "wave": wave}})
+                    {"ref": "main", "inputs": inputs})
         if any(j["id"] != job["id"] and j["conclusion"] != "skipped" for j in jobs):
             return None
         return (f"actions/jobs/{job['id']}/rerun", {})

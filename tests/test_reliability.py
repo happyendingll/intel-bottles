@@ -36,6 +36,11 @@ class ReliabilityTests(unittest.TestCase):
         action, body = pick(job)
         self.assertEqual(action, "actions/workflows/recover-bottles.yml/dispatches")
         self.assertEqual(body, {"ref": "main", "inputs": {"run_id": "42", "wave": "wave0"}})
+        artifacts = [ART, ART | dict(name="pipeline-context")]
+        _, auto = pick(job, items=artifacts)
+        self.assertTrue(auto["inputs"]["exact_snapshot"])
+        _, manual = pick(job, RUN | dict(event="workflow_dispatch"), items=artifacts)
+        self.assertNotIn("exact_snapshot", manual["inputs"])
         self.assertIsNone(pick(job, items=[ART | dict(expired=True)]))
         self.assertIsNone(pick(job | dict(name="wave 1 / publish wave1")))
         self.assertIsNone(pick(job | dict(name="wave 0 / publish wave1")))

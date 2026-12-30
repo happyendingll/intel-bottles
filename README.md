@@ -47,7 +47,7 @@ GitHub 可能延迟调度。只有成功同步才会进入[构建计划](.github
 - 到期后因预算不足的任务保留原排队日期。核心包优先，普通包逾期一周后提升到常用工具级别。
 - 到期的包可提前带上其缺失依赖。已装瓶依赖只展开运行时依赖。新依赖同样计入预算，每轮只调度一次。
 - 每次最多处理 5 层依赖，更长的依赖链分轮推进。在上一批发布成功后再开始下一批。自动任务发现依赖还缺 bottle 时暂缓，不在多个根包内重复编译。循环依赖和超深依赖见报告。
-- 手动运行 **build bottles** 并填写空格分隔的 Formula 名称，可优先处理安全修复、重型包或复测冷却中的包。显式指定时绕过节奏、预算与冷却，仍校验平台和哈希。留空沿用日常策略。
+- 手动运行 **build bottles** 并填写空格分隔的 Formula 名称，可优先处理安全修复、重型包或复测冷却中的包。显式指定时绕过节奏、预算与冷却，仍校验平台和哈希。留空沿用日常策略。手动运行默认勾选 `candidate_only`，只写入候选分支。
 
 ### 候选分支与稳定分支
 
@@ -57,8 +57,10 @@ GitHub 可能延迟调度。只有成功同步才会进入[构建计划](.github
 2. 构建和按批发布都核对 `candidate.txt` 记录的提交。每个任务的 JSON 和压缩包分目录校验，
    通过后才写入滚动 Release、候选分支和 [manifest](manifest/)。
    Release 达到 900 个资产的安全阈值或已有同名文件时切换新编号，避免覆盖客户端仍在使用的文件。
-3. 任一计划批次没有合格产物时停止后续批次和晋级。所有批次完成发布后，Ubuntu 任务检查候选提交和清单，再以当前稳定分支为父提交更新
-   `main`。候选分支可以先于稳定分支。如果发布中断，稳定分支仍停在前一次提交。
+3. 零产物批次会阻止后续批次。Ubuntu 发布任务核对候选提交和清单，比较稳定分支的自建 bottle 覆盖。
+   批次未完成、覆盖净减少，或每日、常用、专项和受保护的包丢失时，只允许补入缺失的 bottle。
+   补入要求配方除 bottle 块外完全一致、运行依赖文件未变。没有符合条件的包时保持原提交。
+   [backfill stable bottles](.github/workflows/backfill-stable.yml) 可单独执行同样的增量补入。
 4. 对仍在等待的叶子包，只有稳定分支已有与旧清单匹配的完整 Formula 和 bottle、
    没有识别到下游依赖、运行时依赖文件未变且未超过 14 天时，才考虑保留整个旧配方。
    核心包、被禁用的包和涉及共享依赖变化的包不做这种保留。未能保留时，客户端可能回退到源码构建。
@@ -80,7 +82,8 @@ GitHub 可能延迟调度。只有成功同步才会进入[构建计划](.github
 - **[recover published bottles](.github/workflows/recover-bottles.yml)** 用原构建的数字 run ID 和
   `wave0` 至 `wave4` 中的一个批次恢复发布。仅接受本仓库 `main` 的已结束构建，产物保留 7 天。
   如有多个批次需要恢复，按依赖顺序执行。版本、配方、相关依赖或公共构建文件变化时会跳过或拒绝发布。
-  候选提交与本仓库不一致时先运行同步。
+  恢复只写候选。勾选 `exact_snapshot` 可用 Ubuntu 校验和发布已有产物，要求原计划、批次、版本、配方摘要和整个候选提交一致，且只支持标准的单标签 bottle 块。候选已变化时改用默认的 Intel 路径重新核对依赖。
+- [调度重试](.github/workflows/retry-unassigned.yml) 检查首次失败的运行。只有 GitHub 明确报告托管机器未接单、任务没有执行步骤时，才尝试重跑同步、计划或恢复任务。发布任务未接单时，优先使用未过期的原批次产物。
 - **[audit and clean obsolete bottle assets](.github/workflows/cleanup-bottles.yml)** 默认只读。
   手动勾选删除后，仍需核对两个分支和当前清单。仅清理创建超过 14 天且无引用的 bottle，
   保留 Release 本身。
@@ -162,14 +165,18 @@ and checks critical packages daily. Expensive toolchains require explicit dispat
 See [refresh-policy.json](refresh-policy.json) for the lists and thresholds.
 
 Each wave publishes verified assets to the candidate before downstream jobs run.
-The final job checks the recorded revision and manifests before advancing stable
-main. Eligible leaf packages may retain their entire previous Formula for up to
+The final job checks the recorded revision, manifests and stable coverage.
+Incomplete waves, a net decrease or loss of protected packages limit publication
+to missing bottles on identical recipes with unchanged runtime dependencies. Eligible leaf packages may retain their entire previous Formula for up to
 14 days when runtime dependencies remain unchanged. Source builds remain possible
 when a previous version cannot be retained safely.
 
 Run **build bottles** with explicit roots to bypass timing and retry limits.
 Use **recover published bottles** with a trusted run ID and wave to verify and
-publish compatible artifacts within seven days. Catalog generation, prewarming and
+publish compatible artifacts within seven days. Recovery only updates the
+candidate. Manual builds default to candidate only. Use `exact_snapshot` for
+Ubuntu recovery when the full candidate commit still matches the Intel build.
+Use **backfill stable bottles** to add compatible missing bottles independently. Catalog generation, prewarming and
 cleanup are independent manual workflows. Cleanup defaults to audit only.
 
 ## Runner assignment
@@ -182,6 +189,9 @@ Never attach a personal workstation or a persistent shared runner.
 
 - To move a specific build, edit `assign` in [runners.json](runners.json).
   The `selfhosted` profile requires the extra `intel-bottles-ephemeral` label.
+- Set `INTEL_CONTROL_RUNNER_LABELS` to reserve separate disposable Intel machines
+  for sync, planning and Homebrew publication. This takes priority over the global
+  setting for those jobs. Compilation keeps its own runner selection.
 - To migrate all default Intel jobs including sync, planning and publication,
   set the repository variable `INTEL_RUNNER_LABELS` to a JSON array such as
   `["self-hosted","macOS","X64","intel-bottles-ephemeral"]`. Leave it unset
