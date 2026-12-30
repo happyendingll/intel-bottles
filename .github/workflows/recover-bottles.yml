@@ -33,14 +33,4 @@ jobs:
     secrets:
       FORK_TOKEN: ${{ secrets.FORK_TOKEN }}
 
-  promote:
-    needs: recover
-    if: needs.recover.outputs.published == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-      - uses: ./.github/actions/promote
-        with:
-          token: ${{ secrets.FORK_TOKEN }}
+  # Recovery never advances stable. Re-evaluate coverage in the next build.

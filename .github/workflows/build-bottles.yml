@@ -5,6 +5,10 @@ name: build bottles
 on:
   workflow_dispatch:
     inputs:
+      candidate_only:
+        description: Record verified bottles without updating stable main
+        type: boolean
+        default: true
       formulae:
         description: Explicit roots bypass automatic timing, cooldown and budget
         required: false
@@ -221,7 +225,8 @@ jobs:
       - name: Promote only after every planned wave has published
         id: promote
         if: >-
-          !cancelled() && steps.outcomes.outcome == 'success' &&
+          !cancelled() && (github.event_name != 'workflow_dispatch' || !inputs.candidate_only) &&
+          steps.outcomes.outcome == 'success' &&
           (needs.plan.outputs.wave0 == '[]' || needs.wave0.outputs.published == 'true') &&
           (needs.plan.outputs.wave1 == '[]' || needs.wave1.outputs.published == 'true') &&
           (needs.plan.outputs.wave2 == '[]' || needs.wave2.outputs.published == 'true') &&

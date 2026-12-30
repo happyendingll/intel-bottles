@@ -183,6 +183,11 @@ jobs:
         run: |
           ./scripts/record_manifest.sh
           echo "published=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Verified candidate batch — $STAGE"
+            echo "Candidate $(cat candidate.txt) · source run ${RECOVER_RUN:-$GITHUB_RUN_ID}"
+            find bottles/.staged -type f -name '*.bottle.json' -exec basename {} \; | sort | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Download prewarm diagnostics
         if: ${{ !cancelled() && startsWith(inputs.stage, 'warm-') }}
