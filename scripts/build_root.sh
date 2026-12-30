@@ -182,6 +182,14 @@ for formula in $TODO; do
   echo "::group::build $formula"
   df -h / | tail -1
 
+  case "$formula" in
+    acl2|opensearch|ffmpeg-full)
+      recipe="$(brew --repo homebrew/core)/Formula/${formula:0:1}/$formula.rb"
+      python3 "$SCRIPT_DIR/patch_intel_build.py" "$recipe"
+      brew ruby -- -c "$recipe"
+      ;;
+    awscli) bash "$SCRIPT_DIR/prepare_awscli.sh" ;;
+  esac
   prefetch_gnu_source "$formula"
 
   # Download and verify the formula source plus every dependency source/bottle before
