@@ -44,3 +44,4 @@
 - 03:31 提交 [Rust 1.101.0](https://github.com/happyendingll/intel-bottles/actions/runs/52824123814)，只写候选。上一份计划中 163 个根包首先被 Rust 阻塞，解除数量需等待实际构建和下一次重新规划。
 - 03:31 提交 [awscli、ffmpeg-full、acl2、opensearch](https://github.com/happyendingll/intel-bottles/actions/runs/52824193122)，排在 Rust 后面，只写候选。显式复测绕过自动预算和冷却，仍执行校验。
 - 03:32 检查时 Rust 计划任务等待分配机器，复测等待共享写入队列。上述两次调用不计为编译成功。以对应运行中 Build and bottle、Upload bottles、Record manifest 及最终汇总为准。
+- 03:49 回读 [Rust 计划任务](https://github.com/happyendingll/intel-bottles/actions/runs/52824123814/job/163517044636)仍为 `queued`，标签为 `macos-15-intel`，runner_id 为空、执行步骤数为 0、检查注释数为 0。四包复测为 `pending`。尚无新的编译结果，未重复派发。重试判断兼容 GitHub 返回 0 或 null，仍要求未分配机器、无执行步骤、明确的未接单错误注释和首次运行失败。67 项测试通过。

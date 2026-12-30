@@ -20,7 +20,8 @@ def choose(run, repo, jobs, annotations, artifacts):
         return None
     for job in jobs:
         if (job["run_id"] != run["id"] or job.get("run_attempt") != 1
-                or job.get("runner_id") != 0 or job.get("steps") != []
+                or job.get("runner_id", -1) not in (0, None) or job.get("runner_name")
+                or job.get("steps") != []
                 or job["conclusion"] not in ("failure", "cancelled")):
             continue
         control = WORKFLOWS[path]

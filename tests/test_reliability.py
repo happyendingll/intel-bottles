@@ -31,6 +31,14 @@ class ReliabilityTests(unittest.TestCase):
             self.assertTrue(pick(JOB | dict(name=name), RUN | dict(path=f".github/workflows/{workflow}.yml",
                                                                     event="workflow_dispatch")))
 
+    def test_unassigned_can_be_null_but_must_be_confirmed(self):
+        job = JOB | dict(runner_id=None, runner_name=None)
+        self.assertEqual(pick(job), ("actions/jobs/123/rerun", {}))
+        self.assertIsNone(pick(job, message=""))
+        self.assertIsNone(pick(job | dict(conclusion=None)))
+        self.assertIsNone(pick(job | dict(runner_name="assigned")))
+        self.assertIsNone(pick({k: v for k, v in job.items() if k != "runner_id"}))
+
     def test_publish_dispatches_recovery_only(self):
         job = JOB | dict(name="wave 0 / publish wave0")
         action, body = pick(job)
