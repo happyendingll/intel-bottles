@@ -129,7 +129,7 @@ jobs:
     name: publish ${{ inputs.stage }}
     needs: build
     if: always() && !cancelled()
-    runs-on: ${{ fromJSON(vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
+    runs-on: ${{ fromJSON(vars.INTEL_CONTROL_RUNNER_LABELS || vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     permissions:
       actions: read
       contents: write

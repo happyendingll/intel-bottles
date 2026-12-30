@@ -88,8 +88,40 @@ class PublicationTests(unittest.TestCase):
     def test_shared_dependency_is_not_frozen(self):
         self.formula.with_name("consumer.rb").write_text('  depends_on "leaf"\n')
         self.commit("consumer")
-        self.assertEqual(stable_tree(self.core, self.repo, DAY), git(self.core, "write-tree"))
+        report = {}
+        tree = stable_tree(self.core, self.repo, DAY, report=report)
+        self.assertEqual(tree, git(self.core, "rev-parse", "origin/main^{tree}"))
+        self.assertEqual(report["mode"], "held")
+        self.assertEqual(report["lost"], ["leaf"])
         self.assertIn("without a bottle", self.formula.read_text())
+
+    def test_backfill_requires_identical_recipe_and_unchanged_runtime(self):
+        upstream = '  bottle do\n    sha256 arm64_sequoia: "other"\n  end\n'
+        other = self.formula.with_name("other.rb")
+        other.write_text(upstream)
+        self.commit("base without Intel bottle")
+        git(self.core, "update-ref", "refs/remotes/origin/main", git(self.core, "rev-parse", "HEAD"))
+        other.write_text(SOURCE)
+        self.commit("add Intel bottle")
+        other_manifest = self.active / "other--1.sequoia.bottle.json"
+        data = item()
+        data["formula"].update(name="other", tap_git_path="Formula/l/other.rb")
+        data["bottle"].update(cellar="any", rebuild=0)
+        other_manifest.write_text(json.dumps({"other": data}))
+        report = {}
+        tree = stable_tree(self.core, self.repo, DAY, report=report, additions_only=True)
+        self.assertEqual(report["backfilled"], ["other"])
+        self.assertEqual(git(self.core, "diff", "--name-only", "origin/main", tree), "Formula/l/other.rb")
+        data["bottle"]["tags"]["sequoia"]["tab"]["runtime_dependencies"] = [{"full_name": "missing"}]
+        other_manifest.write_text(json.dumps({"other": data}))
+        stable_tree(self.core, self.repo, DAY, report=report, additions_only=True)
+        self.assertEqual(report["mode"], "held")
+        data["bottle"]["tags"]["sequoia"]["tab"]["runtime_dependencies"] = []
+        other_manifest.write_text(json.dumps({"other": data}))
+        other.write_text(SOURCE + "revision 2\n")
+        self.commit("changed recipe")
+        stable_tree(self.core, self.repo, DAY, report=report, additions_only=True)
+        self.assertEqual(report["mode"], "held")
 
     def test_bad_or_outdated_snapshot_blocks_promotion(self):
         (self.repo / "candidate.txt").write_text(self.base)

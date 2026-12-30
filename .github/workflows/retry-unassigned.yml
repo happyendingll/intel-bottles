@@ -1,0 +1,31 @@
+name: retry unassigned Intel control jobs
+on:
+  workflow_run:
+    workflows: ["sync fork", "build bottles", "recover published bottles"]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+  contents: read
+
+jobs:
+  inspect:
+    if: >-
+      github.run_attempt == 1 &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Retry one confirmed allocation failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/retry_unassigned.py

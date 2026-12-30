@@ -17,7 +17,7 @@ permissions:
 jobs:
   sync:
     if: github.ref == 'refs/heads/main'
-    runs-on: ${{ fromJSON(vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
+    runs-on: ${{ fromJSON(vars.INTEL_CONTROL_RUNNER_LABELS || vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       FORK_REPO: ${{ github.repository_owner }}/homebrew-core

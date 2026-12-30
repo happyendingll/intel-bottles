@@ -155,6 +155,26 @@ def render_report(args: argparse.Namespace) -> None:
             summary.append(f"- {describe(reason)} {count} 个")
         for reason, count in sorted(Counter(v.split(" by ")[0] for v in deferred.values()).items()):
             summary.append(f"- 暂缓 {count} 个，原因是{describe(reason)}")
+    blockers = Counter(reason.removeprefix("blocked by ") for reason in deferred.values()
+                       if reason.startswith("blocked by "))
+    if blockers:
+        summary.append("- 前十项依赖阻塞（按首个原因） " + "、".join(
+            f"`{name}` {count}" for name, count in blockers.most_common(10)))
+    for wave, details in refresh.get("artifacts", {}).items():
+        summary.append(f"- `{wave}` 待恢复 {details['count']} 份，最早到期 {details['expires_at']}，"
+                       f"源运行 `{details['run']}`。恢复前须复核候选提交。")
+    coverage_path = getattr(args, "coverage", None)
+    coverage = json.loads(coverage_path.read_text()) if coverage_path and coverage_path.exists() else {}
+    if coverage:
+        summary.extend([
+            f"- 上次稳定提交 `{coverage['previous'][:10]}`，时间 {coverage['previous_time']}。",
+            f"- 完整候选覆盖 {coverage['before']} → {coverage['proposed']}，"
+            f"将失去 {len(coverage['lost'])} 个，其中重点包 {len(coverage['critical'])} 个。",
+            f"- 实际结果 `{coverage['result']}`，安全补入 {len(coverage.get('backfilled', []))} 个，"
+            f"稳定提交 `{coverage.get('commit', coverage['previous'])[:10]}`。",
+        ])
+        if coverage["critical"]:
+            summary.append("- 需保护 " + "、".join(coverage["critical"]))
     results = {}
     for item in (build_results or args.warm_results or "").split(","):
         name, separator, result = item.partition("=")
@@ -166,6 +186,9 @@ def render_report(args: argparse.Namespace) -> None:
     degraded = degraded or missed_promotion
     pipeline_status = "已完成汇总（部分环节失败或取消，详见下表）" if degraded else "已完成"
     review_items = [f"`{name}` · {describe(reason)}" for name, reason in sorted(issues.items())]
+    if coverage.get("mode") in {"backfill", "held"}:
+        pipeline_status = "完整晋级暂缓，已执行稳定分支覆盖检查"
+        review_items.insert(0, "完整候选会影响现有覆盖或有未发布批次。丢失清单见 Actions 覆盖检查。")
     if missed_promotion:
         review_items.insert(0, "稳定分支更新未确认，清单变更仅代表候选结果。")
     for label, key in run_labels:
@@ -267,6 +290,7 @@ def main() -> None:
     report.add_argument("--failures-file", type=Path, default=REPO / "prewarm-failures.txt")
     report.add_argument("--warm-results", default="")
     report.add_argument("--build-results", default="")
+    report.add_argument("--coverage", type=Path)
     report.set_defaults(func=render_report)
 
     args = parser.parse_args()

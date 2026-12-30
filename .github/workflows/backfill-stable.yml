@@ -1,0 +1,26 @@
+name: backfill stable bottles
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: intel-bottles-writer
+  queue: max
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  backfill:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: ./.github/actions/promote
+        with:
+          token: ${{ secrets.FORK_TOKEN }}
+          additions-only: 'true'

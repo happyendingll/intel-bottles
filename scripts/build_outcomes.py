@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
+import subprocess
 import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -63,7 +65,9 @@ def classify(log: str, root: str | None = None) -> str:
         return "toolchain"
     if re.search(r"could not download sources|curl: \(\d+\)|HTTP(?:/\S+)? [45]\d\d|"
                  r"temporary failure in name resolution|connection (?:timed out|reset)|"
-                 r"could not resolve host|failed to download|RPC failed", log, re.I):
+                 r"could not resolve host|failed to download|RPC failed|Socket::ResolutionError|"
+                 r"Network error while fetching|ENOTFOUND|read tcp [^\n]+(?:timed out|reset by peer)|"
+                 r"Failed to open TCP connection to [^\n]+(?:execution expired|timed out)", log, re.I):
         return "network"
     if re.search(r"no space left on device|runner has received a shutdown|"
                  r"could not inspect Homebrew dependencies|unable to access|"
@@ -133,6 +137,18 @@ def reconcile(plan, jobs, diagnostics, final, policy, state, failures, today):
     return results
 
 
+def outstanding_artifacts(results, items, run):
+    waves = {}
+    for item in items:
+        match = re.fullmatch(r"bottles-(wave[0-4])-(.+)", item["name"])
+        if not match or item["expired"] or results.get(match[2]) != "unpublished":
+            continue
+        entry = waves.setdefault(match[1], {"count": 0, "run": run, "expires_at": item["expires_at"]})
+        entry["count"] += 1
+        entry["expires_at"] = min(entry["expires_at"], item["expires_at"])
+    return waves
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -173,6 +189,16 @@ def main():
         "issues": {n: r for n, r in results.items() if r != "published"},
         "reserved": plan.get("reserved"),
     }
+    if "unpublished" in counts and (run := os.getenv("GITHUB_RUN_ID")):
+        try:
+            pages = json.loads(subprocess.check_output([
+                "gh", "api", "--paginate", "--slurp",
+                f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}/artifacts?per_page=100",
+            ], timeout=90))
+            context["refresh"]["artifacts"] = outstanding_artifacts(
+                results, (a for page in pages for a in page["artifacts"]), run)
+        except (subprocess.SubprocessError, OSError, ValueError, KeyError):
+            print("::warning::Cannot resolve artifact expiry. Check the run before recovery.")
     save(args.context, context)
     print(f"Refresh results: {counts}")
 

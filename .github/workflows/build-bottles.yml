@@ -34,7 +34,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
-    runs-on: ${{ fromJSON(vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
+    runs-on: ${{ fromJSON(vars.INTEL_CONTROL_RUNNER_LABELS || vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     outputs:
       wave0: ${{ steps.plan.outputs.wave0 }}
       wave1: ${{ steps.plan.outputs.wave1 }}
@@ -222,19 +222,20 @@ jobs:
             --jobs "$RUNNER_TEMP/jobs.json" --diagnostics "$RUNNER_TEMP/diagnostics"
           ./scripts/record_changes.sh "refresh: reconcile results" build-failures.json refresh-state.json
 
-      - name: Promote only after every planned wave has published
+      - name: Evaluate stable coverage and backfill compatible bottles
         id: promote
         if: >-
           !cancelled() && (github.event_name != 'workflow_dispatch' || !inputs.candidate_only) &&
-          steps.outcomes.outcome == 'success' &&
-          (needs.plan.outputs.wave0 == '[]' || needs.wave0.outputs.published == 'true') &&
-          (needs.plan.outputs.wave1 == '[]' || needs.wave1.outputs.published == 'true') &&
-          (needs.plan.outputs.wave2 == '[]' || needs.wave2.outputs.published == 'true') &&
-          (needs.plan.outputs.wave3 == '[]' || needs.wave3.outputs.published == 'true') &&
-          (needs.plan.outputs.wave4 == '[]' || needs.wave4.outputs.published == 'true')
+          steps.outcomes.outcome == 'success'
         uses: ./.github/actions/promote
         with:
           token: ${{ secrets.FORK_TOKEN }}
+          additions-only: >-
+            ${{ (needs.plan.outputs.wave0 != '[]' && needs.wave0.outputs.published != 'true') ||
+                (needs.plan.outputs.wave1 != '[]' && needs.wave1.outputs.published != 'true') ||
+                (needs.plan.outputs.wave2 != '[]' && needs.wave2.outputs.published != 'true') ||
+                (needs.plan.outputs.wave3 != '[]' && needs.wave3.outputs.published != 'true') ||
+                (needs.plan.outputs.wave4 != '[]' && needs.wave4.outputs.published != 'true') }}
 
       - name: Summarize the build independently of optional prewarming
         if: always() && steps.context.outcome == 'success'
@@ -242,6 +243,7 @@ jobs:
         run: |
           python3 scripts/pipeline_context.py report \
             "$RUNNER_TEMP/pipeline-context/pipeline-context.json" \
+            --coverage "$RUNNER_TEMP/coverage.json" \
             --build-results "plan=${{ needs.plan.result }},wave0=${{ needs.wave0.result }},wave1=${{ needs.wave1.result }},wave2=${{ needs.wave2.result }},wave3=${{ needs.wave3.result }},wave4=${{ needs.wave4.result }},outcomes=${{ steps.outcomes.outcome }},promote=${{ steps.promote.outcome }}" \
             --output "$RUNNER_TEMP/pipeline-report.md"
           cat "$RUNNER_TEMP/pipeline-report.md" >> "$GITHUB_STEP_SUMMARY"

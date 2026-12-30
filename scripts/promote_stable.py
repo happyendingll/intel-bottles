@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from coverage_guard import guard
 from plan_targets import POLICY, REPO, STATE, read_list
 from refresh_policy import tier
 
@@ -54,7 +56,7 @@ def can_hold(name, bottle, old, candidate, pending, policy, today, used, unchang
     return all(dep["full_name"].split("/")[-1] in unchanged for dep in deps)
 
 
-def stable_tree(core, repo, today):
+def stable_tree(core, repo, today, *, report=None, additions_only=False):
     expected = (repo / "candidate.txt").read_text().strip()
     if not expected or git(core, "rev-parse", "HEAD") != expected:
         raise ValueError("candidate HEAD differs from the recorded manifest snapshot")
@@ -72,6 +74,8 @@ def stable_tree(core, repo, today):
                  if p.relative_to(core).as_posix() not in changed}
     previous = set(git(core, "ls-tree", "-r", "--name-only", "origin/main", "Formula").splitlines())
     used = consumers(core)
+    verified = {}
+    prefixes = set()
     held = []
     unavailable = []
     active = list((repo / "manifest").glob("*.bottle.json"))
@@ -80,11 +84,13 @@ def stable_tree(core, repo, today):
     for path in active:
         payload, = json.loads(path.read_text()).values()
         formula, bottle = payload["formula"], payload["bottle"]
+        prefixes.add(bottle["root_url"].split("/releases/download/")[0] + "/releases/download/")
         name, rel = formula["name"], formula["tap_git_path"]
         if not rel.startswith("Formula/") or ".." in Path(rel).parts or Path(rel).stem != name:
             raise ValueError(f"invalid Formula path for {name}")
         candidate = (core / rel).read_text()
         if matches(candidate, bottle):
+            verified[name] = (rel, bottle)
             continue
         if name not in targets or bottle["root_url"].split("/releases/")[0] + "/releases/" in candidate:
             raise ValueError(f"unrecorded or inconsistent bottle block for {name}")
@@ -93,6 +99,7 @@ def stable_tree(core, repo, today):
             pending[name], policy, today, used, unchanged,
         ):
             held.append(rel)
+            verified[name] = (rel, bottle)
         else:
             unavailable.append(name)
     if held:
@@ -102,6 +109,12 @@ def stable_tree(core, repo, today):
           f"{len(unavailable)} without a matching local bottle")
     print("Retained:", ", ".join(sorted(Path(p).stem for p in held)) or "none")
     print("Unavailable:", ", ".join(sorted(unavailable)) or "none")
+    if len(prefixes) != 1:
+        raise ValueError("expected a single bottle repository")
+    prefix, = prefixes
+    tree, coverage = guard(core, tree, policy, verified, unchanged, previous, prefix, additions_only)
+    if report is not None:
+        report.update(coverage)
     return tree
 
 
@@ -109,19 +122,41 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("core", type=Path)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--additions-only", action="store_true")
     args = parser.parse_args()
     core = args.core
     today = datetime.now(timezone.utc).date()
-    tree = stable_tree(core, REPO, today)
+    report = {"candidate": git(core, "rev-parse", "HEAD"),
+              "previous": git(core, "rev-parse", "origin/main"),
+              "previous_time": git(core, "log", "-1", "--format=%cI", "origin/main")}
+    tree = stable_tree(core, REPO, today, report=report, additions_only=args.additions_only)
+    mode = report["mode"]
+    print(f"Coverage {report['before']} -> {report['proposed']} before guard. Mode: {mode}")
+    print("Lost in full snapshot:", ", ".join(report["lost"]) or "none")
+    print("Protected:", ", ".join(report["critical"]) or "none")
+    print("Safe additions:", ", ".join(report.get("backfilled", [])) or "none")
+    report["result"] = "preview"
     if tree == git(core, "rev-parse", "origin/main^{tree}"):
-        print("Stable main already matches")
+        report["result"] = "held" if mode == "held" else "unchanged"
+        print(f"Stable main {report['result']}")
     elif args.publish:
         # The candidate is not merged into stable history. A concurrent external
         # push must reject this fast-forward rather than overwrite user changes.
         commit = git(core, "commit-tree", tree, "-p", "origin/main", "-m",
                      f"Verified Intel bottles ({today})")
         git(core, "push", "origin", f"{commit}:refs/heads/main")
+        report.update(result=mode, commit=commit)
         print(f"Promoted {commit}")
+    if os.getenv("RUNNER_TEMP"):
+        (Path(os.environ["RUNNER_TEMP"]) / "coverage.json").write_text(json.dumps(report, indent=2))
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+            print(f"### Stable — {report['result']} ({mode})", file=stream)
+            print(f"Previous main {report['previous']} ({report['previous_time']}) · candidate {report['candidate']}", file=stream)
+            print(f"Full proposal {report['before']} → {report['proposed']} · protected losses {len(report['critical'])}", file=stream)
+            for label in ("critical", "lost", "added", "backfilled"):
+                print(f"- {label} ({len(report.get(label, []))}) — " + ", ".join(report.get(label, [])), file=stream)
+            print("Stable commit " + report.get("commit", report["previous"]), file=stream)
 
 
 if __name__ == "__main__":
