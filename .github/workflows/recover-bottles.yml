@@ -7,6 +7,10 @@ on:
         description: Completed build-bottles run ID with unexpired artifacts
         required: true
         type: string
+      exact_snapshot:
+        description: Use Ubuntu only if every recipe and the entire candidate commit still match
+        type: boolean
+        default: false
       wave:
         description: Publish this wave without rebuilding
         required: true
@@ -27,6 +31,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/_build-stage.yml
     with:
+      exact_snapshot: ${{ inputs.exact_snapshot }}
       formulae: '[]'
       stage: ${{ inputs.wave }}
       recover_run: ${{ inputs.run_id }}

@@ -10,20 +10,24 @@ from pathlib import Path
 BLOCK = re.compile(r"^  bottle do\n(?:    [^\n]+\n)+  end\n", re.M)
 
 
-def reusable(previous: str, upstream: str, bottle: dict) -> bool:
+def simple_block(bottle: dict) -> str | None:
     """Accept only the simple one-tag DSL that this project actually publishes."""
     if bottle.get("rebuild") != 0 or set(bottle["tags"]) != {"sequoia"}:
-        return False
+        return None
     tag = bottle["tags"]["sequoia"]
     cellar = tag.get("cellar", bottle.get("cellar"))
     if cellar not in {"any", "any_skip_relocation", "/usr/local/Cellar"}:
-        return False
+        return None
     attribute = "" if cellar == "/usr/local/Cellar" else f"cellar: :{cellar}, "
-    expected = ('  bottle do\n'
-                f'    root_url "{bottle["root_url"]}"\n'
-                f'    sha256 {attribute}sequoia: "{tag["sha256"]}"\n'
-                '  end\n')
-    if previous.count(expected) != 1 or previous.count("  bottle do\n") != 1:
+    return ('  bottle do\n'
+            f'    root_url "{bottle["root_url"]}"\n'
+            f'    sha256 {attribute}sequoia: "{tag["sha256"]}"\n'
+            '  end\n')
+
+
+def reusable(previous: str, upstream: str, bottle: dict) -> bool:
+    expected = simple_block(bottle)
+    if not expected or previous.count(expected) != 1 or previous.count("  bottle do\n") != 1:
         return False
     match = BLOCK.search(upstream)
     if not match or upstream.count("  bottle do\n") != 1:

@@ -8,6 +8,9 @@ on:
         description: Whether the full publish step completed
         value: ${{ jobs.publish.outputs.published }}
     inputs:
+      exact_snapshot:
+        type: boolean
+        default: false
       recover_run:
         description: Trusted completed build run for publish-only recovery
         type: string
@@ -129,7 +132,7 @@ jobs:
     name: publish ${{ inputs.stage }}
     needs: build
     if: always() && !cancelled()
-    runs-on: ${{ fromJSON(vars.INTEL_CONTROL_RUNNER_LABELS || vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
+    runs-on: ${{ inputs.exact_snapshot && 'ubuntu-latest' || fromJSON(vars.INTEL_CONTROL_RUNNER_LABELS || vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     permissions:
       actions: read
       contents: write
@@ -160,10 +163,39 @@ jobs:
           github-token: ${{ inputs.recover_run && github.token || '' }}
           run-id: ${{ inputs.recover_run || github.run_id }}
 
+      - name: Download the original Intel plan
+        if: inputs.exact_snapshot
+        uses: actions/download-artifact@v8
+        with:
+          name: pipeline-context
+          path: ${{ runner.temp }}/original-plan
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.recover_run }}
+
+      - name: Check out the exact candidate for publish-only recovery
+        if: inputs.exact_snapshot
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.FORK_REPO }}
+          token: ${{ secrets.FORK_TOKEN }}
+          ref: intel-candidate
+          path: candidate-core
+
+      - name: Configure snapshot checks
+        if: inputs.exact_snapshot
+        run: |
+          [[ "$RECOVER_RUN" =~ ^[0-9]+$ ]]
+          git -C candidate-core config user.name "github-actions[bot]"
+          git -C candidate-core config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "SNAPSHOT_CORE=$GITHUB_WORKSPACE/candidate-core" >> "$GITHUB_ENV"
+          echo "SNAPSHOT_PLAN=$RUNNER_TEMP/original-plan/plan.json" >> "$GITHUB_ENV"
+
       - name: Point Homebrew at the candidate
+        if: ${{ !inputs.exact_snapshot }}
         run: ./scripts/retry.sh ./scripts/prepare_homebrew.sh
 
       - name: Authenticate the fork remote
+        if: ${{ !inputs.exact_snapshot }}
         env:
           FORK_TOKEN: ${{ secrets.FORK_TOKEN }}
         run: |

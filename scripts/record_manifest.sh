@@ -10,5 +10,5 @@ for new in bottles/.staged/*.bottle.json; do
   done
   cp "$new" manifest/
 done
-git -C "$(brew --repo homebrew/core)" rev-parse HEAD > candidate.txt
+git -C "${SNAPSHOT_CORE:-$(brew --repo homebrew/core)}" rev-parse HEAD > candidate.txt
 ./scripts/record_changes.sh "manifest: $STAGE" manifest/ candidate.txt

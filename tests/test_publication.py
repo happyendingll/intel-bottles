@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from promote_stable import can_hold, git, matches, stable_tree
 from prune_release_assets import verify_fork_references
 from replay_bottles import reusable, previous_sources
+from snapshot_recovery import prepare, write_blocks, merged
 from stage_bottles import changed_formulae, read_pair, stage, verify_source
 
 
@@ -74,6 +75,31 @@ class PublicationTests(unittest.TestCase):
         path.write_text(json.dumps({"leaf": item(git(self.core, "rev-parse", "HEAD"))}))
         path.with_suffix(".tar.gz").write_bytes(b"binary")
         return path
+
+    def test_exact_recovery_requires_snapshot_and_plan(self):
+        self.formula.write_text('  bottle do\n    sha256 arm64_sonoma: "hash"\n  end\n')
+        self.commit("planned")
+        batch = self.repo / "batch"
+        path = self.pair("bottles-wave0-leaf")
+        data = json.loads(path.read_text())
+        data["leaf"]["bottle"].update(rebuild=0, cellar="any")
+        path.write_text(json.dumps(data))
+        meta = dict(version="1", bottled=False, unsupported=None,
+                    recipe=hashlib.sha256(self.formula.read_bytes()).hexdigest())
+        plan = dict(environment="sequoia-x86_64-v1", waves={"0": ["leaf"]}, selected={"leaf": meta})
+        head = git(self.core, "rev-parse", "HEAD")
+        with self.assertRaisesRegex(ValueError, "checkout"):
+            prepare(batch, self.core, REPO, plan, "wave0", self.base)
+        meta["version"] = "2"
+        with self.assertRaisesRegex(ValueError, "plan mismatch"):
+            prepare(batch, self.core, REPO, plan, "wave0", head)
+        (batch / ".staged").rmdir()
+        meta["version"] = "1"
+        prepare(batch, self.core, REPO, plan, "wave0", head)
+        write_blocks(batch, self.core)
+        self.assertEqual(self.formula.read_text(), SOURCE)
+        with self.assertRaisesRegex(ValueError, "Homebrew merge"):
+            merged(SOURCE, data["leaf"]["bottle"])
 
     def test_old_leaf_is_restored_whole_and_other_updates_ship(self):
         other = self.formula.with_name("other.rb")

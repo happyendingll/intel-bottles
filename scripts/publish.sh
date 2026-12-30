@@ -29,7 +29,11 @@ set -euo pipefail
 
 STAGING="$BOTTLE_DIR/.staged"
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-python3 "$REPO_DIR/scripts/stage_bottles.py"
+if [[ -n "${SNAPSHOT_CORE:-}" ]]; then
+  python3 "$REPO_DIR/scripts/snapshot_recovery.py" prepare
+else
+  python3 "$REPO_DIR/scripts/stage_bottles.py"
+fi
 shopt -s nullglob
 verified=("$STAGING"/*.bottle.json)
 if [ "${#verified[@]}" -eq 0 ]; then
@@ -52,9 +56,13 @@ RELEASE_TAG="$(python3 "$REPO_DIR/scripts/roll_release.py" \
 
 # Merge the bottle blocks into the fork first, while the tarballs still have their
 # original names (brew validates against the json).
-CORE_REPO="$(brew --repo homebrew/core)"
+CORE_REPO="${SNAPSHOT_CORE:-$(brew --repo homebrew/core)}"
 echo "==> merging bottle DSL into $CORE_REPO"
-brew bottle --merge --write --no-commit ./*.bottle.json
+if [[ -n "${SNAPSHOT_CORE:-}" ]]; then
+  python3 "$REPO_DIR/scripts/snapshot_recovery.py" merge
+else
+  brew bottle --merge --write --no-commit ./*.bottle.json
+fi
 
 for bottle in ./*.bottle.tar.gz; do
   url_name="$(basename "$bottle" | sed 's/--/-/')"
