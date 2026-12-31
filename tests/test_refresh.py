@@ -97,6 +97,75 @@ class RefreshTests(unittest.TestCase):
         self.graph["llvm@22"]["bottled"] = True
         self.assertIn("git", self.plan("git")["selected"])
 
+    def test_prioritize_shared_toolchain_before_consumers_and_charge_once(self):
+        self.graph = {"git": node("rust", "libgit2@1.9"), "curl": node("rust"),
+                      "rust": node("libgit2@1.9"), "libgit2@1.9": node(), "cmake": node()}
+        self.state["minutes"] = {"rust": 74}
+        self.policy["daily_limit"] = 2
+        plan = self.plan("cmake", "git", "rust", "curl")
+        self.assertEqual(plan["waves"], {0: ["libgit2@1.9"], 1: ["rust"]})
+        self.assertEqual(plan["blockers"]["rust"], {"wave": 1, "consumers": 2})
+        self.assertEqual(plan["blockers"]["libgit2@1.9"]["consumers"], 2)
+        self.assertEqual(plan["estimated_minutes"], 174)
+        self.assertFalse(self.plan("curl")["selected"])
+
+    def test_only_needed_toolchains_and_exact_names_are_automatic(self):
+        self.graph = {"rust": node("newlib"), "newlib": node(), "git": node("rust@1.0"),
+                      "rust@1.0": node(), "curl": node("rust")}
+        self.assertEqual(self.plan("rust")["deferred"], {"rust": "manual"})
+        self.assertFalse(self.plan("git")["selected"])
+        self.assertEqual(self.plan("curl", "rust")["waves"], {0: ["newlib"], 1: ["rust"], 2: ["curl"]})
+        self.assertEqual(self.plan("rust", manual=True)["waves"], {0: ["rust"]})
+
+    def test_manual_toolchains_can_be_opted_out_without_affecting_other_dependencies(self):
+        self.graph = {"git": node("rust"), "rust": node(), "curl": node("base"), "base": node()}
+        self.policy["auto_blocker_minutes"] = {}
+        plan = self.plan("git", "curl", "rust")
+        self.assertEqual(plan["waves"], {0: ["base"], 1: ["curl"]})
+        self.assertEqual(plan["deferred"], {"git": "blocked by rust", "rust": "manual"})
+        for config in ({"rust": 0}, {"rust": True}, {"curl": 5}):
+            self.policy["auto_blocker_minutes"] = config
+            with self.assertRaisesRegex(ValueError, "auto_blocker_minutes"):
+                self.plan("git")
+
+    def test_toolchain_requires_a_due_eligible_consumer(self):
+        later = next(n for n in (f"pkg{i}" for i in range(30)) if due_on(n, DAY, self.policy) > DAY)
+        self.graph = {"rust": node(), later: node("rust"), "git": node("rust", "excluded"),
+                      "excluded": node(), "curl": node("rust", unsupported="platform")}
+        plan = self.plan(later, "git", "curl", "rust")
+        self.assertFalse(plan["selected"])
+        self.assertFalse(plan["blockers"])
+        self.assertEqual(plan["deferred"]["rust"], "manual")
+
+    def test_auto_blockers_respect_failures_and_new_revision(self):
+        self.graph = {"git": node("rust"), "rust": node("libgit2@1.9"), "libgit2@1.9": node()}
+        for name in ("rust", "libgit2@1.9"):
+            for kind in ("build", "checksum", "platform"):
+                self.failures = {name: dict(version="2", recipe="abc", environment=self.policy["environment"],
+                                            kind=kind, retry_on="2026-12-20")}
+                self.assertFalse(self.plan("git")["selected"])
+        self.graph["libgit2@1.9"]["version"] = "2_1"
+        plan = self.plan("git")
+        self.assertEqual(plan["waves"], {0: ["libgit2@1.9"], 1: ["rust"], 2: ["git"]})
+        self.assertFalse(self.failures)
+
+    def test_expensive_blocker_never_overruns_budget_or_rebuilds_bottled_tools(self):
+        self.graph = {"git": node("rust"), "rust": node("llvm"), "llvm": node(bottled=True)}
+        self.policy["runner_minutes"] = 149
+        self.assertFalse(self.plan("git")["selected"])
+        self.policy["runner_minutes"] = 150
+        self.assertEqual(self.plan("git")["waves"], {0: ["rust"]})
+        self.graph["rust"]["bottled"] = True
+        self.assertEqual(self.plan("git", today=DAY + timedelta(days=1))["waves"], {0: ["git"]})
+
+    def test_shared_dependency_with_more_consumers_wins(self):
+        self.policy.update(daily_limit=1, regular_days=1)
+        self.graph = {"z": node(), "a": node(), "pkg1": node("a", "z"), "pkg2": node("a", "z"),
+                      "pkg3": node("z")}
+        plan = self.plan("pkg1", "pkg2", "pkg3")
+        self.assertEqual(plan["waves"], {0: ["z"]})
+        self.assertEqual(plan["blockers"], {"z": {"consumers": 3, "wave": 0}})
+
     def test_limits_on_depth_and_cycles(self):
         self.assertEqual(levels({"a": {"b"}, "b": {"a"}, "free": set()}), {"free": 0})
         self.graph = {str(i): node(str(i-1)) if i else node() for i in range(6)}

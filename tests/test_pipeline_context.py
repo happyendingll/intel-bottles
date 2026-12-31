@@ -76,6 +76,7 @@ class PipelineContextTests(unittest.TestCase):
                 "targets": ["go", "waiting"],
                 "refresh": {
                     "counts": {"published": 1, "network": 1},
+                    "blockers": {"rust": {"wave": 1, "consumers": 170, "result": "published"}},
                     "deferred": {"waiting": "blocked by beagle"},
                     "reserved": {"day": "2026-12-18", "jobs": 2, "minutes": 32},
                     "issues": {"tool": "network"},
@@ -89,6 +90,7 @@ class PipelineContextTests(unittest.TestCase):
             ))
             report = output.read_text()
             self.assertIn("已预留 2 个任务", report)
+            self.assertIn("`rust` 170 个 · wave1 · 已写入候选清单", report)
             self.assertIn("等待依赖 beagle", report)
             self.assertIn("`tool` · 网络异常", report)
             self.assertIn("稳定分支更新未确认", report)

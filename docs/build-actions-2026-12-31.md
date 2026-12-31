@@ -45,3 +45,19 @@
 - 03:31 提交 [awscli、ffmpeg-full、acl2、opensearch](https://github.com/happyendingll/intel-bottles/actions/runs/52824193122)，排在 Rust 后面，只写候选。显式复测绕过自动预算和冷却，仍执行校验。
 - 03:32 检查时 Rust 计划任务等待分配机器，复测等待共享写入队列。上述两次调用不计为编译成功。以对应运行中 Build and bottle、Upload bottles、Record manifest 及最终汇总为准。
 - 03:49 回读 [Rust 计划任务](https://github.com/happyendingll/intel-bottles/actions/runs/52824123814/job/163517044636)仍为 `queued`，标签为 `macos-15-intel`，runner_id 为空、执行步骤数为 0、检查注释数为 0。四包复测为 `pending`。尚无新的编译结果，未重复派发。重试判断兼容 GitHub 返回 0 或 null，仍要求未分配机器、无执行步骤、明确的未接单错误注释和首次运行失败。67 项测试通过。
+
+## 17:17 依赖自动补编预演
+
+上午成功入库的 Rust 1.101.0 在同步后变为 1.101.0_1，新增的依赖是 `libgit2@1.9`。上次[自动计划](https://github.com/happyendingll/intel-bottles/actions/runs/52884585745)中 198 个包首先被 Rust 阻塞。调整后，日常计划按已到期的下游数量优先安排缺失依赖，专项工具链仅在列入自动补编名单且有实际下游需求时参与。
+
+用[候选快照 ec4bca7](https://github.com/happyendingll/homebrew-core/commit/ec4bca75cef33bd90061b7c441741f551613b5bc)和[预算及清单 c2a27d2f](https://github.com/happyendingll/intel-bottles/commit/c2a27d2f)在本机隔离目录中模拟 Intel Sequoia，显式按 sequoia 标签检查 bottle。依赖图共 1,246 个配方。12 月 31 日 UTC 预算已预留 110 个任务，重复规划新增 0 个。以 2027 年 1 月 1 日 UTC 预演，假设前一批已成功入库，得到以下计划。
+
+| 批次 | 任务数 | 部分任务 |
+|---|---:|---|
+| wave0 | 19 | libgit2@1.9、ghc |
+| wave1 | 4 | rust 1.101.0_1 |
+| wave2 | 41 | node、maturin、ruby |
+| wave3 | 17 | rpds-py、pnpm |
+| wave4 | 8 | autobrr、cfn-lint |
+
+预计共 89 个任务、2,999 分钟。原先被 Rust 阻塞的 198 个包中有 54 个入选。五批均通过模拟依赖先后顺序及去重检查，74 项单元及集成测试通过。此次没有实际启动编译或更改预算记录。下次成功同步后以 Intel runner 解析的最新依赖图、可用预算和实际发布结果为准。

@@ -155,6 +155,11 @@ def render_report(args: argparse.Namespace) -> None:
             summary.append(f"- {describe(reason)} {count} 个")
         for reason, count in sorted(Counter(v.split(" by ")[0] for v in deferred.values()).items()):
             summary.append(f"- 暂缓 {count} 个，原因是{describe(reason)}")
+    prioritized = refresh.get("blockers", {})
+    if prioritized:
+        summary.append("- 优先补编的依赖（按到期下游数量列出前十个，下游可能重叠） " + "、".join(
+            f"`{name}` {item['consumers']} 个 · wave{item['wave']} · {describe(item['result'])}"
+            for name, item in sorted(prioritized.items(), key=lambda pair: -pair[1]["consumers"])[:10]))
     blockers = Counter(reason.removeprefix("blocked by ") for reason in deferred.values()
                        if reason.startswith("blocked by "))
     if blockers:

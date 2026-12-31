@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from collections import Counter
 from datetime import date, timedelta
 
 MAX_WAVES = 5
@@ -54,7 +55,7 @@ def manual_waves(deps: dict[str, set[str]]) -> dict[int, list[str]]:
     # each wave on the previous publish, so an empty intermediate wave is fatal.
     last = min(MAX_WAVES - 1, max(depth.values(), default=-1) + 1)
     waves = {}
-    for name in deps:
+    for name in sorted(deps):
         waves.setdefault(depth.get(name, last), []).append(name)
     return waves
 
@@ -81,6 +82,13 @@ def schedule(
             raise ValueError(f"{key} must be a positive integer")
     if not policy["cooldown_days"] or min(policy["cooldown_days"]) < 1:
         raise ValueError("expected positive cooldown_days")
+    # Exact names only. A family entry must not opt every versioned compiler in.
+    floors = policy.get("auto_blocker_minutes", {})
+    if not isinstance(floors, dict) or any(
+        tier(n, policy) != "manual" or type(cost) is not int or cost < 1
+        for n, cost in floors.items()
+    ):
+        raise ValueError("auto_blocker_minutes requires manual formulae and positive minute estimates")
     pending = state.get("pending", {})
     history = state.get("minutes", {})
     used = state.get("reserved", {})
@@ -97,10 +105,10 @@ def schedule(
             reasons[name] = "excluded"
         elif meta.get("unsupported"):
             reasons[name] = meta["unsupported"]
-        elif tier(name, policy) == "manual":
-            reasons[name] = "manual"
         elif reason := block_reason(failures.get(name, {}), meta, policy["environment"], today):
             reasons[name] = reason
+        elif tier(name, policy) == "manual" and name not in floors:
+            reasons[name] = "manual"
 
     graph = {}
     for name in roots:
@@ -122,44 +130,60 @@ def schedule(
         else:
             graph[name] = (deps[name] & missing) - {name}
     depth = levels(graph, len(graph))
+    # Count each due consumer once, including transitive dependencies. A manual
+    # root alone cannot generate demand for itself or any other toolchain.
+    demand = Counter(dep for root in roots
+                     if root in depth and root not in floors and due[root] <= today
+                     for dep in graph[root])
+    priorities = sorted((n for n, count in demand.items() if count >= 2 or n in floors),
+                        key=lambda n: (-demand[n], depth[n], n))
     selected = set()
     charged = 0
     ranks = {"daily": 0, "frequent": 1, "regular": 2, "manual": 3}
 
     def priority(name):
-        # Protect daily updates. After one full interval older work wins ties.
+        # After the shared dependencies, prefer daily updates and overdue work.
         rank = ranks[tier(name, policy)]
         if rank > 0 and (today - due[name]).days >= policy["regular_days"]:
             rank = 1
         return rank, due[name], since[name], name
 
-    for name in sorted(roots, key=priority):
-        if name in reasons or name in selected:
-            continue
-        if name not in depth:
-            reasons[name] = "depth or cycle"
-            continue
-        if due[name] > today:
-            reasons[name] = "not due"
-            continue
+    def reserve(name):
+        nonlocal charged
         # For a long chain, make progress on the prerequisites even when
         # none of them is itself a target. Only ever dispatch a closed subset.
         batch = (graph[name] | {name}) - selected
         for n in sorted(batch, key=lambda n: (depth[n], n)):
             if depth[n] >= MAX_WAVES:
                 break
-            cost = history.get(n, policy["default_minutes"])
+            cost = max(history.get(n, policy["default_minutes"]), floors.get(n, 0))
             if (not graph[n] <= selected
                     or used["jobs"] + len(selected) >= policy["daily_limit"]
                     or used["minutes"] + charged + cost > policy["runner_minutes"]):
                 continue
             selected.add(n)
             charged += cost
+
+    for name in priorities:
+        reserve(name)
+    for name in sorted(roots, key=priority):
+        if name in reasons or name in selected:
+            continue
+        if name not in depth:
+            reasons[name] = "depth or cycle"
+            continue
+        if name in floors and not demand[name]:
+            reasons[name] = "manual"
+            continue
+        if due[name] > today:
+            reasons[name] = "not due"
+            continue
+        reserve(name)
         if name not in selected:
             reasons[name] = "depth or cycle" if depth[name] >= MAX_WAVES else "budget"
 
     waves = {}
-    for n in sorted(selected):
+    for n in sorted(selected, key=lambda n: (-demand[n], n)):
         waves.setdefault(depth[n], []).append(n)
         reasons.pop(n, None)
     used["jobs"] += len(selected)
@@ -167,6 +191,7 @@ def schedule(
     state.update(pending={n: d.isoformat() for n, d in since.items()}, reserved=used)
     return {
         "waves": waves, "estimated_minutes": charged, "reserved": used,
+        "blockers": {n: {"consumers": demand[n], "wave": depth[n]} for n in priorities if n in selected},
         "selected": {n: info[n] for n in sorted(selected)},
         "deferred": {n: reasons[n] for n in roots if n not in selected},
         "environment": policy["environment"],

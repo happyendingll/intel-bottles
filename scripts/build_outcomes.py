@@ -186,6 +186,8 @@ def main():
     context = json.loads(args.context.read_text())
     context["refresh"] = {
         "counts": counts, "deferred": plan["deferred"],
+        "blockers": {n: {**entry, "result": results[n]}
+                     for n, entry in plan.get("blockers", {}).items()},
         "issues": {n: r for n, r in results.items() if r != "published"},
         "reserved": plan.get("reserved"),
     }

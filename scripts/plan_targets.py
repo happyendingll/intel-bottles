@@ -112,6 +112,11 @@ def main() -> None:
         summary = (f"Deferred {len(plan['deferred'])}: {dict(sorted(counts.items()))}. "
                    f"UTC reservations: {plan['reserved']['jobs']}/{policy['daily_limit']} jobs, "
                    f"{plan['reserved']['minutes']}/{policy['runner_minutes']} runner-min.\n")
+        if plan["blockers"]:
+            summary += "\nPriority dependencies (due consumers, counts overlap)\n\n"
+            for name, item in plan["blockers"].items():
+                summary += (f"- wave{item['wave']} · `{name}` {plan['selected'][name]['version']}"
+                            f" · {item['consumers']} consumers\n")
         print(summary)
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
@@ -134,7 +139,7 @@ def emit(
         raise ValueError("invalid wave size or unassigned job")
     lines = [f"{len(missing)} formulae need a bottle, in {len(waves)} wave(s)"]
     for index in range(MAX_WAVES):
-        names = sorted(waves.get(index, []))
+        names = waves.get(index, [])
         if names:
             shown = ", ".join(names[:8]) + (" …" if len(names) > 8 else "")
             lines.append(f"  wave {index} ({len(names):2d}): {shown}")
@@ -146,7 +151,7 @@ def emit(
         with open(github_output, "a") as fh:
             for index in range(MAX_WAVES):
                 entries = [
-                    runner_for(n, timeout_cap) for n in sorted(waves.get(index, []))
+                    runner_for(n, timeout_cap) for n in waves.get(index, [])
                 ]
                 fh.write(f"wave{index}={json.dumps(entries)}\n")
             fh.write(f"missing_count={len(missing)}\n")

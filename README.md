@@ -36,15 +36,17 @@ GitHub 可能延迟调度。只有成功同步才会进入[构建计划](.github
 | 核心依赖 | OpenSSL、curl、Git、Python、SQLite | 每日 |
 | 常用工具 | Node、Go、Docker、gh、uv、Vim | 每 3 天一个时段 |
 | 普通包 | 其余可维护的工具 | 每 7 天一个时段，按包名分摊 |
-| 专项 | LLVM、GCC、GHC、Rust、Swift、Qt WebEngine | 按需手动构建 |
+| 专项 | LLVM、GCC、GHC、Rust、Swift | 单独更新需手动触发。作为缺失依赖时可按下方规则补编 |
 
 具体名单和阈值见 [refresh-policy.json](refresh-policy.json)。家族名包含其 `@版本` 变体。
 每个 UTC 日自动计划最多 **110 个任务**，预计总计 **3,000 runner 分钟**。
 初始耗时取第 138 至 144 轮和第 146 轮共 1,176 个成功任务的分包中位数，覆盖 746 个包。
-无历史记录时按 24 分钟估算，后续按成功任务耗时平滑更新。每批最多并行 5 个任务。
+普通包无历史记录时按 24 分钟估算，后续按成功任务耗时平滑更新。每批最多并行 5 个任务。
 时间预算只约束选包估算，排队、编译波动、同步和发布都会影响实际耗时。
 
-- 到期后因预算不足的任务保留原排队日期。核心包优先，普通包逾期一周后提升到常用工具级别。
+- 每轮按候选分支重算缺失依赖。至少两个到期且可调度的根包共用同一个缺失依赖时，优先为它预留预算，受影响的根包越多越靠前。其余任务中核心包优先，普通包逾期一周后提升到常用工具级别。推迟的任务保留原排队日期。
+- `auto_blocker_minutes` 按完整包名允许专项工具链自动补编。至少一个到期且可调度的普通或常用工具、核心包需要它时才触发。Rust 至少按 150 分钟、GHC、LLVM、GCC 和 Swift 各至少按 350 分钟计入预算。版本变体（如 `llvm@22`）不自动继承此许可。排除名单、平台限制、校验暂停和冷却仍然有效。
+- 例如 Rust 修订后缺少 `libgit2@1.9`，计划会先构建该库，下一批构建 Rust，随后才构建需要 Rust 的 Node 等包。上游已提供可用 bottle 时跳过对应任务。预算或批次不足时留待后续计划重算。Actions 计划和汇总报告记录优先补编的依赖及到期下游数量，同一根包可能依赖多项，不能将这些数量相加。
 - 到期的包可提前带上其缺失依赖。已装瓶依赖只展开运行时依赖。新依赖同样计入预算，每轮只调度一次。
 - 每次最多处理 5 层依赖，更长的依赖链分轮推进。在上一批发布成功后再开始下一批。自动任务发现依赖还缺 bottle 时暂缓，不在多个根包内重复编译。循环依赖和超深依赖见报告。
 - 手动运行 **build bottles** 并填写空格分隔的 Formula 名称，可优先处理安全修复、重型包或复测冷却中的包。显式指定时绕过节奏、预算与冷却，仍校验平台和哈希。留空沿用日常策略。手动运行默认勾选 `candidate_only`，只写入候选分支。
@@ -161,7 +163,11 @@ Scheduled builds check platform support, version-specific cooldowns, transitive
 dependencies and a UTC budget of 110 jobs and 3,000 estimated runner minutes.
 Initial estimates use per-package medians from successful jobs in runs 138–144 and 146.
 The scheduler spreads regular tools over seven days, common tools over three,
-and checks critical packages daily. Expensive toolchains require explicit dispatch.
+and checks critical packages daily. The planner prioritizes missing dependencies
+shared by multiple eligible, due roots. Standalone toolchain updates remain
+manual. Exact names in `auto_blocker_minutes` may be pulled in by a due root,
+with the configured minimum cost charged against the same daily budget.
+Exclusions, platform restrictions, checksum holds and cooldowns still apply.
 See [refresh-policy.json](refresh-policy.json) for the lists and thresholds.
 
 Each wave publishes verified assets to the candidate before downstream jobs run.
