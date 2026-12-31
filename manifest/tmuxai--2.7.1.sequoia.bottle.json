@@ -1,86 +1,39 @@
 {
-  "gascity": {
+  "tmuxai": {
     "formula": {
-      "name": "gascity",
-      "pkg_version": "1.5.2",
-      "path": "Library/Taps/homebrew/homebrew-core/Formula/g/gascity.rb",
-      "tap_git_path": "Formula/g/gascity.rb",
-      "tap_git_revision": "98921b26f95d61288694fcbbaeb1e14bdb1c0212",
+      "name": "tmuxai",
+      "pkg_version": "2.7.1",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/t/tmuxai.rb",
+      "tap_git_path": "Formula/t/tmuxai.rb",
+      "tap_git_revision": "4acee2416123c857fbd14fc98d84c66b054dac59",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
-      "desc": "Orchestration-builder SDK for multi-agent coding workflows",
-      "license": "MIT",
-      "homepage": "https://github.com/gastownhall/gascity"
+      "desc": "AI-powered, non-intrusive terminal assistant",
+      "license": "Apache-2.0",
+      "homepage": "https://tmuxai.dev/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
-      "cellar": "any",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
+      "cellar": "any_skip_relocation",
       "rebuild": 0,
-      "date": "2026-12-11T23:58:57Z",
+      "date": "2026-12-31T07:45:00Z",
       "tags": {
         "sequoia": {
-          "filename": "gascity-1.5.2.sequoia.bottle.tar.gz",
-          "local_filename": "gascity--1.5.2.sequoia.bottle.tar.gz",
-          "sha256": "7b3ea43bdab3e97d93f6f58666c4485f2fc0355750a057723e29172f009bd02b",
+          "filename": "tmuxai-2.7.1.sequoia.bottle.tar.gz",
+          "local_filename": "tmuxai--2.7.1.sequoia.bottle.tar.gz",
+          "sha256": "4dd1f2e09f57b7f5ef23201306bbd152d1a3830ceaa1a724121558787fc547f0",
           "tab": {
-            "homebrew_version": "7.0.21-dirty",
+            "homebrew_version": "7.0.24-dirty",
             "changed_files": [],
-            "linkage_files": [
-              "bin/gc"
-            ],
+            "linkage_files": [],
             "binary_relocation_files": [],
-            "source_modified_time": 1796894715,
+            "source_modified_time": 1798399899,
             "compiler": "clang",
             "runtime_dependencies": [
-              {
-                "full_name": "icu4c@79",
-                "version": "79.1",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "79.1",
-                "declared_directly": true,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "dolt",
-                "version": "2.8.2",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "2.8.2",
-                "declared_directly": true,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "beads",
-                "version": "1.4.0",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "1.4.0",
-                "declared_directly": true,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "oniguruma",
-                "version": "6.9.10",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "6.9.10",
-                "declared_directly": false,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "jq",
-                "version": "1.8.2",
-                "revision": 0,
-                "bottle_rebuild": 1,
-                "pkg_version": "1.8.2",
-                "declared_directly": true,
-                "compatibility_version": 1
-              },
               {
                 "full_name": "ca-certificates",
                 "version": "2026-12-03",
                 "revision": 0,
-                "bottle_rebuild": 0,
+                "bottle_rebuild": 1,
                 "pkg_version": "2026-12-03",
                 "declared_directly": false,
                 "compatibility_version": 1
@@ -132,19 +85,10 @@
               },
               {
                 "full_name": "tmux",
-                "version": "3.8a",
+                "version": "3.8b",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "3.8a",
-                "declared_directly": true,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "flock",
-                "version": "0.4.0",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "0.4.0",
+                "pkg_version": "3.8b",
                 "declared_directly": true,
                 "compatibility_version": 1
               }
@@ -152,7 +96,7 @@
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -162,87 +106,15 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
-              "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
-              "SPDXRef-Package-SPDXRef-dolt-2.2e.8.2e.2",
-              "SPDXRef-Package-SPDXRef-beads-1.2e.4.2e.0",
               "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
               "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
               "SPDXRef-Package-SPDXRef-libevent-2.2e.1.2e.13.5f.1",
               "SPDXRef-Package-SPDXRef-utf8proc-2.2e.12.2e.0",
               "SPDXRef-Package-SPDXRef-jemalloc-5.2e.4.2e.0",
-              "SPDXRef-Package-SPDXRef-tmux-3.2e.8a",
+              "SPDXRef-Package-SPDXRef-tmux-3.2e.8b",
               "SPDXRef-Compiler"
             ],
             "packages": [
-              {
-                "SPDXID": "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
-                "name": "icu4c@79",
-                "versionInfo": "79.1",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "Unicode-3.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/icu4c%4079-79.1.sequoia.bottle.tar.gz",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "d5e808844a4af5a8546e95d717f1c9e835dfbdf08e3cd1fcfabf2b1ba2e6ab0c"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/icu4c%4079@79.1",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
-              {
-                "SPDXID": "SPDXRef-Package-SPDXRef-dolt-2.2e.8.2e.2",
-                "name": "dolt",
-                "versionInfo": "2.8.2",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/dolt-2.8.2.sequoia.bottle.tar.gz",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "e3295a01aba30800833de825dd8adc760939cbe6dc5e9fe864d317b62c804f09"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/dolt@2.8.2",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
-              {
-                "SPDXID": "SPDXRef-Package-SPDXRef-beads-1.2e.4.2e.0",
-                "name": "beads",
-                "versionInfo": "1.4.0",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/beads-1.4.0.sequoia.bottle.tar.gz",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "109c149afb08daa3b42b730b90c065cf62cbc2a539a83abc24f13f2ad7aa2f94"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/beads@1.4.0",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
               {
                 "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
                 "name": "ca-certificates",
@@ -250,12 +122,12 @@
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MPL-2.0",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
+                    "checksumValue": "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
                   }
                 ],
                 "externalRefs": [
@@ -359,24 +231,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-tmux-3.2e.8a",
+                "SPDXID": "SPDXRef-Package-SPDXRef-tmux-3.2e.8b",
                 "name": "tmux",
-                "versionInfo": "3.8a",
+                "versionInfo": "3.8b",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "ISC",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/tmux-3.8a.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/tmux-3.8b.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "86181bdebca2f1a02bc309755e56f7ce613b2a3b5fdd830dc4114d86b4240080"
+                    "checksumValue": "07dc6a443d8fec6f90bbd18776f5d9d457db629ceeee7d93d5a675d2e8bdab4e"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/tmux@3.8a",
+                    "referenceLocator": "pkg:brew/tmux@3.8b",
                     "referenceType": "purl"
                   }
                 ]
@@ -396,70 +268,55 @@
             ],
             "relationships": [
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
-                "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
-              },
-              {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-dolt-2.2e.8.2e.2",
-                "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
-              },
-              {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-beads-1.2e.4.2e.0",
-                "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
-              },
-              {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
+                "relatedSpdxElement": "SPDXRef-Bottle-tmuxai"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
+                "relatedSpdxElement": "SPDXRef-Bottle-tmuxai"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-libevent-2.2e.1.2e.13.5f.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
+                "relatedSpdxElement": "SPDXRef-Bottle-tmuxai"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-utf8proc-2.2e.12.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
+                "relatedSpdxElement": "SPDXRef-Bottle-tmuxai"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-jemalloc-5.2e.4.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
+                "relatedSpdxElement": "SPDXRef-Bottle-tmuxai"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-tmux-3.2e.8a",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-tmux-3.2e.8b",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-gascity"
+                "relatedSpdxElement": "SPDXRef-Bottle-tmuxai"
               },
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
-                "relatedSpdxElement": "SPDXRef-Archive-gascity-src"
+                "relatedSpdxElement": "SPDXRef-Archive-tmuxai-src"
               }
             ]
           },
           "path_exec_files": [
-            "bin/gc"
+            "bin/tmuxai"
           ],
           "all_files": [
-            ".brew/gascity.rb",
-            "CHANGELOG.md",
+            ".brew/tmuxai.rb",
+            "COPYING",
             "INSTALL_RECEIPT.json",
             "LICENSE",
             "README.md",
-            "bin/gc",
+            "bin/tmuxai",
             "sbom.spdx.json"
           ],
-          "installed_size": 203385485
+          "installed_size": 36183629
         }
       }
     }

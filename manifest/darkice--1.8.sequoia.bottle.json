@@ -2,41 +2,41 @@
   "darkice": {
     "formula": {
       "name": "darkice",
-      "pkg_version": "1.6_4",
+      "pkg_version": "1.8",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/d/darkice.rb",
       "tap_git_path": "Formula/d/darkice.rb",
-      "tap_git_revision": "d53acd8de015b60912542f0c8669a401ca44e849",
+      "tap_git_revision": "4acee2416123c857fbd14fc98d84c66b054dac59",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Live audio streamer",
       "license": "GPL-3.0-or-later",
       "homepage": "http://www.darkice.org/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-12-13T15:55:35Z",
+      "date": "2026-12-31T07:07:17Z",
       "tags": {
         "sequoia": {
-          "filename": "darkice-1.6_4.sequoia.bottle.tar.gz",
-          "local_filename": "darkice--1.6_4.sequoia.bottle.tar.gz",
-          "sha256": "73b9c3570e9f5031ffed1b0f51227caa6d8923cff3fb0f92533e169783192921",
+          "filename": "darkice-1.8.sequoia.bottle.tar.gz",
+          "local_filename": "darkice--1.8.sequoia.bottle.tar.gz",
+          "sha256": "bcdd9aee2d8878805fb3cae5636af2cccb1ccc94de9f82753b8037758d0d24a2",
           "tab": {
-            "homebrew_version": "7.0.21-dirty",
+            "homebrew_version": "7.0.24-dirty",
             "changed_files": [],
             "linkage_files": [
               "bin/darkice"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1760555995,
+            "source_modified_time": 1798329657,
             "compiler": "clang",
             "runtime_dependencies": [
               {
                 "full_name": "faac",
-                "version": "3.0.1",
+                "version": "3.1.2",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "3.0.1",
+                "pkg_version": "3.1.2",
                 "declared_directly": true,
                 "compatibility_version": 4
               },
@@ -104,6 +104,24 @@
                 "compatibility_version": 1
               },
               {
+                "full_name": "ca-certificates",
+                "version": "2026-12-03",
+                "revision": 0,
+                "bottle_rebuild": 1,
+                "pkg_version": "2026-12-03",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "openssl@4",
+                "version": "4.1.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.1.1",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
                 "full_name": "two-lame",
                 "version": "0.4.0",
                 "revision": 0,
@@ -126,31 +144,34 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
-              "SPDXRef-Package-SPDXRef-faac-3.2e.0.2e.1",
+              "SPDXRef-Package-SPDXRef-faac-3.2e.1.2e.2",
               "SPDXRef-Package-SPDXRef-mpg123-1.2e.34.2e.1",
               "SPDXRef-Package-SPDXRef-lame-4.2e.1",
+              "SPDXRef-Package-SPDXRef-libogg-1.2e.3.2e.6",
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
               "SPDXRef-Compiler"
             ],
             "packages": [
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-faac-3.2e.0.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-faac-3.2e.1.2e.2",
                 "name": "faac",
-                "versionInfo": "3.0.1",
+                "versionInfo": "3.1.2",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "LGPL-2.1-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/faac-3.0.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/faac-3.1.2.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "40b61d1ff507b3ad6ffc942fd4a2175f71483e16a55c702a5dad2436e81f9301"
+                    "checksumValue": "def75fd01f5d4abd1ef4208ec851d4162cf0290c125457a52deffd556aca60be"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/faac@3.0.1",
+                    "referenceLocator": "pkg:brew/faac@3.1.2",
                     "referenceType": "purl"
                   }
                 ]
@@ -202,6 +223,75 @@
                 ]
               },
               {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libogg-1.2e.3.2e.6",
+                "name": "libogg",
+                "versionInfo": "1.3.6",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/libogg-1.3.6.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "342094ecce8fb89d1ff1f54c61062e56e002b4d6d488e39da642dd945514313b"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libogg@1.3.6",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "name": "ca-certificates",
+                "versionInfo": "2026-12-03",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MPL-2.0",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-12-03",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+                "name": "openssl@4",
+                "versionInfo": "4.1.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/openssl%404-4.1.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2eded3884ef898a1de716c2ac1a75ef2e4c9f0b474097dd74c76d6b4613e10b0"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/openssl%404@4.1.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
                 "SPDXID": "SPDXRef-Compiler",
                 "name": "clang",
                 "versionInfo": "16.4",
@@ -216,7 +306,7 @@
             ],
             "relationships": [
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-faac-3.2e.0.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-faac-3.2e.1.2e.2",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-darkice"
               },
@@ -227,6 +317,21 @@
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-lame-4.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-darkice"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libogg-1.2e.3.2e.6",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-darkice"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-darkice"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-darkice"
               },
@@ -243,14 +348,19 @@
           "all_files": [
             ".bottle/etc/darkice.cfg",
             ".brew/darkice.rb",
+            "AUTHORS",
+            "COPYING",
+            "ChangeLog",
             "INSTALL_RECEIPT.json",
+            "NEWS",
             "README",
+            "TODO",
             "bin/darkice",
             "sbom.spdx.json",
             "share/man/man1/darkice.1",
             "share/man/man5/darkice.cfg.5"
           ],
-          "installed_size": 340778
+          "installed_size": 404991
         }
       }
     }
