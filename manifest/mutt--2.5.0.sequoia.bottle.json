@@ -1,0 +1,885 @@
+{
+  "mutt": {
+    "formula": {
+      "name": "mutt",
+      "pkg_version": "2.5.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/m/mutt.rb",
+      "tap_git_path": "Formula/m/mutt.rb",
+      "tap_git_revision": "0b6c62fadd76b37812dea77f9beb37dfdd6c76bf",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Mongrel of mail user agents (part elm, pine, mush, mh, etc.)",
+      "license": "GPL-2.0-or-later",
+      "homepage": "http://www.mutt.org/"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
+      "cellar": "/usr/local/Cellar",
+      "rebuild": 0,
+      "date": "2026-12-31T03:31:42Z",
+      "tags": {
+        "sequoia": {
+          "filename": "mutt-2.5.0.sequoia.bottle.tar.gz",
+          "local_filename": "mutt--2.5.0.sequoia.bottle.tar.gz",
+          "sha256": "a71736b805e7ef6973e516e3d97339be8b58d46d6e85393455abc4edfbe0898e",
+          "tab": {
+            "homebrew_version": "7.0.24-dirty",
+            "changed_files": [
+              "etc/Muttrc",
+              "etc/Muttrc.dist",
+              "share/man/man1/mutt.1"
+            ],
+            "linkage_files": [
+              "bin/mutt",
+              "bin/mutt_pgpring",
+              "bin/pgpewrap"
+            ],
+            "binary_relocation_files": [
+              "bin/mutt"
+            ],
+            "source_modified_time": 0,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "ca-certificates",
+                "version": "2026-12-03",
+                "revision": 0,
+                "bottle_rebuild": 1,
+                "pkg_version": "2026-12-03",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "gmp",
+                "version": "6.3.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "6.3.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libunistring",
+                "version": "1.5",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.5",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "json-c",
+                "version": "0.19",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "0.19",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "gettext",
+                "version": "1.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.0",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libidn2",
+                "version": "2.3.8",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "2.3.8",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libtasn1",
+                "version": "4.21.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.21.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "nettle",
+                "version": "4.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.0",
+                "declared_directly": false,
+                "compatibility_version": 2
+              },
+              {
+                "full_name": "p11-kit",
+                "version": "0.26.6",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "0.26.6",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "gnutls",
+                "version": "3.8.14",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "3.8.14",
+                "declared_directly": false,
+                "compatibility_version": 2
+              },
+              {
+                "full_name": "libgpg-error",
+                "version": "1.62",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.62",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libassuan",
+                "version": "3.0.2",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "3.0.2",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libgcrypt",
+                "version": "1.12.5",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.12.5",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libksba",
+                "version": "1.9.3",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.9.3",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libusb",
+                "version": "1.0.30",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.0.30",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "npth",
+                "version": "1.8",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.8",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "pinentry",
+                "version": "1.3.3",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.3.3",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "readline",
+                "version": "8.3.6",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "8.3.6",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "gnupg",
+                "version": "2.5.24",
+                "revision": 2,
+                "bottle_rebuild": 0,
+                "pkg_version": "2.5.24_2",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "gpgme",
+                "version": "2.3.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "2.3.1",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "lmdb",
+                "version": "1.0.4",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.0.4",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "ncurses",
+                "version": "6.6",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "6.6",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "openssl@4",
+                "version": "4.1.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.1.1",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [
+            {
+              "path": "bin/mutt",
+              "string": "/usr/local/Cellar/mutt/2.5.0/bin/mutt_dotlock",
+              "offset": 708989
+            },
+            {
+              "path": "bin/mutt",
+              "string": "/usr/local/Cellar/mutt/2.5.0/etc",
+              "offset": 716475
+            },
+            {
+              "path": "bin/mutt",
+              "string": "/usr/local/Cellar/mutt/2.5.0/share/locale",
+              "offset": 731900
+            },
+            {
+              "path": "bin/mutt",
+              "string": "/usr/local/Cellar/mutt/2.5.0/etc/mime.types",
+              "offset": 744512
+            }
+          ],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+              "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+              "SPDXRef-Package-SPDXRef-libunistring-1.2e.5",
+              "SPDXRef-Package-SPDXRef-json-c-0.2e.19",
+              "SPDXRef-Package-SPDXRef-gettext-1.2e.0",
+              "SPDXRef-Package-SPDXRef-p11-kit-0.2e.26.2e.6",
+              "SPDXRef-Package-SPDXRef-gnutls-3.2e.8.2e.14",
+              "SPDXRef-Package-SPDXRef-libgpg-error-1.2e.62",
+              "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.5",
+              "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.3",
+              "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
+              "SPDXRef-Package-SPDXRef-gnupg-2.2e.5.2e.24.5f.2",
+              "SPDXRef-Package-SPDXRef-gpgme-2.2e.3.2e.1",
+              "SPDXRef-Package-SPDXRef-lmdb-1.2e.0.2e.4",
+              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "name": "ca-certificates",
+                "versionInfo": "2026-12-03",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MPL-2.0",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-12-03",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+                "name": "gmp",
+                "versionInfo": "6.3.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/gmp-6.3.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "7e41871db2870f22ca46d68c902d6b4858f2c079dea3fcf588fc3b6f9ce9110c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gmp@6.3.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libunistring-1.2e.5",
+                "name": "libunistring",
+                "versionInfo": "1.5",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-3/libunistring-1.5.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "8854773975603bc6243e11dc7d95fb33bba3e348337d95c44411052ef8870097"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libunistring@1.5",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-json-c-0.2e.19",
+                "name": "json-c",
+                "versionInfo": "0.19",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/json-c-0.19.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "54b1ea4e838b1bc38454e736f8755ef2505463386ba4bc0ce504a16616db42ce"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/json-c@0.19",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gettext-1.2e.0",
+                "name": "gettext",
+                "versionInfo": "1.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "GPL-3.0-or-later AND LGPL-2.1-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/gettext-1.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "a1518c28813e4af65411fd389efbe936dceb50fa4e99750d6a9c72e0918176f3"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gettext@1.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-p11-kit-0.2e.26.2e.6",
+                "name": "p11-kit",
+                "versionInfo": "0.26.6",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/p11-kit-0.26.6.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2f7a77fc35df9a6ac73227c78f434671076372a7f5c679516fbe50cbf47ef2fa"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/p11-kit@0.26.6",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gnutls-3.2e.8.2e.14",
+                "name": "gnutls",
+                "versionInfo": "3.8.14",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-2.1-or-later AND GPL-3.0-only",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/gnutls-3.8.14.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "4834366feaec9ff87cc4b202e6eca45efea8afc19935e9f059207250332eb3e9"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gnutls@3.8.14",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libgpg-error-1.2e.62",
+                "name": "libgpg-error",
+                "versionInfo": "1.62",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-2.1-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libgpg-error-1.62.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "28b1c2f4a68f690713c63c2796fd566e66d640643d8548251f7d38bd2e5469c3"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libgpg-error@1.62",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.5",
+                "name": "libgcrypt",
+                "versionInfo": "1.12.5",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/libgcrypt-1.12.5.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "c2b9ec48b361c708c64067ea65ec8a665db21afb54dba50155251f5ece437bcc"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libgcrypt@1.12.5",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.3",
+                "name": "libksba",
+                "versionInfo": "1.9.3",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/libksba-1.9.3.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "7fc6340d23b2561eafc89f0ae265937ce13f1a9839552b6df73224ff97c873cf"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libksba@1.9.3",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
+                "name": "readline",
+                "versionInfo": "8.3.6",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "GPL-3.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/readline-8.3.6.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "63172070efacae8212b05aea606cd080383aa34dacd50b7333fa44ac3d33de46"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/readline@8.3.6",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gnupg-2.2e.5.2e.24.5f.2",
+                "name": "gnupg",
+                "versionInfo": "2.5.24_2",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "GPL-3.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/gnupg-2.5.24_2.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "dfba579ade35f4ce5b6167ebfb711281c8a84805022f9ee844908afb98525d17"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gnupg@2.5.24_2",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gpgme-2.2e.3.2e.1",
+                "name": "gpgme",
+                "versionInfo": "2.3.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-2.1-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-6/gpgme-2.3.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "b8fd3ab1fd0922d5f1b1f7c27d6bbf6677096ea40531d7b70036ca3c2800ae5b"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gpgme@2.3.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-lmdb-1.2e.0.2e.4",
+                "name": "lmdb",
+                "versionInfo": "1.0.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "OLDAP-2.8",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/lmdb-1.0.4.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "83cef629bb1ff84af6e3dab406ce5b22c881207d35a86567e962b01ba5b79ade"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/lmdb@1.0.4",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+                "name": "openssl@4",
+                "versionInfo": "4.1.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/openssl%404-4.1.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2eded3884ef898a1de716c2ac1a75ef2e4c9f0b474097dd74c76d6b4613e10b0"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/openssl%404@4.1.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libunistring-1.2e.5",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-json-c-0.2e.19",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gettext-1.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-p11-kit-0.2e.26.2e.6",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gnutls-3.2e.8.2e.14",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libgpg-error-1.2e.62",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libgcrypt-1.2e.12.2e.5",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libksba-1.2e.9.2e.3",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gnupg-2.2e.5.2e.24.5f.2",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gpgme-2.2e.3.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lmdb-1.2e.0.2e.4",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-mutt"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-mutt-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/mutt_pgpring",
+            "bin/flea",
+            "bin/smime_keys",
+            "bin/mutt_dotlock",
+            "bin/mutt",
+            "bin/pgpewrap",
+            "bin/muttbug"
+          ],
+          "all_files": [
+            ".brew/mutt.rb",
+            "COPYRIGHT",
+            "ChangeLog",
+            "INSTALL_RECEIPT.json",
+            "NEWS",
+            "README",
+            "TODO",
+            "bin/flea",
+            "bin/mutt",
+            "bin/mutt_dotlock",
+            "bin/mutt_pgpring",
+            "bin/muttbug",
+            "bin/pgpewrap",
+            "bin/smime_keys",
+            "etc/Muttrc",
+            "etc/Muttrc.dist",
+            "etc/mime.types",
+            "etc/mime.types.dist",
+            "sbom.spdx.json",
+            "share/doc/mutt/COPYRIGHT",
+            "share/doc/mutt/ChangeLog",
+            "share/doc/mutt/GPL",
+            "share/doc/mutt/INSTALL",
+            "share/doc/mutt/NEWS",
+            "share/doc/mutt/PGP-Notes.txt",
+            "share/doc/mutt/README",
+            "share/doc/mutt/README.SECURITY",
+            "share/doc/mutt/README.SSL",
+            "share/doc/mutt/TODO",
+            "share/doc/mutt/advancedusage.html",
+            "share/doc/mutt/applying-patches.txt",
+            "share/doc/mutt/configuration.html",
+            "share/doc/mutt/devel-notes.txt",
+            "share/doc/mutt/gettingstarted.html",
+            "share/doc/mutt/index.html",
+            "share/doc/mutt/intro.html",
+            "share/doc/mutt/manual.html",
+            "share/doc/mutt/mimesupport.html",
+            "share/doc/mutt/miscellany.html",
+            "share/doc/mutt/optionalfeatures.html",
+            "share/doc/mutt/patch-notes.txt",
+            "share/doc/mutt/reference.html",
+            "share/doc/mutt/samples/Mush.rc",
+            "share/doc/mutt/samples/Pine.rc",
+            "share/doc/mutt/samples/Tin.rc",
+            "share/doc/mutt/samples/bgedit-detectgui.sh",
+            "share/doc/mutt/samples/bgedit-screen-tmux.sh",
+            "share/doc/mutt/samples/colors.default",
+            "share/doc/mutt/samples/colors.linux",
+            "share/doc/mutt/samples/gpg.rc",
+            "share/doc/mutt/samples/iconv/iconv.aix-3.2.5.rc",
+            "share/doc/mutt/samples/iconv/iconv.aix-4.1.5.rc",
+            "share/doc/mutt/samples/iconv/iconv.aix-4.2.0.rc",
+            "share/doc/mutt/samples/iconv/iconv.aix-4.3.2.rc",
+            "share/doc/mutt/samples/iconv/iconv.freebsd-3.3.rc",
+            "share/doc/mutt/samples/iconv/iconv.glibc-2.1.3.rc",
+            "share/doc/mutt/samples/iconv/iconv.glibc-2.1.90.rc",
+            "share/doc/mutt/samples/iconv/iconv.hpux-10.01.rc",
+            "share/doc/mutt/samples/iconv/iconv.hpux-10.20.rc",
+            "share/doc/mutt/samples/iconv/iconv.hpux-11.00.rc",
+            "share/doc/mutt/samples/iconv/iconv.irix-6.5.rc",
+            "share/doc/mutt/samples/iconv/iconv.osf1-4.0a.rc",
+            "share/doc/mutt/samples/iconv/iconv.osf1-4.0d.rc",
+            "share/doc/mutt/samples/iconv/iconv.solaris-2.4.rc",
+            "share/doc/mutt/samples/iconv/iconv.solaris-2.5.1.rc",
+            "share/doc/mutt/samples/iconv/iconv.solaris-2.6-cjk.rc",
+            "share/doc/mutt/samples/iconv/iconv.solaris-2.6.rc",
+            "share/doc/mutt/samples/iconv/iconv.solaris-2.7.rc",
+            "share/doc/mutt/samples/markdown2html",
+            "share/doc/mutt/samples/mutt_oauth2.py",
+            "share/doc/mutt/samples/mutt_oauth2.py.README",
+            "share/doc/mutt/samples/mutt_xtitle",
+            "share/doc/mutt/samples/pgp2.rc",
+            "share/doc/mutt/samples/pgp5.rc",
+            "share/doc/mutt/samples/pgp6.rc",
+            "share/doc/mutt/samples/sample.mailcap",
+            "share/doc/mutt/samples/sample.muttrc",
+            "share/doc/mutt/samples/sample.muttrc-compress",
+            "share/doc/mutt/samples/sample.muttrc-sidebar",
+            "share/doc/mutt/samples/sample.muttrc-starter",
+            "share/doc/mutt/samples/sample.muttrc-tlr",
+            "share/doc/mutt/samples/sample.vimrc-sidebar",
+            "share/doc/mutt/samples/smime.rc",
+            "share/doc/mutt/samples/smime_keys_test.pl",
+            "share/doc/mutt/security.html",
+            "share/doc/mutt/smime-notes.txt",
+            "share/doc/mutt/tuning.html",
+            "share/info/mutt.info",
+            "share/locale/bg/LC_MESSAGES/mutt.mo",
+            "share/locale/ca/LC_MESSAGES/mutt.mo",
+            "share/locale/cs/LC_MESSAGES/mutt.mo",
+            "share/locale/da/LC_MESSAGES/mutt.mo",
+            "share/locale/de/LC_MESSAGES/mutt.mo",
+            "share/locale/el/LC_MESSAGES/mutt.mo",
+            "share/locale/eo/LC_MESSAGES/mutt.mo",
+            "share/locale/es/LC_MESSAGES/mutt.mo",
+            "share/locale/et/LC_MESSAGES/mutt.mo",
+            "share/locale/eu/LC_MESSAGES/mutt.mo",
+            "share/locale/fi/LC_MESSAGES/mutt.mo",
+            "share/locale/fr/LC_MESSAGES/mutt.mo",
+            "share/locale/ga/LC_MESSAGES/mutt.mo",
+            "share/locale/gl/LC_MESSAGES/mutt.mo",
+            "share/locale/hu/LC_MESSAGES/mutt.mo",
+            "share/locale/id/LC_MESSAGES/mutt.mo",
+            "share/locale/it/LC_MESSAGES/mutt.mo",
+            "share/locale/ja/LC_MESSAGES/mutt.mo",
+            "share/locale/ko/LC_MESSAGES/mutt.mo",
+            "share/locale/lt/LC_MESSAGES/mutt.mo",
+            "share/locale/nl/LC_MESSAGES/mutt.mo",
+            "share/locale/pl/LC_MESSAGES/mutt.mo",
+            "share/locale/pt_BR/LC_MESSAGES/mutt.mo",
+            "share/locale/ru/LC_MESSAGES/mutt.mo",
+            "share/locale/sk/LC_MESSAGES/mutt.mo",
+            "share/locale/sv/LC_MESSAGES/mutt.mo",
+            "share/locale/tr/LC_MESSAGES/mutt.mo",
+            "share/locale/uk/LC_MESSAGES/mutt.mo",
+            "share/locale/zh_CN/LC_MESSAGES/mutt.mo",
+            "share/locale/zh_TW/LC_MESSAGES/mutt.mo",
+            "share/man/man1/mutt.1",
+            "share/man/man1/mutt_dotlock.1",
+            "share/man/man1/mutt_pgpring.1",
+            "share/man/man1/pgpewrap.1",
+            "share/man/man1/smime_keys.1",
+            "share/man/man5/mbox.5",
+            "share/man/man5/mmdf.5",
+            "share/man/man5/muttrc.5"
+          ],
+          "installed_size": 10693717
+        }
+      }
+    }
+  }
+}

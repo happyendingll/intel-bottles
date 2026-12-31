@@ -1,0 +1,267 @@
+{
+  "onnxruntime": {
+    "formula": {
+      "name": "onnxruntime",
+      "pkg_version": "1.32.0_3",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/o/onnxruntime.rb",
+      "tap_git_path": "Formula/o/onnxruntime.rb",
+      "tap_git_revision": "0b6c62fadd76b37812dea77f9beb37dfdd6c76bf",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Cross-platform, high performance scoring engine for ML models",
+      "license": "MIT",
+      "homepage": "https://onnxruntime.ai/"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2026-12-31T04:20:57Z",
+      "tags": {
+        "sequoia": {
+          "filename": "onnxruntime-1.32.0_3.sequoia.bottle.tar.gz",
+          "local_filename": "onnxruntime--1.32.0_3.sequoia.bottle.tar.gz",
+          "sha256": "1da5226e8d8d0044762a8e497c108dc7ed1f8816b34d0909102b4bc5ca844ebb",
+          "tab": {
+            "homebrew_version": "7.0.24-dirty",
+            "changed_files": [
+              "lib/pkgconfig/libonnxruntime.pc"
+            ],
+            "linkage_files": [
+              "lib/libonnxruntime.1.32.0.dylib"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1794550331,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "abseil",
+                "version": "20260817.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "20260817.0",
+                "declared_directly": true,
+                "compatibility_version": 3
+              },
+              {
+                "full_name": "protobuf",
+                "version": "37.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "37.1",
+                "declared_directly": true,
+                "compatibility_version": 9
+              },
+              {
+                "full_name": "onnx",
+                "version": "1.24.0",
+                "revision": 1,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.24.0_1",
+                "declared_directly": true,
+                "compatibility_version": 2
+              },
+              {
+                "full_name": "re2",
+                "version": "2026-12-08",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "2026-12-08",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
+              "SPDXRef-Package-SPDXRef-protobuf-37.2e.1",
+              "SPDXRef-Package-SPDXRef-onnx-1.2e.24.2e.0.5f.1",
+              "SPDXRef-Package-SPDXRef-re2-2026-12-08",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
+                "name": "abseil",
+                "versionInfo": "20260817.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/abseil-20260817.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "c64c4b7ee9da698a54dbbc427c4bda17d1bdbbd13020789db9585e9283d69dec"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/abseil@20260817.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-protobuf-37.2e.1",
+                "name": "protobuf",
+                "versionInfo": "37.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/protobuf-37.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "f0303e26c960d408724819f261655f45b94f035ab83d410279f84fd2212ac496"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/protobuf@37.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-onnx-1.2e.24.2e.0.5f.1",
+                "name": "onnx",
+                "versionInfo": "1.24.0_1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/onnx-1.24.0_1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "4cf20d61b732ad605a16a1fa3ecc9309323088d0f2afbd423a89a25dd241760a"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/onnx@1.24.0_1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-re2-2026-12-08",
+                "name": "re2",
+                "versionInfo": "2026-12-08",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3/re2-2026-12-08.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "476783287552c1f329d33d7219932220f29ecb5c3dfca8d74cec5f85d4bfd2f1"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/re2@2026-12-08",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-onnxruntime"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-protobuf-37.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-onnxruntime"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-onnx-1.2e.24.2e.0.5f.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-onnxruntime"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-re2-2026-12-08",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-onnxruntime"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-onnxruntime-src"
+              }
+            ]
+          },
+          "path_exec_files": [],
+          "all_files": [
+            ".brew/onnxruntime.rb",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "include/onnxruntime/core/providers/custom_op_context.h",
+            "include/onnxruntime/core/providers/resource.h",
+            "include/onnxruntime/coreml_provider_factory.h",
+            "include/onnxruntime/cpu_provider_factory.h",
+            "include/onnxruntime/onnxruntime_c_api.h",
+            "include/onnxruntime/onnxruntime_cxx_api.h",
+            "include/onnxruntime/onnxruntime_cxx_inline.h",
+            "include/onnxruntime/onnxruntime_env_config_keys.h",
+            "include/onnxruntime/onnxruntime_ep_c_api.h",
+            "include/onnxruntime/onnxruntime_ep_device_ep_metadata_keys.h",
+            "include/onnxruntime/onnxruntime_error_code.h",
+            "include/onnxruntime/onnxruntime_experimental_c_api.h",
+            "include/onnxruntime/onnxruntime_experimental_c_api.inc",
+            "include/onnxruntime/onnxruntime_experimental_cxx_api.h",
+            "include/onnxruntime/onnxruntime_float16.h",
+            "include/onnxruntime/onnxruntime_lite_custom_op.h",
+            "include/onnxruntime/onnxruntime_run_options_config_keys.h",
+            "include/onnxruntime/onnxruntime_session_options_config_keys.h",
+            "include/onnxruntime/onnxruntime_type_conversion.h",
+            "include/onnxruntime/provider_options.h",
+            "lib/cmake/onnxruntime/onnxruntimeConfig.cmake",
+            "lib/cmake/onnxruntime/onnxruntimeConfigVersion.cmake",
+            "lib/cmake/onnxruntime/onnxruntimeTargets-release.cmake",
+            "lib/cmake/onnxruntime/onnxruntimeTargets.cmake",
+            "lib/libonnxruntime.1.32.0.dylib",
+            "lib/libonnxruntime.1.dylib",
+            "lib/libonnxruntime.dylib",
+            "lib/pkgconfig/libonnxruntime.pc",
+            "sbom.spdx.json"
+          ],
+          "installed_size": 26663088
+        }
+      }
+    }
+  }
+}
