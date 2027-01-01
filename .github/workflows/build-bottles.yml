@@ -1,8 +1,9 @@
 name: build bottles
 
-# Do not create a second failed run when sync fails. Only a successful sync or
-# a manual request may consume Intel capacity. All fork writers share one lock.
+# All fork writers, including the budget catch-up, share one lock.
 on:
+  schedule:
+    - cron: "30 0 * * *" # 08:30 Asia/Shanghai, after the UTC budget resets
   workflow_dispatch:
     inputs:
       candidate_only:
@@ -29,11 +30,33 @@ permissions:
   issues: write
 
 jobs:
+  budget_check:
+    name: check budget catch-up
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      eligible: ${{ steps.check.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
+      - id: check
+        run: python3 scripts/budget_catchup.py
+
   plan:
     name: plan
+    needs: budget_check
     if: >-
-      github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+       (github.event_name == 'schedule' && needs.budget_check.result == 'success' &&
+        needs.budget_check.outputs.eligible == 'true'))
     runs-on: ${{ fromJSON(vars.INTEL_CONTROL_RUNNER_LABELS || vars.INTEL_RUNNER_LABELS || '["macos-15-intel"]') }}
     outputs:
       wave0: ${{ steps.plan.outputs.wave0 }}
@@ -64,8 +87,8 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
 
-      - name: Create pipeline context for a manual run
-        if: github.event_name == 'workflow_dispatch'
+      - name: Create pipeline context for a manual or catch-up run
+        if: github.event_name != 'workflow_run'
         run: |
           mkdir -p "$RUNNER_TEMP/pipeline-context"
           python3 scripts/pipeline_context.py create \

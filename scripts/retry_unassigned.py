@@ -41,11 +41,14 @@ def choose(run, repo, jobs, annotations, artifacts):
             inputs = {"run_id": str(run["id"]), "wave": wave}
             # Automatic waves have one pair per job and an Intel plan. Manual
             # jobs may also contain unplanned dependencies and require Homebrew.
-            if run["event"] == "workflow_run" and "pipeline-context" in live:
+            if run["event"] in {"workflow_run", "schedule"} and "pipeline-context" in live:
                 inputs["exact_snapshot"] = True
             return ("actions/workflows/recover-bottles.yml/dispatches",
                     {"ref": "main", "inputs": inputs})
-        if any(j["id"] != job["id"] and j["conclusion"] != "skipped" for j in jobs):
+        if any(j["id"] != job["id"] and j["conclusion"] != "skipped"
+               and not (control == "plan" and run["event"] == "schedule"
+                        and j.get("name") == "check budget catch-up" and j["conclusion"] == "success")
+               for j in jobs):
             return None
         return (f"actions/jobs/{job['id']}/rerun", {})
     return None

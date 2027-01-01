@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import brewinfo
+import budget_catchup
 from refresh_policy import MATRIX_LIMIT, MAX_WAVES, manual_waves, schedule
 
 REPO = Path(__file__).resolve().parent.parent
@@ -99,12 +100,21 @@ def main() -> None:
     policy = json.loads(POLICY.read_text())
     state = json.loads(STATE.read_text())
     failures = json.loads(FAILURES.read_text())
-    plan = make_plan(read_list(REPO / "targets.txt"), os.environ.get("OVERRIDE", "").split(),
-                     policy, state, failures, set(read_list(REPO / "exclude.txt")),
-                     datetime.now(timezone.utc).date())
+    event = os.environ.get("GITHUB_EVENT_NAME")
+    today = datetime.now(timezone.utc).date()
+    override = os.environ.get("OVERRIDE", "").split()
+    candidate = (REPO / "candidate.txt").read_text().strip() if args.reserve and not override else ""
+    if args.reserve and event == "schedule":
+        # A job rerun can reuse the earlier Ubuntu check after main has moved.
+        eligible, reason = budget_catchup.check(state, candidate, today)
+        if override or not eligible:
+            raise SystemExit(f"Refusing stale or explicit catch-up: {reason}")
+    plan = make_plan(read_list(REPO / "targets.txt"), override, policy, state, failures,
+                     set(read_list(REPO / "exclude.txt")), today)
     if args.output:
         save(args.output, plan)
     if args.reserve and not plan["manual"]:
+        budget_catchup.record(state, plan, event, candidate)
         save(STATE, state)
         save(FAILURES, failures)
     if not plan["manual"]:
@@ -112,6 +122,8 @@ def main() -> None:
         summary = (f"Deferred {len(plan['deferred'])}: {dict(sorted(counts.items()))}. "
                    f"UTC reservations: {plan['reserved']['jobs']}/{policy['daily_limit']} jobs, "
                    f"{plan['reserved']['minutes']}/{policy['runner_minutes']} runner-min.\n")
+        if args.reserve and state.get("budget_catchup"):
+            summary += "本轮预算不足，未安排构建。跨过 UTC 预算日后，北京时间 08:30 检查补跑。\n"
         if plan["blockers"]:
             summary += "\nPriority dependencies (due consumers, counts overlap)\n\n"
             for name, item in plan["blockers"].items():

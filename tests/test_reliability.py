@@ -53,6 +53,16 @@ class ReliabilityTests(unittest.TestCase):
         self.assertIsNone(pick(job | dict(name="wave 1 / publish wave1")))
         self.assertIsNone(pick(job | dict(name="wave 0 / publish wave1")))
 
+    def test_scheduled_plan_can_retry_after_only_the_read_only_check(self):
+        run = RUN | dict(event="schedule")
+        check = dict(id=124, name="check budget catch-up", conclusion="success")
+        self.assertEqual(pick(run=run, extra=[check]), ("actions/jobs/123/rerun", {}))
+        self.assertIsNone(pick(run=run, extra=[check | dict(name="other")]))
+        self.assertIsNone(pick(extra=[check]))
+        job = JOB | dict(name="wave 0 / publish wave0")
+        _, body = pick(job, run, items=[ART, ART | dict(name="pipeline-context")])
+        self.assertTrue(body["inputs"]["exact_snapshot"])
+
     def test_expiry_is_scoped_to_live_unpublished_items(self):
         items = [ART, ART | dict(expired=True), ART | dict(name="diagnostic-wave0-example"),
                  ART | dict(name="bottles-wave0-done"), ART | dict(name="bottles-wave0-another", expires_at="2027-01-04")]

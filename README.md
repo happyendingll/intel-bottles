@@ -27,7 +27,11 @@ flowchart TD
 ```
 
 [同步](.github/workflows/sync-fork.yml)在北京时间每天 22 时 23 分计划启动。
-GitHub 可能延迟调度。只有成功同步才会进入[构建计划](.github/workflows/build-bottles.yml)。
+GitHub 可能延迟调度。同步成功后进入[构建计划](.github/workflows/build-bottles.yml)。
+如果同步后的计划因剩余预算不足而一个任务都没选中，调度器会在 `refresh-state.json` 中记录当日预算和候选提交。
+每天北京时间 **08:30**，Ubuntu 任务检查该记录。只有已跨过 UTC 预算日、候选提交未变且没有更新的预算预留时，
+才启用 Intel 机器按最新依赖重新规划。预留预算时再次核对并清除补跑记录。
+已有部分任务入选、仅因冷却或版本检查而空跑、补跑本身未选中任务，都不会触发这项补偿。
 所有会写入仓库或发布资产的工作流共用 `intel-bottles-writer` 并发组。
 可选预热与旧资产清理均需手动启动。每日重型包检查继续单独在 Ubuntu 上运行。
 
@@ -161,6 +165,10 @@ through a fork of `homebrew-core`.
 Clients follow the fork's stable `main`. Daily sync writes only to `intel-candidate`.
 Scheduled builds check platform support, version-specific cooldowns, transitive
 dependencies and a UTC budget of 110 jobs and 3,000 estimated runner minutes.
+If a post-sync plan selects no jobs because the remaining budget is insufficient,
+the 00:30 UTC check can replan once on the next budget day. A changed candidate
+or a newer reservation invalidates that request. The check shares the writer
+lock and uses the normal budget and stable coverage checks.
 Initial estimates use per-package medians from successful jobs in runs 138–144 and 146.
 The scheduler spreads regular tools over seven days, common tools over three,
 and checks critical packages daily. The planner prioritizes missing dependencies
