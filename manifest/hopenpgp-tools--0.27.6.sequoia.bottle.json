@@ -1,31 +1,34 @@
 {
-  "texmath": {
+  "hopenpgp-tools": {
     "formula": {
-      "name": "texmath",
-      "pkg_version": "0.13.4",
-      "path": "Library/Taps/homebrew/homebrew-core/Formula/t/texmath.rb",
-      "tap_git_path": "Formula/t/texmath.rb",
-      "tap_git_revision": "03c5797bd8f148e293bd81118fef494ec4909e1a",
+      "name": "hopenpgp-tools",
+      "pkg_version": "0.27.6",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/h/hopenpgp-tools.rb",
+      "tap_git_path": "Formula/h/hopenpgp-tools.rb",
+      "tap_git_revision": "247e7cb4b4b88580bac0902561aa9d55dbdae3c2",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
-      "desc": "Haskell library for converting LaTeX math to MathML",
-      "license": "GPL-2.0-or-later",
-      "homepage": "https://johnmacfarlane.net/texmath.html"
+      "desc": "Command-line tools for OpenPGP-related operations",
+      "license": "AGPL-3.0-or-later",
+      "homepage": "https://hackage.haskell.org/package/hopenpgp-tools"
     },
     "bottle": {
       "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-12-16T05:31:14Z",
+      "date": "2027-01-01T10:06:41Z",
       "tags": {
         "sequoia": {
-          "filename": "texmath-0.13.4.sequoia.bottle.tar.gz",
-          "local_filename": "texmath--0.13.4.sequoia.bottle.tar.gz",
-          "sha256": "b981a95b1111e7662e178e02fd307c901e1d8afdd9c3caf5f43631e680ae6f49",
+          "filename": "hopenpgp-tools-0.27.6.sequoia.bottle.tar.gz",
+          "local_filename": "hopenpgp-tools--0.27.6.sequoia.bottle.tar.gz",
+          "sha256": "0403b0cf48d21d8636ec9c3dd1e3dc434c29cce118d946df75de2b0e3a65d9dd",
           "tab": {
-            "homebrew_version": "7.0.21-dirty",
+            "homebrew_version": "7.0.25-dirty",
             "changed_files": [],
             "linkage_files": [
-              "bin/texmath"
+              "bin/hkt",
+              "bin/hokey",
+              "bin/hop",
+              "bin/hot"
             ],
             "binary_relocation_files": [],
             "source_modified_time": 1000000000,
@@ -39,6 +42,24 @@
                 "pkg_version": "6.3.0",
                 "declared_directly": true,
                 "compatibility_version": 1
+              },
+              {
+                "full_name": "libyaml",
+                "version": "0.2.7",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "0.2.7",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "nettle",
+                "version": "4.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.0",
+                "declared_directly": true,
+                "compatibility_version": 2
               }
             ],
             "arch": "x86_64",
@@ -55,6 +76,7 @@
           "sbom": {
             "documentDescribes": [
               "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+              "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
               "SPDXRef-Compiler"
             ],
             "packages": [
@@ -82,6 +104,29 @@
                 ]
               },
               {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+                "name": "libyaml",
+                "versionInfo": "0.2.7",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/libyaml-0.2.7.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "521e308fce2a2613ca09f58a4407e86063a42277c480b84fe3ae28270cb5ca69"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libyaml@0.2.7",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
                 "SPDXID": "SPDXRef-Compiler",
                 "name": "clang",
                 "versionInfo": "16.4",
@@ -98,28 +143,37 @@
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-texmath"
+                "relatedSpdxElement": "SPDXRef-Bottle-hopenpgp-tools"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libyaml-0.2e.2.2e.7",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-hopenpgp-tools"
               },
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
-                "relatedSpdxElement": "SPDXRef-Archive-texmath-src"
+                "relatedSpdxElement": "SPDXRef-Archive-hopenpgp-tools-src"
               }
             ]
           },
           "path_exec_files": [
-            "bin/texmath"
+            "bin/hop",
+            "bin/hokey",
+            "bin/hot",
+            "bin/hkt"
           ],
           "all_files": [
-            ".brew/texmath.rb",
+            ".brew/hopenpgp-tools.rb",
             "INSTALL_RECEIPT.json",
             "LICENSE",
-            "README.md",
-            "bin/texmath",
-            "changelog.md",
+            "bin/hkt",
+            "bin/hokey",
+            "bin/hop",
+            "bin/hot",
             "sbom.spdx.json"
           ],
-          "installed_size": 27704137
+          "installed_size": 62160084
         }
       }
     }
