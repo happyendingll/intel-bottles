@@ -1,42 +1,42 @@
 {
-  "rustls-ffi": {
+  "pnpm": {
     "formula": {
-      "name": "rustls-ffi",
-      "pkg_version": "0.15.7",
-      "path": "Library/Taps/homebrew/homebrew-core/Formula/r/rustls-ffi.rb",
-      "tap_git_path": "Formula/r/rustls-ffi.rb",
-      "tap_git_revision": "043b70251b93d77b268d7d1fe55c8ced7289671d",
+      "name": "pnpm",
+      "pkg_version": "12.31.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/p/pnpm.rb",
+      "tap_git_path": "Formula/p/pnpm.rb",
+      "tap_git_revision": "2174bbcd9dbcc82fdfb5c48f2d1ca5433faeac92",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
-      "desc": "FFI bindings for the rustls TLS library",
-      "license": "Apache-2.0 OR MIT OR ISC",
-      "homepage": "https://github.com/rustls/rustls-ffi"
+      "desc": "Fast, disk space efficient package manager",
+      "license": "MIT",
+      "homepage": "https://pnpm.io/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4",
-      "cellar": "any",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
+      "cellar": "any_skip_relocation",
       "rebuild": 0,
-      "date": "2026-10-27T12:37:39Z",
+      "date": "2027-01-01T18:52:36Z",
       "tags": {
         "sequoia": {
-          "filename": "rustls-ffi-0.15.7.sequoia.bottle.tar.gz",
-          "local_filename": "rustls-ffi--0.15.7.sequoia.bottle.tar.gz",
-          "sha256": "c88aacb3bea60767a6dd67cc61285305da0f2bd453c2705dd0ae6088b13da542",
+          "filename": "pnpm-12.31.0.sequoia.bottle.tar.gz",
+          "local_filename": "pnpm--12.31.0.sequoia.bottle.tar.gz",
+          "sha256": "0a9d82e113a8a478bec2e39cffabf7daa4b99b33687e1fe368b437f6d730db46",
           "tab": {
-            "homebrew_version": "7.0.11",
+            "homebrew_version": "7.0.25-dirty",
             "changed_files": [
-              "lib/pkgconfig/rustls.pc"
+              "bin/pn",
+              "bin/pnpx",
+              "bin/pnx"
             ],
-            "linkage_files": [
-              "lib/librustls.0.15.7.dylib"
-            ],
+            "linkage_files": [],
             "binary_relocation_files": [],
-            "source_modified_time": 1793036593,
+            "source_modified_time": 1798158219,
             "compiler": "clang",
             "runtime_dependencies": [],
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -66,28 +66,33 @@
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
-                "relatedSpdxElement": "SPDXRef-Archive-rustls-ffi-src"
+                "relatedSpdxElement": "SPDXRef-Archive-pnpm-src"
               }
             ]
           },
-          "path_exec_files": [],
+          "path_exec_files": [
+            "bin/pnpm",
+            "bin/pnpx",
+            "bin/pn",
+            "bin/pnx"
+          ],
           "all_files": [
-            ".brew/rustls-ffi.rb",
-            "CHANGELOG.md",
+            ".brew/pnpm.rb",
+            ".crates.toml",
+            ".crates2.json",
             "INSTALL_RECEIPT.json",
             "LICENSE",
-            "LICENSE-APACHE",
-            "LICENSE-ISC",
-            "LICENSE-MIT",
             "README.md",
-            "include/rustls.h",
-            "lib/librustls.0.15.7.dylib",
-            "lib/librustls.a",
-            "lib/librustls.dylib",
-            "lib/pkgconfig/rustls.pc",
-            "sbom.spdx.json"
+            "bin/pn",
+            "bin/pnpm",
+            "bin/pnpx",
+            "bin/pnx",
+            "etc/bash_completion.d/pnpm",
+            "sbom.spdx.json",
+            "share/fish/vendor_completions.d/pnpm.fish",
+            "share/zsh/site-functions/_pnpm"
           ],
-          "installed_size": 23188725
+          "installed_size": 61283043
         }
       }
     }

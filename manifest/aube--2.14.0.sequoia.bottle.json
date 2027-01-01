@@ -1,38 +1,38 @@
 {
-  "kubectl-radar": {
+  "aube": {
     "formula": {
-      "name": "kubectl-radar",
-      "pkg_version": "1.23.1",
-      "path": "Library/Taps/homebrew/homebrew-core/Formula/k/kubectl-radar.rb",
-      "tap_git_path": "Formula/k/kubectl-radar.rb",
-      "tap_git_revision": "e805a245a117643bd1e6da4a58d67f65489c0935",
+      "name": "aube",
+      "pkg_version": "2.14.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/a/aube.rb",
+      "tap_git_path": "Formula/a/aube.rb",
+      "tap_git_revision": "2174bbcd9dbcc82fdfb5c48f2d1ca5433faeac92",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
-      "desc": "Missing open-source Kubernetes UI with a built-in MCP server for AI agents",
-      "license": "Apache-2.0",
-      "homepage": "https://radarhq.io"
+      "desc": "Fast Node.js package manager",
+      "license": "MIT",
+      "homepage": "https://aube.en.dev"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
       "cellar": "any_skip_relocation",
       "rebuild": 0,
-      "date": "2026-12-05T07:23:40Z",
+      "date": "2027-01-01T18:14:01Z",
       "tags": {
         "sequoia": {
-          "filename": "kubectl-radar-1.23.1.sequoia.bottle.tar.gz",
-          "local_filename": "kubectl-radar--1.23.1.sequoia.bottle.tar.gz",
-          "sha256": "00fa0be298fb9d6990c1de9c1399ca911a5b126e917e369625efcd6b6d876d89",
+          "filename": "aube-2.14.0.sequoia.bottle.tar.gz",
+          "local_filename": "aube--2.14.0.sequoia.bottle.tar.gz",
+          "sha256": "cd3bf6e7648a74408b225689723b8f4609e41d3c368aad4e29e01276ff00580a",
           "tab": {
-            "homebrew_version": "7.0.19-dirty",
+            "homebrew_version": "7.0.25-dirty",
             "changed_files": [],
             "linkage_files": [],
             "binary_relocation_files": [],
-            "source_modified_time": 1796392809,
+            "source_modified_time": 1798311165,
             "compiler": "clang",
             "runtime_dependencies": [],
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -62,24 +62,32 @@
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
-                "relatedSpdxElement": "SPDXRef-Archive-kubectl-radar-src"
+                "relatedSpdxElement": "SPDXRef-Archive-aube-src"
               }
             ]
           },
           "path_exec_files": [
-            "bin/kubectl-radar",
-            "bin/radar"
+            "bin/aubr",
+            "bin/aube",
+            "bin/aubx"
           ],
           "all_files": [
-            ".brew/kubectl-radar.rb",
+            ".brew/aube.rb",
+            ".crates.toml",
+            ".crates2.json",
+            "CHANGELOG.md",
             "INSTALL_RECEIPT.json",
             "LICENSE",
             "README.md",
-            "bin/kubectl-radar",
-            "bin/radar",
-            "sbom.spdx.json"
+            "bin/aube",
+            "bin/aubr",
+            "bin/aubx",
+            "etc/bash_completion.d/aube",
+            "sbom.spdx.json",
+            "share/fish/vendor_completions.d/aube.fish",
+            "share/zsh/site-functions/_aube"
           ],
-          "installed_size": 234958674
+          "installed_size": 96994075
         }
       }
     }

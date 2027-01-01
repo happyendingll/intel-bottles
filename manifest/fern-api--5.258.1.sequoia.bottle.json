@@ -1,32 +1,37 @@
 {
-  "mongodb-atlas-cli": {
+  "fern-api": {
     "formula": {
-      "name": "mongodb-atlas-cli",
-      "pkg_version": "1.60.2",
-      "path": "Library/Taps/homebrew/homebrew-core/Formula/m/mongodb-atlas-cli.rb",
-      "tap_git_path": "Formula/m/mongodb-atlas-cli.rb",
-      "tap_git_revision": "e805a245a117643bd1e6da4a58d67f65489c0935",
+      "name": "fern-api",
+      "pkg_version": "5.258.1",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/f/fern-api.rb",
+      "tap_git_path": "Formula/f/fern-api.rb",
+      "tap_git_revision": "2174bbcd9dbcc82fdfb5c48f2d1ca5433faeac92",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
-      "desc": "Atlas CLI enables you to manage your MongoDB Atlas",
+      "desc": "Stripe-level SDKs and Docs for your API",
       "license": "Apache-2.0",
-      "homepage": "https://www.mongodb.com/docs/atlas/cli/stable/"
+      "homepage": "https://buildwithfern.com/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
-      "cellar": "any_skip_relocation",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
+      "cellar": "any",
       "rebuild": 0,
-      "date": "2026-12-05T07:29:59Z",
+      "date": "2027-01-01T17:51:51Z",
       "tags": {
         "sequoia": {
-          "filename": "mongodb-atlas-cli-1.60.2.sequoia.bottle.tar.gz",
-          "local_filename": "mongodb-atlas-cli--1.60.2.sequoia.bottle.tar.gz",
-          "sha256": "f119e10a01ebff33b8bef3847d65d1b822106fa6a2f1c164bb2b536de7472c2d",
+          "filename": "fern-api-5.258.1.sequoia.bottle.tar.gz",
+          "local_filename": "fern-api--5.258.1.sequoia.bottle.tar.gz",
+          "sha256": "15a321f726b77659f8e7fcf9634f5e8f4a146c4058220eda9fbc7b19b78f1c21",
           "tab": {
-            "homebrew_version": "7.0.19-dirty",
-            "changed_files": [],
-            "linkage_files": [],
+            "homebrew_version": "7.0.25-dirty",
+            "changed_files": [
+              "libexec/lib/node_modules/fern-api/cli.cjs",
+              "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/cli.js"
+            ],
+            "linkage_files": [
+              "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml-darwin-x64/baml.darwin-x64.node"
+            ],
             "binary_relocation_files": [],
-            "source_modified_time": 1796310586,
+            "source_modified_time": 499162500,
             "compiler": "clang",
             "runtime_dependencies": [
               {
@@ -58,19 +63,19 @@
               },
               {
                 "full_name": "simdutf",
-                "version": "9.5.1",
+                "version": "9.6.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "9.5.1",
+                "pkg_version": "9.6.0",
                 "declared_directly": false,
-                "compatibility_version": 9
+                "compatibility_version": 10
               },
               {
                 "full_name": "ada-url",
                 "version": "4.1.1",
-                "revision": 1,
+                "revision": 2,
                 "bottle_rebuild": 0,
-                "pkg_version": "4.1.1_1",
+                "pkg_version": "4.1.1_2",
                 "declared_directly": false,
                 "compatibility_version": 2
               },
@@ -112,10 +117,10 @@
               },
               {
                 "full_name": "libnghttp2",
-                "version": "1.71.0",
+                "version": "1.72.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.71.0",
+                "pkg_version": "1.72.0",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -139,10 +144,10 @@
               },
               {
                 "full_name": "merve",
-                "version": "1.2.2",
-                "revision": 6,
+                "version": "1.2.4",
+                "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.2.2_6",
+                "pkg_version": "1.2.4",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -159,7 +164,7 @@
                 "full_name": "ca-certificates",
                 "version": "2026-12-03",
                 "revision": 0,
-                "bottle_rebuild": 0,
+                "bottle_rebuild": 1,
                 "pkg_version": "2026-12-03",
                 "declared_directly": false,
                 "compatibility_version": 1
@@ -175,12 +180,12 @@
               },
               {
                 "full_name": "simdjson",
-                "version": "5.3.0",
+                "version": "5.6.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.3.0",
+                "pkg_version": "5.6.0",
                 "declared_directly": false,
-                "compatibility_version": 4
+                "compatibility_version": 7
               },
               {
                 "full_name": "readline",
@@ -193,10 +198,10 @@
               },
               {
                 "full_name": "sqlite",
-                "version": "3.54.1",
+                "version": "3.55.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "3.54.1",
+                "pkg_version": "3.55.0",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -211,10 +216,10 @@
               },
               {
                 "full_name": "lz4",
-                "version": "1.11.1",
+                "version": "1.12.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.11.1",
+                "pkg_version": "1.12.0",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -238,19 +243,10 @@
               },
               {
                 "full_name": "node",
-                "version": "26.14.0",
-                "revision": 1,
+                "version": "26.15.1",
+                "revision": 3,
                 "bottle_rebuild": 0,
-                "pkg_version": "26.14.0_1",
-                "declared_directly": false,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "mongosh",
-                "version": "2.14.3",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "2.14.3",
+                "pkg_version": "26.15.1_3",
                 "declared_directly": true,
                 "compatibility_version": 1
               }
@@ -258,7 +254,7 @@
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -271,27 +267,26 @@
               "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
               "SPDXRef-Package-SPDXRef-fmt-12.2e.2.2e.1",
               "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
-              "SPDXRef-Package-SPDXRef-simdutf-9.2e.5.2e.1",
-              "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.1",
+              "SPDXRef-Package-SPDXRef-simdutf-9.2e.6.2e.0",
+              "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.2",
               "SPDXRef-Package-SPDXRef-brotli-1.2e.2.2e.1",
               "SPDXRef-Package-SPDXRef-c-ares-1.2e.34.2e.9",
               "SPDXRef-Package-SPDXRef-hdrhistogram.5f.c-0.2e.12.2e.1",
               "SPDXRef-Package-SPDXRef-libffi-3.2e.8.2e.3",
-              "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.71.2e.0",
+              "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
               "SPDXRef-Package-SPDXRef-libuv-1.2e.53.2e.0",
               "SPDXRef-Package-SPDXRef-llhttp-9.2e.5.2e.0",
-              "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.2.5f.6",
+              "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.4",
               "SPDXRef-Package-SPDXRef-nbytes-0.2e.1.2e.5",
               "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
               "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
-              "SPDXRef-Package-SPDXRef-simdjson-5.2e.3.2e.0",
+              "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.0",
               "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
-              "SPDXRef-Package-SPDXRef-sqlite-3.2e.54.2e.1",
-              "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+              "SPDXRef-Package-SPDXRef-sqlite-3.2e.55.2e.0",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
               "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
               "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
-              "SPDXRef-Package-SPDXRef-node-26.2e.14.2e.0.5f.1",
-              "SPDXRef-Package-SPDXRef-mongosh-2.2e.14.2e.3",
+              "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.1.5f.3",
               "SPDXRef-Compiler"
             ],
             "packages": [
@@ -365,47 +360,47 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-simdutf-9.2e.5.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-simdutf-9.2e.6.2e.0",
                 "name": "simdutf",
-                "versionInfo": "9.5.1",
+                "versionInfo": "9.6.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0 OR MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/simdutf-9.5.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/simdutf-9.6.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "f3488ed925b612cf66487a01ab48df3178a978772eafcb445ac8444ea59afb5c"
+                    "checksumValue": "88b238bf69ef6772dfb2654ba5d6eed21d1e4b1a20a99b9b16deee3a4f238620"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/simdutf@9.5.1",
+                    "referenceLocator": "pkg:brew/simdutf@9.6.0",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.2",
                 "name": "ada-url",
-                "versionInfo": "4.1.1_1",
+                "versionInfo": "4.1.1_2",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0 OR MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/ada-url-4.1.1_1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/ada-url-4.1.1_2.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "1d451789fb19217556e2b7990c031b24aee8e2c328af0f55f5408f5ae41c80b0"
+                    "checksumValue": "62e7f80d38aca3cf3a64d63f39ad9618eb69b7fb832bd59c7922d9ba250f9460"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/ada-url@4.1.1_1",
+                    "referenceLocator": "pkg:brew/ada-url@4.1.1_2",
                     "referenceType": "purl"
                   }
                 ]
@@ -503,24 +498,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.71.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
                 "name": "libnghttp2",
-                "versionInfo": "1.71.0",
+                "versionInfo": "1.72.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/libnghttp2-1.71.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/libnghttp2-1.72.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "35a0ce7c8e243e44749a6df2c510a85fc50fdfe03cf48d830a31edbf2b962d7e"
+                    "checksumValue": "f15bda79d5851beb5722636d284167154a7692b28de514af75be535dd0fc1f2c"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/libnghttp2@1.71.0",
+                    "referenceLocator": "pkg:brew/libnghttp2@1.72.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -572,24 +567,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.2.5f.6",
+                "SPDXID": "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.4",
                 "name": "merve",
-                "versionInfo": "1.2.2_6",
+                "versionInfo": "1.2.4",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/merve-1.2.2_6.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/merve-1.2.4.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "d8ed3918ff98035255091ceb14208978d90c901e11806a49eac6c4f824ed4352"
+                    "checksumValue": "9354366c05af208875b3890a7ec14b0f407b3960324cec3322d58309cad90099"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/merve@1.2.2_6",
+                    "referenceLocator": "pkg:brew/merve@1.2.4",
                     "referenceType": "purl"
                   }
                 ]
@@ -624,12 +619,12 @@
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MPL-2.0",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
+                    "checksumValue": "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
                   }
                 ],
                 "externalRefs": [
@@ -664,24 +659,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-simdjson-5.2e.3.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.0",
                 "name": "simdjson",
-                "versionInfo": "5.3.0",
+                "versionInfo": "5.6.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/simdjson-5.3.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/simdjson-5.6.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "2550b22a2553bc9491e5debfb2060b25382b382d31226ef9b566869861c53268"
+                    "checksumValue": "00e5547e4c77e03c2f007fe1a035877cec721d8ccfd8ec383f276a6d3b8070ef"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/simdjson@5.3.0",
+                    "referenceLocator": "pkg:brew/simdjson@5.6.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -710,47 +705,47 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-sqlite-3.2e.54.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-sqlite-3.2e.55.2e.0",
                 "name": "sqlite",
-                "versionInfo": "3.54.1",
+                "versionInfo": "3.55.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "blessing",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-3/sqlite-3.54.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/sqlite-3.55.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "46c164b4911c47b4b8a09c691146a1f863b9b5fea973c4907e179d92113d31b8"
+                    "checksumValue": "264c8c48ebe2cf1b128d591b3faa80d9cf104e03653e45c0fbfedb3af47727b6"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/sqlite@3.54.1",
+                    "referenceLocator": "pkg:brew/sqlite@3.55.0",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
                 "name": "lz4",
-                "versionInfo": "1.11.1",
+                "versionInfo": "1.12.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-2-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/lz4-1.11.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/lz4-1.12.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "61fd55fe974e1d83b53032a92715d5ccd7d7eb5dce6bb98f7b082aa51fc9a63f"
+                    "checksumValue": "a94094ea4b296c9ca3de2a5ff1e340994a87f8db89c946c24c516be37ad5d44c"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/lz4@1.11.1",
+                    "referenceLocator": "pkg:brew/lz4@1.12.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -802,47 +797,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-node-26.2e.14.2e.0.5f.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.1.5f.3",
                 "name": "node",
-                "versionInfo": "26.14.0_1",
+                "versionInfo": "26.15.1_3",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/node-26.14.0_1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10/node-26.15.1_3.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "94f51f2ba4299d947ece85957dae36a77984c44623e77728ae88482e30d343aa"
+                    "checksumValue": "8d805062c684c65ebdca42357f588972a5c4c9c0dbeec5a33ec649e30a56c0a5"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/node@26.14.0_1",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
-              {
-                "SPDXID": "SPDXRef-Package-SPDXRef-mongosh-2.2e.14.2e.3",
-                "name": "mongosh",
-                "versionInfo": "2.14.3",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/mongosh-2.14.3.sequoia.bottle.tar.gz",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "243ce42836b65a975001ce7e41c1068829376614f2c6a287bfaedef30de5da38"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/mongosh@2.14.3",
+                    "referenceLocator": "pkg:brew/node@26.15.1_3",
                     "referenceType": "purl"
                   }
                 ]
@@ -864,147 +836,171 @@
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-fmt-12.2e.2.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-simdutf-9.2e.5.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-simdutf-9.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.2",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-brotli-1.2e.2.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-c-ares-1.2e.34.2e.9",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-hdrhistogram.5f.c-0.2e.12.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-libffi-3.2e.8.2e.3",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.71.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-libuv-1.2e.53.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-llhttp-9.2e.5.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.2.5f.6",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.4",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-nbytes-0.2e.1.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-simdjson-5.2e.3.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-sqlite-3.2e.54.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-sqlite-3.2e.55.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-node-26.2e.14.2e.0.5f.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.1.5f.3",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
-              },
-              {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-mongosh-2.2e.14.2e.3",
-                "relationshipType": "RUNTIME_DEPENDENCY_OF",
-                "relatedSpdxElement": "SPDXRef-Bottle-mongodb-atlas-cli"
+                "relatedSpdxElement": "SPDXRef-Bottle-fern-api"
               },
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
-                "relatedSpdxElement": "SPDXRef-Archive-mongodb-atlas-cli-src"
+                "relatedSpdxElement": "SPDXRef-Archive-fern-api-src"
               }
             ]
           },
           "path_exec_files": [
-            "bin/atlas"
+            "bin/fern"
           ],
           "all_files": [
-            ".brew/mongodb-atlas-cli.rb",
-            "CHANGELOG.md",
+            ".brew/fern-api.rb",
             "INSTALL_RECEIPT.json",
             "LICENSE",
-            "README.md",
-            "bin/atlas",
-            "etc/bash_completion.d/atlas",
-            "sbom.spdx.json",
-            "share/fish/vendor_completions.d/atlas.fish",
-            "share/pwsh/completions/_atlas.ps1",
-            "share/zsh/site-functions/_atlas"
+            "bin/fern",
+            "libexec/bin/fern",
+            "libexec/lib/node_modules/fern-api/LICENSE",
+            "libexec/lib/node_modules/fern-api/cli.cjs",
+            "libexec/lib/node_modules/fern-api/node_modules/.bin/baml",
+            "libexec/lib/node_modules/fern-api/node_modules/.bin/baml-cli",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/LICENSE",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/README.md",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/async_context_vars.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/async_context_vars.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/browser.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/browser.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/cli.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/errors.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/errors.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/index.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/index.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/logging.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/logging.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/native.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/native.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/package.json",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/safe_imports.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/safe_imports.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/stream.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/stream.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/type_builder.d.ts",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml/type_builder.js",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml-darwin-x64/README.md",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml-darwin-x64/baml.darwin-x64.node",
+            "libexec/lib/node_modules/fern-api/node_modules/@boundaryml/baml-darwin-x64/package.json",
+            "libexec/lib/node_modules/fern-api/node_modules/@scarf/scarf/LICENSE",
+            "libexec/lib/node_modules/fern-api/node_modules/@scarf/scarf/README.md",
+            "libexec/lib/node_modules/fern-api/node_modules/@scarf/scarf/package.json",
+            "libexec/lib/node_modules/fern-api/node_modules/@scarf/scarf/report.js",
+            "libexec/lib/node_modules/fern-api/package.json",
+            "sbom.spdx.json"
           ],
-          "installed_size": 61587029
+          "installed_size": 73976958
         }
       }
     }
