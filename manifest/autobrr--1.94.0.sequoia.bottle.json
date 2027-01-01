@@ -1,32 +1,35 @@
 {
-  "supabase": {
+  "autobrr": {
     "formula": {
-      "name": "supabase",
-      "pkg_version": "3.6.0",
-      "path": "Library/Taps/homebrew/homebrew-core/Formula/s/supabase.rb",
-      "tap_git_path": "Formula/s/supabase.rb",
-      "tap_git_revision": "8e971f74bd684e03f166d788f9f4535ac7b817fc",
+      "name": "autobrr",
+      "pkg_version": "1.94.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/a/autobrr.rb",
+      "tap_git_path": "Formula/a/autobrr.rb",
+      "tap_git_revision": "cdba8327f39d54756f0839fc9c97c26f5d1e21ed",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
-      "desc": "Postgres development platform",
-      "license": "MIT",
-      "homepage": "https://supabase.com/docs/reference/cli/about"
+      "desc": "Modern, easy to use download automation for torrents and usenet",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://autobrr.com/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
       "cellar": "any_skip_relocation",
       "rebuild": 0,
-      "date": "2026-12-11T23:25:29Z",
+      "date": "2027-01-01T19:04:04Z",
       "tags": {
         "sequoia": {
-          "filename": "supabase-3.6.0.sequoia.bottle.tar.gz",
-          "local_filename": "supabase--3.6.0.sequoia.bottle.tar.gz",
-          "sha256": "7ba0e6ff4cf5d79c50561d31f4c75728f0971db6f63afa5f4e807d6c3b065247",
+          "filename": "autobrr-1.94.0.sequoia.bottle.tar.gz",
+          "local_filename": "autobrr--1.94.0.sequoia.bottle.tar.gz",
+          "sha256": "ccb0491e59079e371ef03e78461592e46a9261687e19c2247ebd6de7be86fbda",
           "tab": {
-            "homebrew_version": "7.0.21-dirty",
-            "changed_files": [],
+            "homebrew_version": "7.0.25-dirty",
+            "changed_files": [
+              "sh.brew.autobrr.plist",
+              "sh.brew.autobrr.service"
+            ],
             "linkage_files": [],
             "binary_relocation_files": [],
-            "source_modified_time": 1796883968,
+            "source_modified_time": 1797895296,
             "compiler": "clang",
             "runtime_dependencies": [],
             "arch": "x86_64",
@@ -62,22 +65,26 @@
               {
                 "spdxElementId": "SPDXRef-Compiler",
                 "relationshipType": "BUILD_TOOL_OF",
-                "relatedSpdxElement": "SPDXRef-Archive-supabase-src"
+                "relatedSpdxElement": "SPDXRef-Archive-autobrr-src"
               }
             ]
           },
           "path_exec_files": [
-            "bin/supabase"
+            "bin/autobrrctl",
+            "bin/autobrr"
           ],
           "all_files": [
-            ".brew/supabase.rb",
+            ".brew/autobrr.rb",
             "INSTALL_RECEIPT.json",
             "LICENSE",
             "README.md",
-            "bin/supabase",
-            "sbom.spdx.json"
+            "bin/autobrr",
+            "bin/autobrrctl",
+            "sbom.spdx.json",
+            "sh.brew.autobrr.plist",
+            "sh.brew.autobrr.service"
           ],
-          "installed_size": 124934757
+          "installed_size": 65479115
         }
       }
     }
