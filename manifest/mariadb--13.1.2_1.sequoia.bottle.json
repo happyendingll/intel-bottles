@@ -2,27 +2,27 @@
   "mariadb": {
     "formula": {
       "name": "mariadb",
-      "pkg_version": "13.1.2",
+      "pkg_version": "13.1.2_1",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/m/mariadb.rb",
       "tap_git_path": "Formula/m/mariadb.rb",
-      "tap_git_revision": "778e9e024d19ac07215c9e925e42bd2a4cade01f",
+      "tap_git_revision": "9adce894f5d695ebf0c4a2accd559f23f2dc9c25",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Drop-in replacement for MySQL",
       "license": "GPL-2.0-only",
       "homepage": "https://mariadb.org/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9",
       "cellar": "/usr/local/Cellar",
       "rebuild": 0,
-      "date": "2026-11-25T03:41:33Z",
+      "date": "2027-01-01T08:47:49Z",
       "tags": {
         "sequoia": {
-          "filename": "mariadb-13.1.2.sequoia.bottle.tar.gz",
-          "local_filename": "mariadb--13.1.2.sequoia.bottle.tar.gz",
-          "sha256": "09b4c58bf56c79be5cc66437a3a90da67f85f4b7ed682d52b4fcbc56435a5c59",
+          "filename": "mariadb-13.1.2_1.sequoia.bottle.tar.gz",
+          "local_filename": "mariadb--13.1.2_1.sequoia.bottle.tar.gz",
+          "sha256": "58ec80c6256ec80f5ab9218664fa4dfbbddb065ef301e68eeec715f884f61cad",
           "tab": {
-            "homebrew_version": "7.0.16",
+            "homebrew_version": "7.0.25-dirty",
             "changed_files": [
               ".bottle/etc/init.d/mysql",
               "bin/mariadb-access",
@@ -37,6 +37,7 @@
               "scripts/mariadb-install-db",
               "support-files/mysql.server",
               ".bottle/etc/logrotate.d/mariadb",
+              ".bottle/etc/mariadb/my.cnf",
               "include/mysql/mariadb_version.h",
               "include/mysql/server/my_config.h",
               "lib/pkgconfig/libmariadb.pc",
@@ -133,10 +134,10 @@
             "runtime_dependencies": [
               {
                 "full_name": "lz4",
-                "version": "1.11.1",
+                "version": "1.12.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.11.1",
+                "pkg_version": "1.12.0",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
@@ -178,37 +179,37 @@
               },
               {
                 "full_name": "simdjson",
-                "version": "5.3.0",
+                "version": "5.6.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.3.0",
+                "pkg_version": "5.6.0",
                 "declared_directly": false,
-                "compatibility_version": 4
+                "compatibility_version": 7
               },
               {
                 "full_name": "xz",
-                "version": "5.8.4",
+                "version": "5.8.5",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.8.4",
+                "pkg_version": "5.8.5",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
               {
                 "full_name": "zstd",
-                "version": "1.5.7",
-                "revision": 1,
+                "version": "1.6.0",
+                "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.5.7_1",
+                "pkg_version": "1.6.0",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
               {
                 "full_name": "groonga",
-                "version": "16.1.5",
-                "revision": 4,
+                "version": "16.2.1",
+                "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "16.1.5_4",
+                "pkg_version": "16.2.1",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
@@ -223,28 +224,28 @@
               },
               {
                 "full_name": "ca-certificates",
-                "version": "2026-11-05",
+                "version": "2026-12-03",
                 "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "2026-11-05",
+                "bottle_rebuild": 1,
+                "pkg_version": "2026-12-03",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
               {
                 "full_name": "openssl@4",
-                "version": "4.1.0",
+                "version": "4.1.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "4.1.0",
+                "pkg_version": "4.1.1",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
               {
                 "full_name": "pcre2",
-                "version": "10.49",
+                "version": "10.50",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "10.49",
+                "pkg_version": "10.50",
                 "declared_directly": true,
                 "compatibility_version": 1
               },
@@ -261,7 +262,7 @@
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -271,643 +272,698 @@
           "binary_relocation_diagnostics": [
             {
               "path": "bin/mariadb-check",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 452761
             },
             {
               "path": "bin/mariadb-check",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 453318
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 453320
             },
             {
               "path": "bin/mariadb-check",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 453363
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 453367
             },
             {
               "path": "bin/aria_chk",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 961451
             },
             {
               "path": "bin/aria_chk",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 961496
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 961498
             },
             {
               "path": "bin/mariadb-migrate-config-file",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 358380
             },
             {
               "path": "bin/mariadb-migrate-config-file",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 358425
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 358427
             },
             {
               "path": "bin/aria_pack",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 4256488
             },
             {
               "path": "bin/aria_pack",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 4256533
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 4256535
             },
             {
               "path": "bin/mariadb-show",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 447049
             },
             {
               "path": "bin/mariadb-show",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 447606
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 447608
             },
             {
               "path": "bin/mariadb-show",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 447651
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 447655
             },
             {
               "path": "bin/mariadbd-safe-helper",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 274479
             },
             {
               "path": "bin/mariadbd-safe-helper",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 274524
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 274526
             },
             {
               "path": "bin/mariadb-waitpid",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 293837
             },
             {
               "path": "bin/mariadb-waitpid",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 293882
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 293884
             },
             {
               "path": "bin/resolveip",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 294589
             },
             {
               "path": "bin/resolveip",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 294634
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 294636
             },
             {
               "path": "bin/aria_s3_copy",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 687690
             },
             {
               "path": "bin/aria_s3_copy",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 687735
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 687737
             },
             {
               "path": "bin/mariadb",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 3938953
             },
             {
               "path": "bin/mariadb",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 3939510
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 3939512
             },
             {
               "path": "bin/mariadb",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 3939555
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 3939559
             },
             {
               "path": "bin/mariadb-conv",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 317515
             },
             {
               "path": "bin/mariadb-conv",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 317560
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 317562
             },
             {
               "path": "bin/my_print_defaults",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 294680
             },
             {
               "path": "bin/my_print_defaults",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 294725
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 294727
             },
             {
               "path": "bin/resolve_stack_dump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 295883
             },
             {
               "path": "bin/resolve_stack_dump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 295928
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 295930
             },
             {
               "path": "bin/mariadb-plugin",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 304726
             },
             {
               "path": "bin/mariadb-plugin",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 304771
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 304773
             },
             {
               "path": "bin/mariadb-client-test",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 4325913
             },
             {
               "path": "bin/mariadb-client-test",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 4326467
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 4326469
             },
             {
               "path": "bin/mariadb-client-test",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 4326512
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 4326516
             },
             {
               "path": "bin/mariadb-dump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 530713
             },
             {
               "path": "bin/mariadb-dump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 531270
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 531272
             },
             {
               "path": "bin/mariadb-dump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 531315
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 531319
             },
             {
               "path": "bin/mariadbd",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 14241235
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 14241237
             },
             {
               "path": "bin/mariadbd",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
-              "offset": 14241568
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
+              "offset": 14241572
             },
             {
               "path": "bin/mariadbd",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 14241612
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 14241618
             },
             {
               "path": "bin/mbstream",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 315675
             },
             {
               "path": "bin/mbstream",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 315720
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 315722
             },
             {
               "path": "bin/mariadb-test",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 4122420
             },
             {
               "path": "bin/mariadb-test",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 4122960
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 4122962
             },
             {
               "path": "bin/mariadb-test",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 4123005
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 4123009
             },
             {
               "path": "bin/mariadb-slap",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 459255
             },
             {
               "path": "bin/mariadb-slap",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 459812
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 459814
             },
             {
               "path": "bin/mariadb-slap",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 459857
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 459861
             },
             {
               "path": "bin/aria_read_log",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 926491
             },
             {
               "path": "bin/aria_read_log",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 926536
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 926538
             },
             {
               "path": "bin/mariadb-admin",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 455833
             },
             {
               "path": "bin/mariadb-admin",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 456390
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 456392
             },
             {
               "path": "bin/mariadb-admin",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 456435
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 456439
             },
             {
               "path": "bin/perror",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 416123
             },
             {
               "path": "bin/perror",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 416168
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 416170
             },
             {
               "path": "bin/mariadb_config",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
               "offset": 4450
             },
             {
               "path": "bin/myisamchk",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 4021215
             },
             {
               "path": "bin/myisamchk",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 4021260
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 4021262
             },
             {
               "path": "bin/mariadb-upgrade",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 731163
             },
             {
               "path": "bin/mariadb-upgrade",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 731208
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 731210
             },
             {
               "path": "bin/myisampack",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 3942580
             },
             {
               "path": "bin/myisampack",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 3942625
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 3942627
             },
             {
               "path": "bin/mariadb-binlog",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 4054487
             },
             {
               "path": "bin/mariadb-binlog",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 4055027
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 4055029
             },
             {
               "path": "bin/mariadb-binlog",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 4055072
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 4055076
             },
             {
               "path": "bin/mariadb-ldb",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 7371226
             },
             {
               "path": "bin/mariadb-ldb",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 7371271
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 7371273
             },
             {
               "path": "bin/myisamlog",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 3907087
             },
             {
               "path": "bin/myisamlog",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 3907132
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 3907134
             },
             {
               "path": "bin/mariadb-import",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 3926697
             },
             {
               "path": "bin/mariadb-import",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 3927254
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 3927256
             },
             {
               "path": "bin/mariadb-import",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 3927299
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 3927303
             },
             {
               "path": "bin/mariadb-tzinfo-to-sql",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 3724357
             },
             {
               "path": "bin/mariadb-tzinfo-to-sql",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 3724402
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 3724404
             },
             {
               "path": "bin/mariadb-backup",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 14524092
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 14524094
             },
             {
               "path": "bin/mariadb-backup",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
-              "offset": 14524425
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
+              "offset": 14524429
             },
             {
               "path": "bin/mariadb-backup",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
-              "offset": 14524469
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
+              "offset": 14524475
             },
             {
               "path": "bin/replace",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 3702425
             },
             {
               "path": "bin/replace",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 3702470
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 3702472
             },
             {
               "path": "bin/aria_dump_log",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 796835
             },
             {
               "path": "bin/aria_dump_log",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 796880
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 796882
             },
             {
               "path": "bin/myisam_ftdump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 3916732
             },
             {
               "path": "bin/myisam_ftdump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 3916777
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 3916779
             },
             {
               "path": "bin/innochecksum",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 3744931
             },
             {
               "path": "bin/innochecksum",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 3744976
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 3744978
             },
             {
               "path": "bin/aria_ftdump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/share/mysql",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/share/mysql",
               "offset": 4234963
             },
             {
               "path": "bin/aria_ftdump",
-              "string": "/usr/local/Cellar/mariadb/13.1.2",
-              "offset": 4235008
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1",
+              "offset": 4235010
             },
             {
               "path": "lib/libmariadbclient.a",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 317871
             },
             {
               "path": "lib/libmariadb.3.dylib",
-              "string": "/usr/local/Cellar/mariadb/13.1.2/lib/plugin",
+              "string": "/usr/local/Cellar/mariadb/13.1.2_1/lib/plugin",
               "offset": 168706
+            },
+            {
+              "path": "bin/mariadb-check",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 455101
+            },
+            {
+              "path": "bin/aria_chk",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 963711
+            },
+            {
+              "path": "bin/mariadb-migrate-config-file",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 360166
+            },
+            {
+              "path": "bin/aria_pack",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 4258750
+            },
+            {
+              "path": "bin/mariadb-show",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 449389
+            },
+            {
+              "path": "bin/mariadb-waitpid",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 296099
+            },
+            {
+              "path": "bin/resolveip",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 296851
+            },
+            {
+              "path": "bin/aria_s3_copy",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 689948
+            },
+            {
+              "path": "bin/mariadb",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 3941287
+            },
+            {
+              "path": "bin/mariadb-conv",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 319770
+            },
+            {
+              "path": "bin/my_print_defaults",
+              "string": "/usr/local/etc/mariadb",
+              "offset": 296942
             }
           ],
           "sbom": {
             "documentDescribes": [
-              "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
-              "SPDXRef-Package-SPDXRef-simdjson-5.2e.3.2e.0",
-              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
-              "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
-              "SPDXRef-Package-SPDXRef-groonga-16.2e.1.2e.5.5f.4",
-              "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
-              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
-              "SPDXRef-Package-SPDXRef-pcre2-10.2e.49",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+              "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.0",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+              "SPDXRef-Package-SPDXRef-groonga-16.2e.2.2e.1",
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+              "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
               "SPDXRef-Compiler"
             ],
             "packages": [
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
                 "name": "lz4",
-                "versionInfo": "1.11.1",
+                "versionInfo": "1.12.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-2-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/lz4-1.11.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/lz4-1.12.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "61fd55fe974e1d83b53032a92715d5ccd7d7eb5dce6bb98f7b082aa51fc9a63f"
+                    "checksumValue": "a94094ea4b296c9ca3de2a5ff1e340994a87f8db89c946c24c516be37ad5d44c"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/lz4@1.11.1",
+                    "referenceLocator": "pkg:brew/lz4@1.12.0",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-simdjson-5.2e.3.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.0",
                 "name": "simdjson",
-                "versionInfo": "5.3.0",
+                "versionInfo": "5.6.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/simdjson-5.3.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/simdjson-5.6.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "2550b22a2553bc9491e5debfb2060b25382b382d31226ef9b566869861c53268"
+                    "checksumValue": "00e5547e4c77e03c2f007fe1a035877cec721d8ccfd8ec383f276a6d3b8070ef"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/simdjson@5.3.0",
+                    "referenceLocator": "pkg:brew/simdjson@5.6.0",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "name": "xz",
-                "versionInfo": "5.8.4",
+                "versionInfo": "5.8.5",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "0BSD AND GPL-2.0-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/xz-5.8.4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "1fdd8b21a8500839cdb78688605ec95cd885923fecbd87c12e89ac330cdf44b8"
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/xz@5.8.4",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "name": "zstd",
-                "versionInfo": "1.5.7_1",
+                "versionInfo": "1.6.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:8b2443dfa62b9d28cf0321e0e670bb096b2680fe72739999228291f36018311f",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "8b2443dfa62b9d28cf0321e0e670bb096b2680fe72739999228291f36018311f"
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/zstd@1.5.7_1",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-groonga-16.2e.1.2e.5.5f.4",
+                "SPDXID": "SPDXRef-Package-SPDXRef-groonga-16.2e.2.2e.1",
                 "name": "groonga",
-                "versionInfo": "16.1.5_4",
+                "versionInfo": "16.2.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "LGPL-2.1-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/groonga-16.1.5_4.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/groonga-16.2.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "b8e555729eaa311bcf0f361cda0d7eb6df3949396807f20cc8c101be96f57adb"
+                    "checksumValue": "2b94563e780d669b607180637e0d90dd37647cc364b6ee26e701d3357390cefd"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/groonga@16.1.5_4",
+                    "referenceLocator": "pkg:brew/groonga@16.2.1",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
                 "name": "ca-certificates",
-                "versionInfo": "2026-11-05",
+                "versionInfo": "2026-12-03",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MPL-2.0",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "8a5a35e1a3223e6bc6ca7c853e0ac3d2568de2cc329b61688682bdf57165dab9"
+                    "checksumValue": "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/ca-certificates@2026-11-05",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-12-03",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
                 "name": "openssl@4",
-                "versionInfo": "4.1.0",
+                "versionInfo": "4.1.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/openssl%404-4.1.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/openssl%404-4.1.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "b71a557c18e08e7936de46e9605814faee8228581d0dfdf40b0d74050a3bb559"
+                    "checksumValue": "2eded3884ef898a1de716c2ac1a75ef2e4c9f0b474097dd74c76d6b4613e10b0"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/openssl%404@4.1.0",
+                    "referenceLocator": "pkg:brew/openssl%404@4.1.1",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-pcre2-10.2e.49",
+                "SPDXID": "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
                 "name": "pcre2",
-                "versionInfo": "10.49",
+                "versionInfo": "10.50",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-3-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/pcre2-10.49.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/pcre2-10.50.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "a15c4625444924cb9c0c52dc427dfc576a8433855527a2fb1a6be2bff6751567"
+                    "checksumValue": "c0a000074b511b0196cb254cee79bae4eac2730c91298f4bafe171a3cba10658"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/pcre2@10.49",
+                    "referenceLocator": "pkg:brew/pcre2@10.50",
                     "referenceType": "purl"
                   }
                 ]
@@ -927,42 +983,42 @@
             ],
             "relationships": [
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-mariadb"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-simdjson-5.2e.3.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-mariadb"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-mariadb"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.5.2e.7.5f.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-mariadb"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-groonga-16.2e.1.2e.5.5f.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-groonga-16.2e.2.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-mariadb"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-11-05",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-mariadb"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-mariadb"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-pcre2-10.2e.49",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-mariadb"
               },
@@ -1070,9 +1126,8 @@
           "all_files": [
             ".bottle/etc/init.d/mysql",
             ".bottle/etc/logrotate.d/mariadb",
-            ".bottle/etc/my.cnf",
-            ".bottle/etc/my.cnf.d/.homebrew_dont_prune_me",
-            ".bottle/etc/my.cnf.default",
+            ".bottle/etc/mariadb/my.cnf",
+            ".bottle/etc/mariadb/my.cnf.d/.homebrew_dont_prune_me",
             ".brew/mariadb.rb",
             "COPYING",
             "CREDITS",
@@ -1801,6 +1856,7 @@
             "share/cmake/mariadb-plugin/mariadb-plugin-targets-release.cmake",
             "share/cmake/mariadb-plugin/mariadb-plugin-targets.cmake",
             "share/doc/mariadb/hashicorp_key_management.txt",
+            "share/doc/mariadb/my.cnf",
             "share/man/man1/aria_chk.1",
             "share/man/man1/aria_dump_log.1",
             "share/man/man1/aria_ftdump.1",
@@ -2109,7 +2165,7 @@
             "support-files/wsrep.cnf",
             "support-files/wsrep_notify"
           ],
-          "installed_size": 264682573
+          "installed_size": 264684570
         }
       }
     }
