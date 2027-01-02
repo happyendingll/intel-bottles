@@ -1,0 +1,93 @@
+{
+  "seaweedfs": {
+    "formula": {
+      "name": "seaweedfs",
+      "pkg_version": "4.60",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/s/seaweedfs.rb",
+      "tap_git_path": "Formula/s/seaweedfs.rb",
+      "tap_git_revision": "8f3ed9897328228f2043f09e7a799982fc8fb0fb",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Fast distributed storage system",
+      "license": "Apache-2.0",
+      "homepage": "https://seaweedfs.com"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
+      "cellar": "any_skip_relocation",
+      "rebuild": 0,
+      "date": "2027-01-02T05:27:00Z",
+      "tags": {
+        "sequoia": {
+          "filename": "seaweedfs-4.60.sequoia.bottle.tar.gz",
+          "local_filename": "seaweedfs--4.60.sequoia.bottle.tar.gz",
+          "sha256": "213c72aa2dd05b54945b220fb5899548ed0b4484f1959a0811082bd280fb08de",
+          "tab": {
+            "homebrew_version": "7.0.25-dirty",
+            "changed_files": [
+              "sh.brew.seaweedfs.plist",
+              "sh.brew.seaweedfs.service"
+            ],
+            "linkage_files": [],
+            "binary_relocation_files": [],
+            "source_modified_time": 1798687913,
+            "compiler": "clang",
+            "runtime_dependencies": [],
+            "source": {
+              "scm_revision": "5bf9deb9ada88f2914da752299aea04c8de224f6"
+            },
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-seaweedfs-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/weed"
+          ],
+          "all_files": [
+            ".brew/seaweedfs.rb",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/weed",
+            "sbom.spdx.json",
+            "sh.brew.seaweedfs.plist",
+            "sh.brew.seaweedfs.service"
+          ],
+          "installed_size": 182937237
+        }
+      }
+    }
+  }
+}
