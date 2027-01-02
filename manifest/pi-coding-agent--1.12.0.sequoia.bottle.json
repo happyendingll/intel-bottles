@@ -2,27 +2,27 @@
   "pi-coding-agent": {
     "formula": {
       "name": "pi-coding-agent",
-      "pkg_version": "1.10.0",
+      "pkg_version": "1.12.0",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/p/pi-coding-agent.rb",
       "tap_git_path": "Formula/p/pi-coding-agent.rb",
-      "tap_git_revision": "2ab0ec2e1c8a5920bb04645e27b690f07420dbea",
+      "tap_git_revision": "2225512c1a84dd69016516704c66cafedf7b9a85",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "AI agent toolkit",
       "license": "MIT",
       "homepage": "https://pi.dev/"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
       "cellar": "any_skip_relocation",
       "rebuild": 0,
-      "date": "2026-12-13T11:28:56Z",
+      "date": "2027-01-02T11:17:02Z",
       "tags": {
         "sequoia": {
-          "filename": "pi-coding-agent-1.10.0.sequoia.bottle.tar.gz",
-          "local_filename": "pi-coding-agent--1.10.0.sequoia.bottle.tar.gz",
-          "sha256": "65db104d872a941f68c9b8fb4963d6b2cdb0ccc7c3c56c0a8b31d2d6e1924d21",
+          "filename": "pi-coding-agent-1.12.0.sequoia.bottle.tar.gz",
+          "local_filename": "pi-coding-agent--1.12.0.sequoia.bottle.tar.gz",
+          "sha256": "ef99c94aed6fd24ad32f331a51a5138e16418cf0b64ddb87519b331c7d8609c4",
           "tab": {
-            "homebrew_version": "7.0.21-dirty",
+            "homebrew_version": "7.0.25-dirty",
             "changed_files": [
               "bin/pi",
               "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bun/cli.d.ts",
@@ -49,6 +49,15 @@
             "source_modified_time": 499162500,
             "compiler": "clang",
             "runtime_dependencies": [
+              {
+                "full_name": "fd",
+                "version": "10.5.2",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "10.5.2",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
               {
                 "full_name": "abseil",
                 "version": "20260817.0",
@@ -78,19 +87,19 @@
               },
               {
                 "full_name": "simdutf",
-                "version": "9.5.1",
+                "version": "9.6.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "9.5.1",
+                "pkg_version": "9.6.0",
                 "declared_directly": false,
-                "compatibility_version": 9
+                "compatibility_version": 10
               },
               {
                 "full_name": "ada-url",
                 "version": "4.1.1",
-                "revision": 1,
+                "revision": 2,
                 "bottle_rebuild": 0,
-                "pkg_version": "4.1.1_1",
+                "pkg_version": "4.1.1_2",
                 "declared_directly": false,
                 "compatibility_version": 2
               },
@@ -132,10 +141,10 @@
               },
               {
                 "full_name": "libnghttp2",
-                "version": "1.71.0",
+                "version": "1.72.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.71.0",
+                "pkg_version": "1.72.0",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -159,10 +168,10 @@
               },
               {
                 "full_name": "merve",
-                "version": "1.2.3",
+                "version": "1.2.4",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.2.3",
+                "pkg_version": "1.2.4",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -179,7 +188,7 @@
                 "full_name": "ca-certificates",
                 "version": "2026-12-03",
                 "revision": 0,
-                "bottle_rebuild": 0,
+                "bottle_rebuild": 1,
                 "pkg_version": "2026-12-03",
                 "declared_directly": false,
                 "compatibility_version": 1
@@ -195,12 +204,12 @@
               },
               {
                 "full_name": "simdjson",
-                "version": "5.4.1",
+                "version": "5.6.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "5.4.1",
+                "pkg_version": "5.6.1",
                 "declared_directly": false,
-                "compatibility_version": 5
+                "compatibility_version": 7
               },
               {
                 "full_name": "readline",
@@ -231,10 +240,10 @@
               },
               {
                 "full_name": "lz4",
-                "version": "1.11.1",
+                "version": "1.12.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.11.1",
+                "pkg_version": "1.12.0",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -258,10 +267,28 @@
               },
               {
                 "full_name": "node",
-                "version": "26.15.0",
+                "version": "26.15.1",
+                "revision": 3,
+                "bottle_rebuild": 0,
+                "pkg_version": "26.15.1_3",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "pcre2",
+                "version": "10.50",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "26.15.0",
+                "pkg_version": "10.50",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "ripgrep",
+                "version": "16.0.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "16.0.0",
                 "declared_directly": true,
                 "compatibility_version": 1
               }
@@ -279,32 +306,58 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-fd-10.2e.5.2e.2",
               "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
               "SPDXRef-Package-SPDXRef-fmt-12.2e.2.2e.1",
               "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
-              "SPDXRef-Package-SPDXRef-simdutf-9.2e.5.2e.1",
-              "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.1",
+              "SPDXRef-Package-SPDXRef-simdutf-9.2e.6.2e.0",
+              "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.2",
               "SPDXRef-Package-SPDXRef-brotli-1.2e.2.2e.1",
               "SPDXRef-Package-SPDXRef-c-ares-1.2e.34.2e.9",
               "SPDXRef-Package-SPDXRef-hdrhistogram.5f.c-0.2e.12.2e.1",
               "SPDXRef-Package-SPDXRef-libffi-3.2e.8.2e.3",
-              "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.71.2e.0",
+              "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
               "SPDXRef-Package-SPDXRef-libuv-1.2e.53.2e.0",
               "SPDXRef-Package-SPDXRef-llhttp-9.2e.5.2e.0",
-              "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.3",
+              "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.4",
               "SPDXRef-Package-SPDXRef-nbytes-0.2e.1.2e.5",
               "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
               "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
-              "SPDXRef-Package-SPDXRef-simdjson-5.2e.4.2e.1",
+              "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.1",
               "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
               "SPDXRef-Package-SPDXRef-sqlite-3.2e.55.2e.0",
-              "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
               "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
               "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
-              "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.0",
+              "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.1.5f.3",
+              "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+              "SPDXRef-Package-SPDXRef-ripgrep-16.2e.0.2e.0",
               "SPDXRef-Compiler"
             ],
             "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-fd-10.2e.5.2e.2",
+                "name": "fd",
+                "versionInfo": "10.5.2",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0 OR MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10/fd-10.5.2.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "a6d526661aecb3a1789d894006f6e84247330c7acc40a7c5aeed3d8fe59003c0"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/fd@10.5.2",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
               {
                 "SPDXID": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
                 "name": "abseil",
@@ -375,47 +428,47 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-simdutf-9.2e.5.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-simdutf-9.2e.6.2e.0",
                 "name": "simdutf",
-                "versionInfo": "9.5.1",
+                "versionInfo": "9.6.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0 OR MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/simdutf-9.5.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/simdutf-9.6.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "f3488ed925b612cf66487a01ab48df3178a978772eafcb445ac8444ea59afb5c"
+                    "checksumValue": "88b238bf69ef6772dfb2654ba5d6eed21d1e4b1a20a99b9b16deee3a4f238620"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/simdutf@9.5.1",
+                    "referenceLocator": "pkg:brew/simdutf@9.6.0",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.2",
                 "name": "ada-url",
-                "versionInfo": "4.1.1_1",
+                "versionInfo": "4.1.1_2",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0 OR MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/ada-url-4.1.1_1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/ada-url-4.1.1_2.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "1d451789fb19217556e2b7990c031b24aee8e2c328af0f55f5408f5ae41c80b0"
+                    "checksumValue": "62e7f80d38aca3cf3a64d63f39ad9618eb69b7fb832bd59c7922d9ba250f9460"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/ada-url@4.1.1_1",
+                    "referenceLocator": "pkg:brew/ada-url@4.1.1_2",
                     "referenceType": "purl"
                   }
                 ]
@@ -513,24 +566,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.71.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
                 "name": "libnghttp2",
-                "versionInfo": "1.71.0",
+                "versionInfo": "1.72.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/libnghttp2-1.71.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/libnghttp2-1.72.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "35a0ce7c8e243e44749a6df2c510a85fc50fdfe03cf48d830a31edbf2b962d7e"
+                    "checksumValue": "f15bda79d5851beb5722636d284167154a7692b28de514af75be535dd0fc1f2c"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/libnghttp2@1.71.0",
+                    "referenceLocator": "pkg:brew/libnghttp2@1.72.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -582,24 +635,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.3",
+                "SPDXID": "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.4",
                 "name": "merve",
-                "versionInfo": "1.2.3",
+                "versionInfo": "1.2.4",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/merve-1.2.3.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/merve-1.2.4.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "c16a902dce814c4820ca2805f490a6556b3fbd2c429932e5488351398b40f331"
+                    "checksumValue": "9354366c05af208875b3890a7ec14b0f407b3960324cec3322d58309cad90099"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/merve@1.2.3",
+                    "referenceLocator": "pkg:brew/merve@1.2.4",
                     "referenceType": "purl"
                   }
                 ]
@@ -634,12 +687,12 @@
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MPL-2.0",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "e1aab6afe1de59785c1f8ae904b26146abab439ff21954bc3bca35002c5b2eac"
+                    "checksumValue": "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
                   }
                 ],
                 "externalRefs": [
@@ -674,24 +727,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-simdjson-5.2e.4.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.1",
                 "name": "simdjson",
-                "versionInfo": "5.4.1",
+                "versionInfo": "5.6.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "Apache-2.0",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/simdjson-5.4.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10/simdjson-5.6.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "e5092ad5c8d8c4736391dbbe84109ae82e5dccdb93f9c0ae3f67ca1c57f1b0a8"
+                    "checksumValue": "a548279e6a379eabd119388445892fd138bb12ff565ed9088b4d2faa8d830636"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/simdjson@5.4.1",
+                    "referenceLocator": "pkg:brew/simdjson@5.6.1",
                     "referenceType": "purl"
                   }
                 ]
@@ -743,24 +796,24 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
                 "name": "lz4",
-                "versionInfo": "1.11.1",
+                "versionInfo": "1.12.0",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "BSD-2-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/lz4-1.11.1.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/lz4-1.12.0.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "61fd55fe974e1d83b53032a92715d5ccd7d7eb5dce6bb98f7b082aa51fc9a63f"
+                    "checksumValue": "a94094ea4b296c9ca3de2a5ff1e340994a87f8db89c946c24c516be37ad5d44c"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/lz4@1.11.1",
+                    "referenceLocator": "pkg:brew/lz4@1.12.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -812,24 +865,70 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.1.5f.3",
                 "name": "node",
-                "versionInfo": "26.15.0",
+                "versionInfo": "26.15.1_3",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/node-26.15.0.sequoia.bottle.tar.gz",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10/node-26.15.1_3.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "126743737081410b7a4f6fd44e49909ae1c5f57eb5bf5f338d70b00427ece293"
+                    "checksumValue": "8d805062c684c65ebdca42357f588972a5c4c9c0dbeec5a33ec649e30a56c0a5"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/node@26.15.0",
+                    "referenceLocator": "pkg:brew/node@26.15.1_3",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+                "name": "pcre2",
+                "versionInfo": "10.50",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/pcre2-10.50.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "c0a000074b511b0196cb254cee79bae4eac2730c91298f4bafe171a3cba10658"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/pcre2@10.50",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ripgrep-16.2e.0.2e.0",
+                "name": "ripgrep",
+                "versionInfo": "16.0.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Unlicense",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/ripgrep-16.0.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "b3877dc31b3860d86f65761698ebe3ed468ca877b5d13bc86401ef1eb42fd4bc"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/ripgrep@16.0.0",
                     "referenceType": "purl"
                   }
                 ]
@@ -849,6 +948,11 @@
             ],
             "relationships": [
               {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-fd-10.2e.5.2e.2",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
+              },
+              {
                 "spdxElementId": "SPDXRef-Package-SPDXRef-abseil-20260817.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
@@ -864,12 +968,12 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-simdutf-9.2e.5.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-simdutf-9.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ada-url-4.2e.1.2e.1.5f.2",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
@@ -894,7 +998,7 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.71.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
@@ -909,7 +1013,7 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.3",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-merve-1.2e.2.2e.4",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
@@ -929,7 +1033,7 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-simdjson-5.2e.4.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-simdjson-5.2e.6.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
@@ -944,7 +1048,7 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.11.2e.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
@@ -959,7 +1063,17 @@
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-node-26.2e.15.2e.1.5f.3",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ripgrep-16.2e.0.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-pi-coding-agent"
               },
@@ -998,94 +1112,94 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bun/sandbox-env-setup.js.map",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-MLR52AEJ.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic-messages-SDTV6PYM.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/anthropic.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-PU2D6BRU.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/azure-openai-responses-FWOIZFNJ.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/bedrock-converse-stream.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-2BKJ4UF2.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-5AGIVGSV.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-5D3BS6M5.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-6MX4G6HW.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-6QGV3IWD.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-7CBJINYJ.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-7DDKXS2Q.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-7YZPA3FN.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-7ZC4UXSL.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-A6IMDCBN.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-BMONOXP4.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-DGOJWDIX.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-EANOEWGP.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-EVSLZHLW.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-AGYO66T2.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-BK73QR35.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-CFLQIQSB.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-COJJBXOZ.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-COKFDHFL.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-EWCQN4J3.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-FFMDRXC4.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-GA3NWQ57.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-GY4LWJZJ.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-HUTWQTHQ.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-HXHRNNYN.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-I52WLI6L.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-IEBK4HQA.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-INODY4DR.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-IQPJXZKD.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-IVVOMW3E.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-JXWJOIH4.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-KC7XQ4Y6.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-L2ZPNLYD.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-L6EYYEJG.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-LHHXC2LL.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-LLJ43E6X.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-LPXNMA2W.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-LVVZS2NO.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-LWG2CUTI.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-N67Z3NZK.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-NNJPE6BD.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-M57L6HA7.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-MPMIR4QJ.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-OL4VGV4U.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-OVXT2WQH.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-P7FPUEYA.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PGXDEOVV.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PJACZCIR.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PRRNXB7S.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-QICLPCQ7.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-QKDTQVWE.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-QKPHKSYV.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-PU26E4N6.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-RDZVAGPR.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-SZMATOSV.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-TJF2TO64.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-TMTOQ7H7.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-UTB4DTYQ.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-VTP3ARJO.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-WBFRACXY.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-XDVK262I.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-VDIGGXUM.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-YQYMC4SI.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-ZG74NES2.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/cli-4XN4MVZU.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/cloudflare-workers-ai-system-one-MN6Z7GUT.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-ZGHME7ZA.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-ZJ5PMEFY.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/chunk-ZJASWXFQ.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/cli-35NEY4FG.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/cloudflare-workers-ai-system-one-DALM2UQR.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/codemode-worker.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/easter-egg-3d-3UDDIPJ5.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/execute-RDWDER3T.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/easter-egg-3d-EVU3BYOS.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/execute-FFL4PX7C.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/github-copilot.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-ai-ultra.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-generative-ai-XFMG2D7M.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-interactions-AH26VKY4.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-vertex-DGOQS5UP.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-generative-ai-WX7ERSOR.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-interactions-GMFHRA5G.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/google-vertex-Q2VZL3OR.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/https-proxy-agent-LVOO5TPL.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/image-resize-worker.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/jiti-loader-GL4HJFAD.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/jiti-static-loader-2RCDI6B4.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/kimi-coding.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/lib-4AVRLBHM.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/llama-cpp-classify-VRHVZYDZ.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/llama-cpp-classify-TZOYBB6U.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/meta.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/mistral-conversations-K47MOSKO.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/mistral-conversations-RBYH6Q3A.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/multipart-parser-FMGQ7342.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/node-AUOGOBCN.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/node-KCMANYC2.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-chatgpt.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-codex-responses-QDGDHVR3.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-codex-responses-Q5PFL2F6.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-codex.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-completions-EGSHEVYD.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-decisions-WDAOGZ6W.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-responses-B2B72AXS.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openrouter-chat-images-HZVQJV2J.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openrouter-images-Y2OTIB3X.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-completions-73BOWMU5.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-decisions-3WZUUTXF.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openai-responses-L6C3DKBX.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openrouter-chat-images-SVI7OX4W.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openrouter-images-ELVRLASF.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/openrouter.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-decision-QSXCRMGA.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-image-66KWEQ6H.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-messages-7Y2QE7G5.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-decision-A2KQWMUT.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-image-RHBROQXQ.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/pi-messages-K3F32ZRW.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/radius.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/runtime-Y6GBHTKG.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/runtime-DU5FZMCN.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/src-QKGKDFSU.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/typesafe-system-one-VYHIICG2.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/virtual-modules-Y4K6A4T2.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/typesafe-system-one-Z6VUT2AP.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/virtual-modules-OMS5BRUU.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/chunks/xai.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli-runtime.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
@@ -1187,6 +1301,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/bash-executor.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/bash-executor.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/bash-executor.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/billing.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/billing.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/billing.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/billing.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/bug-report-upload.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/bug-report-upload.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/bug-report-upload.js",
@@ -1377,10 +1495,6 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/pi-manifest.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/pi-manifest.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/pi-manifest.js.map",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/preferred-providers.d.ts",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/preferred-providers.d.ts.map",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/preferred-providers.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/preferred-providers.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/project-trust.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/project-trust.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/core/project-trust.js",
@@ -1738,6 +1852,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/branch-summary-message.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/branch-summary-message.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/branch-summary-message.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/compacted-history-notice.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/compacted-history-notice.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/compacted-history-notice.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/compacted-history-notice.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/compaction-summary-message.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/compaction-summary-message.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/components/compaction-summary-message.js",
@@ -4216,12 +4334,23 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-cjs/submodules/client/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-cjs/submodules/httpAuthSchemes/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-cjs/submodules/protocols/index.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-cjs/submodules/sigv4/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-cjs/submodules/util/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/account-id-endpoint/AccountIdEndpointModeConfigResolver.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/account-id-endpoint/AccountIdEndpointModeConstants.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/account-id-endpoint/NodeAccountIdEndpointModeConfigOptions.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/account-id-endpoint/index.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/CredentialRefreshLifecycle.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/Mutex.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/classifyCredentialCacheState.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/constants.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/createCredentialRefreshProvider.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/createProfileKeyedRefreshProvider.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/memoizeFactory.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/types.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credential-refresh/unrecoverable.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/credentialRequestTimeout.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/emitWarningIfUnsupportedVersion.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/getDefaultSocketTimeout.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/index.browser.js",
@@ -4229,6 +4358,8 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/index.native.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/longPollMiddleware.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-host-header/hostHeaderMiddleware.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-logger/lazyLog.browser.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-logger/lazyLog.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-logger/loggerMiddleware.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-recursion-detection/configuration.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-recursion-detection/getRecursionDetectionPlugin.browser.js",
@@ -4241,6 +4372,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-user-agent/constants.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-user-agent/encode-features.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/middleware-user-agent/user-agent-middleware.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/ncDefaultConfigProvider.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/region-config-resolver/awsRegionConfig.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/region-config-resolver/extensions.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/client/region-config-resolver/stsRegionDefaultResolver.browser.js",
@@ -4280,6 +4412,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/clock-skew-defaults.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/clock-skew-node-config.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/index.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/invalidateRejectedCredentials.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4AConfig.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4Config.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/index.browser.js",
@@ -4297,6 +4430,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/cbor/AwsSmithyRpcV2CborProtocol.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/coercing-serializers.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/common.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/index.browser.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/AwsJson1_0Protocol.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/AwsJson1_1Protocol.js",
@@ -4305,16 +4439,35 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/AwsSmithyRpcV2JsonProtocol.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/awsExpectUnion.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/query/AwsEc2QueryProtocol.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/query/AwsEc2QueryProtocolDeclClass.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/query/AwsQueryProtocol.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/query/AwsQueryProtocolDeclClass.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/query/QuerySerializerSettings.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/query/QueryShapeSerializer.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/query/bindAwsEc2QueryProtocol.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/query/bindAwsQueryProtocol.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/writeKey.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/AwsRestXmlProtocol.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/AwsRestXmlProtocolDeclClass.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlCodec.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlCodec2.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlShapeDeserializer.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlShapeDeserializer2.browser.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlShapeDeserializer2.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlShapeSerializer.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlShapeSerializer2.browser.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlShapeSerializer2.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/XmlTreeReader.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/bindAwsRestXmlProtocol.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/parseXmlBody.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/simpleFormatXml.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/xmlWriting.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/sigv4/bindAwsSignatureV4.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/sigv4/canonicalRequest.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/sigv4/index.browser.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/sigv4/index.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/sigv4/nodeSigV4Hasher.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/sigv4/webSigV4Hasher.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/util/hasOwn.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/util/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-es/submodules/util/util-arn-parser/arn.js",
@@ -4325,6 +4478,16 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/account-id-endpoint/AccountIdEndpointModeConstants.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/account-id-endpoint/NodeAccountIdEndpointModeConfigOptions.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/account-id-endpoint/index.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/CredentialRefreshLifecycle.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/Mutex.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/classifyCredentialCacheState.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/constants.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/createCredentialRefreshProvider.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/createProfileKeyedRefreshProvider.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/memoizeFactory.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/types.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credential-refresh/unrecoverable.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/credentialRequestTimeout.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/emitWarningIfUnsupportedVersion.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/getDefaultSocketTimeout.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/index.browser.d.ts",
@@ -4332,6 +4495,8 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/index.native.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/longPollMiddleware.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-host-header/hostHeaderMiddleware.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-logger/lazyLog.browser.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-logger/lazyLog.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-logger/loggerMiddleware.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-recursion-detection/configuration.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-recursion-detection/getRecursionDetectionPlugin.browser.d.ts",
@@ -4344,6 +4509,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-user-agent/constants.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-user-agent/encode-features.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/middleware-user-agent/user-agent-middleware.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/ncDefaultConfigProvider.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/region-config-resolver/awsRegionConfig.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/region-config-resolver/extensions.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/client/region-config-resolver/stsRegionDefaultResolver.browser.d.ts",
@@ -4383,6 +4549,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/httpAuthSchemes/aws_sdk/clock-skew-defaults.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/httpAuthSchemes/aws_sdk/clock-skew-node-config.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/httpAuthSchemes/aws_sdk/index.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/httpAuthSchemes/aws_sdk/invalidateRejectedCredentials.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4AConfig.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4Config.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/httpAuthSchemes/index.browser.d.ts",
@@ -4400,6 +4567,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/cbor/AwsSmithyRpcV2CborProtocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/coercing-serializers.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/common.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/index.browser.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/json/AwsJson1_0Protocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/json/AwsJson1_1Protocol.d.ts",
@@ -4408,16 +4576,35 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/json/AwsSmithyRpcV2JsonProtocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/json/awsExpectUnion.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/query/AwsEc2QueryProtocol.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/query/AwsEc2QueryProtocolDeclClass.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/query/AwsQueryProtocol.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/query/AwsQueryProtocolDeclClass.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/query/QuerySerializerSettings.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/query/QueryShapeSerializer.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/query/bindAwsEc2QueryProtocol.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/query/bindAwsQueryProtocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/writeKey.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/AwsRestXmlProtocol.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/AwsRestXmlProtocolDeclClass.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlCodec.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlCodec2.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlShapeDeserializer.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlShapeDeserializer2.browser.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlShapeDeserializer2.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlShapeSerializer.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlShapeSerializer2.browser.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlShapeSerializer2.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/XmlTreeReader.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/bindAwsRestXmlProtocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/parseXmlBody.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/simpleFormatXml.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/protocols/xml/xmlWriting.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/sigv4/bindAwsSignatureV4.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/sigv4/canonicalRequest.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/sigv4/index.browser.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/sigv4/index.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/sigv4/nodeSigV4Hasher.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/sigv4/webSigV4Hasher.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/util/hasOwn.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/util/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/submodules/util/util-arn-parser/arn.d.ts",
@@ -4428,6 +4615,16 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/account-id-endpoint/AccountIdEndpointModeConstants.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/account-id-endpoint/NodeAccountIdEndpointModeConfigOptions.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/account-id-endpoint/index.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/CredentialRefreshLifecycle.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/Mutex.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/classifyCredentialCacheState.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/constants.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/createCredentialRefreshProvider.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/createProfileKeyedRefreshProvider.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/memoizeFactory.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/types.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credential-refresh/unrecoverable.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/credentialRequestTimeout.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/emitWarningIfUnsupportedVersion.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/getDefaultSocketTimeout.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/index.browser.d.ts",
@@ -4435,6 +4632,8 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/index.native.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/longPollMiddleware.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-host-header/hostHeaderMiddleware.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-logger/lazyLog.browser.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-logger/lazyLog.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-logger/loggerMiddleware.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-recursion-detection/configuration.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-recursion-detection/getRecursionDetectionPlugin.browser.d.ts",
@@ -4447,6 +4646,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-user-agent/constants.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-user-agent/encode-features.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/middleware-user-agent/user-agent-middleware.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/ncDefaultConfigProvider.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/region-config-resolver/awsRegionConfig.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/region-config-resolver/extensions.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/client/region-config-resolver/stsRegionDefaultResolver.browser.d.ts",
@@ -4486,6 +4686,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/httpAuthSchemes/aws_sdk/clock-skew-defaults.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/httpAuthSchemes/aws_sdk/clock-skew-node-config.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/httpAuthSchemes/aws_sdk/index.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/httpAuthSchemes/aws_sdk/invalidateRejectedCredentials.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4AConfig.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4Config.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/httpAuthSchemes/index.browser.d.ts",
@@ -4503,6 +4704,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/cbor/AwsSmithyRpcV2CborProtocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/coercing-serializers.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/common.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/index.browser.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/json/AwsJson1_0Protocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/json/AwsJson1_1Protocol.d.ts",
@@ -4511,16 +4713,35 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/json/AwsSmithyRpcV2JsonProtocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/json/awsExpectUnion.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/query/AwsEc2QueryProtocol.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/query/AwsEc2QueryProtocolDeclClass.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/query/AwsQueryProtocol.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/query/AwsQueryProtocolDeclClass.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/query/QuerySerializerSettings.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/query/QueryShapeSerializer.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/query/bindAwsEc2QueryProtocol.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/query/bindAwsQueryProtocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/writeKey.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/AwsRestXmlProtocol.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/AwsRestXmlProtocolDeclClass.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlCodec.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlCodec2.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlShapeDeserializer.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlShapeDeserializer2.browser.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlShapeDeserializer2.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlShapeSerializer.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlShapeSerializer2.browser.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlShapeSerializer2.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/XmlTreeReader.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/bindAwsRestXmlProtocol.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/parseXmlBody.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/simpleFormatXml.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/protocols/xml/xmlWriting.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/sigv4/bindAwsSignatureV4.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/sigv4/canonicalRequest.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/sigv4/index.browser.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/sigv4/index.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/sigv4/nodeSigV4Hasher.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/sigv4/webSigV4Hasher.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/util/hasOwn.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/util/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/dist-types/ts3.4/submodules/util/util-arn-parser/arn.d.ts",
@@ -4530,6 +4751,8 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/package.json",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/protocols.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/protocols.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/sigv4.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/sigv4.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/util.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/core/util.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/credential-provider-env/LICENSE",
@@ -5279,14 +5502,20 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/LICENSE",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/README.md",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-cjs/index.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-es/AwsSignatureV4MultiRegion.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-es/AwsSignatureV4S3.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-es/SignatureV4MultiRegion.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-es/SignatureV4SignWithCredentials.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-es/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-es/signature-v4-crt-container.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/AwsSignatureV4MultiRegion.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/AwsSignatureV4S3.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/SignatureV4MultiRegion.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/SignatureV4SignWithCredentials.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/signature-v4-crt-container.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/ts3.4/AwsSignatureV4MultiRegion.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/ts3.4/AwsSignatureV4S3.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/ts3.4/SignatureV4MultiRegion.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/ts3.4/SignatureV4SignWithCredentials.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@aws-sdk/signature-v4-multi-region/dist-types/ts3.4/index.d.ts",
@@ -5835,6 +6064,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-interactions.lazy.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-interactions.lazy.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-interactions.lazy.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-model-id.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-model-id.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-model-id.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-model-id.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-shared.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-shared.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/google-shared.js",
@@ -5963,10 +6196,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/simple-options.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/simple-options.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/simple-options.js.map",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/strict-tool-limits.d.ts",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/strict-tool-limits.d.ts.map",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/strict-tool-limits.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/strict-tool-limits.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/strict-tool-rejections.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/strict-tool-rejections.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/strict-tool-rejections.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/strict-tool-rejections.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/system-one-shared.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/system-one-shared.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/api/system-one-shared.js",
@@ -6075,6 +6308,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/cache-warming.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/cache-warming.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/cache-warming.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/classifier-api-registry.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/classifier-api-registry.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/classifier-api-registry.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/classifier-api-registry.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/cli.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/cli.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/cli.js",
@@ -6191,6 +6428,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/cerebras.models.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/cerebras.models.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/cerebras.models.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/classifiers/register-builtins.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/classifiers/register-builtins.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/classifiers/register-builtins.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/classifiers/register-builtins.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/cloudflare-ai-gateway.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/cloudflare-ai-gateway.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/cloudflare-ai-gateway.js",
@@ -6376,6 +6617,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/mistral.models.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/mistral.models.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/mistral.models.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/model-data-generated-at.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/model-data-generated-at.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/model-data-generated-at.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/model-data-generated-at.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/model-schema.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/model-schema.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/model-schema.js",
@@ -6444,6 +6689,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter-api.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter-api.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter-api.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter-user-models.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter-user-models.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter-user-models.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter-user-models.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter.js",
@@ -6452,6 +6701,10 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter.models.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter.models.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/openrouter.models.js.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/preferred.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/preferred.d.ts.map",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/preferred.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/preferred.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/qwen-token-plan-cn.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/qwen-token-plan-cn.d.ts.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai/dist/providers/qwen-token-plan-cn.js",
@@ -7533,6 +7786,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/cbor/codec-v2/CborShapeSerializer2.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/cbor/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/cbor/parseCborBody.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/checksum/ShaWebCryptoOptions.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/checksum/chunked-blob-reader/chunked-blob-reader.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/checksum/chunked-blob-reader/chunked-blob-reader.native.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/checksum/crc32/Crc32Js.js",
@@ -7656,6 +7910,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/endpoints/middleware-endpoint/service-customizations/s3.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/bdd/BinaryDecisionDiagram.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/cache/EndpointCache.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/cache/endpointKeyHint.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/debug/debugId.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/debug/index.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/endpoints/util-endpoints/debug/toDebugString.js",
@@ -7800,6 +8055,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/schema/middleware/schema-middleware-types.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/schema/middleware/schemaDeserializationMiddleware.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/schema/middleware/schemaSerializationMiddleware.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/schema/middleware/serdeContext.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/schema/schemas/ErrorSchema.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/schema/schemas/ListSchema.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-es/submodules/schema/schemas/MapSchema.js",
@@ -7908,6 +8164,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/cbor/codec-v2/CborShapeSerializer2.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/cbor/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/cbor/parseCborBody.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/checksum/ShaWebCryptoOptions.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/checksum/chunked-blob-reader/chunked-blob-reader.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/checksum/chunked-blob-reader/chunked-blob-reader.native.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/checksum/crc32/Crc32Js.d.ts",
@@ -8031,6 +8288,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/endpoints/middleware-endpoint/service-customizations/s3.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/endpoints/util-endpoints/bdd/BinaryDecisionDiagram.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/endpoints/util-endpoints/cache/EndpointCache.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/endpoints/util-endpoints/cache/endpointKeyHint.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/endpoints/util-endpoints/debug/debugId.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/endpoints/util-endpoints/debug/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/endpoints/util-endpoints/debug/toDebugString.d.ts",
@@ -8175,6 +8433,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/schema/middleware/schema-middleware-types.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/schema/middleware/schemaDeserializationMiddleware.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/schema/middleware/schemaSerializationMiddleware.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/schema/middleware/serdeContext.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/schema/schemas/ErrorSchema.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/schema/schemas/ListSchema.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/submodules/schema/schemas/MapSchema.d.ts",
@@ -8283,6 +8542,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/cbor/codec-v2/CborShapeSerializer2.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/cbor/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/cbor/parseCborBody.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/checksum/ShaWebCryptoOptions.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/checksum/chunked-blob-reader/chunked-blob-reader.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/checksum/chunked-blob-reader/chunked-blob-reader.native.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/checksum/crc32/Crc32Js.d.ts",
@@ -8406,6 +8666,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/endpoints/middleware-endpoint/service-customizations/s3.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/endpoints/util-endpoints/bdd/BinaryDecisionDiagram.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/endpoints/util-endpoints/cache/EndpointCache.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/endpoints/util-endpoints/cache/endpointKeyHint.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/endpoints/util-endpoints/debug/debugId.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/endpoints/util-endpoints/debug/index.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/endpoints/util-endpoints/debug/toDebugString.d.ts",
@@ -8550,6 +8811,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/schema/middleware/schema-middleware-types.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/schema/middleware/schemaDeserializationMiddleware.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/schema/middleware/schemaSerializationMiddleware.d.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/schema/middleware/serdeContext.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/schema/schemas/ErrorSchema.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/schema/schemas/ListSchema.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/core/dist-types/ts3.4/submodules/schema/schemas/MapSchema.d.ts",
@@ -8658,7 +8920,6 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-es/remoteProvider/ImdsCredentials.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-es/remoteProvider/RemoteProviderInit.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-es/remoteProvider/httpRequest.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-es/remoteProvider/node-http.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-es/remoteProvider/retry.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-es/types.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-es/utils/getExtendedInstanceMetadataCredentials.js",
@@ -8675,7 +8936,6 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/remoteProvider/ImdsCredentials.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/remoteProvider/RemoteProviderInit.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/remoteProvider/httpRequest.d.ts",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/remoteProvider/node-http.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/remoteProvider/retry.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/config/Endpoint.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/config/EndpointConfigOptions.d.ts",
@@ -8688,7 +8948,6 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/remoteProvider/ImdsCredentials.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/remoteProvider/RemoteProviderInit.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/remoteProvider/httpRequest.d.ts",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/remoteProvider/node-http.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/remoteProvider/retry.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/types.d.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/@smithy/credential-provider-imds/dist-types/ts3.4/utils/getExtendedInstanceMetadataCredentials.d.ts",
@@ -10383,7 +10642,6 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/jwa/LICENSE",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/jwa/README.md",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/jwa/index.js",
-            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/jwa/opslevel.yml",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/jwa/package.json",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/jws/CHANGELOG.md",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/jws/LICENSE",
@@ -10646,6 +10904,14 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/dist/esm/react-native/perf.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/dist/esm/react-native/perf.js.map",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/package.json",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/src/diagnostics-channel-browser.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/src/diagnostics-channel-cjs.cts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/src/diagnostics-channel-esm.mts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/src/diagnostics-channel-node.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/src/diagnostics-channel-react-native.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/src/diagnostics-channel.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/src/index.ts",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/lru-cache/src/perf.ts",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/marked/LICENSE",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/marked/README.md",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/marked/bin/main.js",
@@ -15075,6 +15341,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/semver/internal/lrucache.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/semver/internal/parse-options.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/semver/internal/re.js",
+            "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/semver/internal/trim-comparator-whitespace.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/semver/package.json",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/semver/preload.js",
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/node_modules/semver/range.bnf",
@@ -17195,7 +17462,7 @@
             "libexec/lib/node_modules/@earendil-works/pi-coding-agent/schemas/theme.schema.json",
             "sbom.spdx.json"
           ],
-          "installed_size": 127576962
+          "installed_size": 126778603
         }
       }
     }

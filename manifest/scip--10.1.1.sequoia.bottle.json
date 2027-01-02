@@ -2,43 +2,80 @@
   "scip": {
     "formula": {
       "name": "scip",
-      "pkg_version": "10.1.0",
+      "pkg_version": "10.1.1",
       "path": "Library/Taps/homebrew/homebrew-core/Formula/s/scip.rb",
       "tap_git_path": "Formula/s/scip.rb",
-      "tap_git_revision": "2c88b3b668043be391661f1bda14be78f356276e",
+      "tap_git_revision": "2225512c1a84dd69016516704c66cafedf7b9a85",
       "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
       "desc": "Solver for mixed integer programming and mixed integer nonlinear programming",
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 AND EPL-1.0 AND MIT AND SMLNJ AND Zlib",
       "homepage": "https://scipopt.org"
     },
     "bottle": {
-      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles",
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
       "cellar": "any",
       "rebuild": 0,
-      "date": "2026-09-19T19:25:06Z",
+      "date": "2027-01-02T11:04:23Z",
       "tags": {
         "sequoia": {
-          "filename": "scip-10.1.0.sequoia.bottle.tar.gz",
-          "local_filename": "scip--10.1.0.sequoia.bottle.tar.gz",
-          "sha256": "ff41b3995c191f1b5af32b3bf35d5c935c62c0c35eeeb00b8f68d40b3d730f78",
+          "filename": "scip-10.1.1.sequoia.bottle.tar.gz",
+          "local_filename": "scip--10.1.1.sequoia.bottle.tar.gz",
+          "sha256": "9d0248d8d193086adc1981d9f960e9067e09205e54353413dc3cc99736d265f4",
           "tab": {
-            "homebrew_version": "7.0.4",
+            "homebrew_version": "7.0.25-dirty",
             "changed_files": [],
             "linkage_files": [
               "bin/scip",
-              "lib/libscip.10.1.0.dylib"
+              "lib/libscip.10.1.1.dylib"
             ],
             "binary_relocation_files": [],
-            "source_modified_time": 1789658190,
+            "source_modified_time": 1797917066,
             "compiler": "clang",
             "runtime_dependencies": [
               {
-                "full_name": "cppad",
-                "version": "20260000.0",
+                "full_name": "icu4c@79",
+                "version": "79.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "20260000.0",
-                "declared_directly": true
+                "pkg_version": "79.1",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "xz",
+                "version": "5.8.5",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "5.8.5",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "lz4",
+                "version": "1.12.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.12.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "zstd",
+                "version": "1.6.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.6.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "boost",
+                "version": "1.93.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.93.0",
+                "declared_directly": true,
+                "compatibility_version": 3
               },
               {
                 "full_name": "gmp",
@@ -51,11 +88,12 @@
               },
               {
                 "full_name": "isl",
-                "version": "0.28",
+                "version": "0.28.1",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "0.28",
-                "declared_directly": false
+                "pkg_version": "0.28.1",
+                "declared_directly": false,
+                "compatibility_version": 1
               },
               {
                 "full_name": "mpfr",
@@ -76,32 +114,6 @@
                 "compatibility_version": 1
               },
               {
-                "full_name": "lz4",
-                "version": "1.10.0",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "1.10.0",
-                "declared_directly": false
-              },
-              {
-                "full_name": "xz",
-                "version": "5.8.4",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "5.8.4",
-                "declared_directly": false,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "zstd",
-                "version": "1.5.7",
-                "revision": 1,
-                "bottle_rebuild": 0,
-                "pkg_version": "1.5.7_1",
-                "declared_directly": false,
-                "compatibility_version": 1
-              },
-              {
                 "full_name": "gcc",
                 "version": "16.2.0",
                 "revision": 0,
@@ -112,18 +124,19 @@
               },
               {
                 "full_name": "ampl-asl",
-                "version": "1.0.1",
+                "version": "1.0.2",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "1.0.1",
-                "declared_directly": false
+                "pkg_version": "1.0.2",
+                "declared_directly": false,
+                "compatibility_version": 1
               },
               {
                 "full_name": "libomp",
-                "version": "23.1.1",
+                "version": "23.1.8",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "23.1.1",
+                "pkg_version": "23.1.8",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
@@ -156,45 +169,27 @@
               },
               {
                 "full_name": "hwloc",
-                "version": "2.14.0",
+                "version": "2.16.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "2.14.0",
+                "pkg_version": "2.16.0",
                 "declared_directly": false,
                 "compatibility_version": 1
               },
               {
                 "full_name": "tbb",
-                "version": "2023.1.0",
+                "version": "2023.3.0",
                 "revision": 0,
                 "bottle_rebuild": 0,
-                "pkg_version": "2023.1.0",
+                "pkg_version": "2023.3.0",
                 "declared_directly": true,
                 "compatibility_version": 1
-              },
-              {
-                "full_name": "icu4c@78",
-                "version": "78.3",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "78.3",
-                "declared_directly": false,
-                "compatibility_version": 1
-              },
-              {
-                "full_name": "boost",
-                "version": "1.92.0",
-                "revision": 0,
-                "bottle_rebuild": 0,
-                "pkg_version": "1.92.0",
-                "declared_directly": true,
-                "compatibility_version": 2
               }
             ],
             "arch": "x86_64",
             "built_on": {
               "os": "Macintosh",
-              "os_version": "macOS 15.7",
+              "os_version": "macOS 15.8",
               "cpu_family": "ivybridge",
               "xcode": "16.4",
               "clt": "16.4.0.0.1.1747106510",
@@ -204,22 +199,142 @@
           "binary_relocation_diagnostics": [],
           "sbom": {
             "documentDescribes": [
-              "SPDXRef-Package-SPDXRef-gmp-6.3.0",
-              "SPDXRef-Package-SPDXRef-isl-0.28",
-              "SPDXRef-Package-SPDXRef-mpfr-4.2.2",
-              "SPDXRef-Package-SPDXRef-libmpc-1.4.1",
-              "SPDXRef-Package-SPDXRef-lz4-1.10.0",
-              "SPDXRef-Package-SPDXRef-xz-5.8.4",
-              "SPDXRef-Package-SPDXRef-zstd-1.5.7_1",
-              "SPDXRef-Package-SPDXRef-gcc-16.2.0",
-              "SPDXRef-Package-SPDXRef-libomp-23.1.1",
-              "SPDXRef-Package-SPDXRef-ipopt-3.14.20",
-              "SPDXRef-Package-SPDXRef-readline-8.3.6",
+              "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+              "SPDXRef-Package-SPDXRef-boost-1.2e.93.2e.0",
+              "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+              "SPDXRef-Package-SPDXRef-isl-0.2e.28.2e.1",
+              "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
+              "SPDXRef-Package-SPDXRef-libmpc-1.2e.4.2e.1",
+              "SPDXRef-Package-SPDXRef-gcc-16.2e.2.2e.0",
+              "SPDXRef-Package-SPDXRef-ampl-asl-1.2e.0.2e.2",
+              "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+              "SPDXRef-Package-SPDXRef-ipopt-3.2e.14.2e.20",
+              "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
+              "SPDXRef-Package-SPDXRef-hwloc-2.2e.16.2e.0",
+              "SPDXRef-Package-SPDXRef-tbb-2023.2e.3.2e.0",
               "SPDXRef-Compiler"
             ],
             "packages": [
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-gmp-6.3.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
+                "name": "icu4c@79",
+                "versionInfo": "79.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Unicode-3.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/icu4c%4079-79.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "d5e808844a4af5a8546e95d717f1c9e835dfbdf08e3cd1fcfabf2b1ba2e6ab0c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/icu4c%4079@79.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+                "name": "xz",
+                "versionInfo": "5.8.5",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "0BSD AND GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+                "name": "lz4",
+                "versionInfo": "1.12.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-2-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/lz4-1.12.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "a94094ea4b296c9ca3de2a5ff1e340994a87f8db89c946c24c516be37ad5d44c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/lz4@1.12.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "name": "zstd",
+                "versionInfo": "1.6.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-boost-1.2e.93.2e.0",
+                "name": "boost",
+                "versionInfo": "1.93.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSL-1.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10/boost-1.93.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "dacf4fd67c18eb3611253e0c1c83cebb25f3a94d07b4f30e64718abc4776d53f"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/boost@1.93.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
                 "name": "gmp",
                 "versionInfo": "6.3.0",
                 "filesAnalyzed": false,
@@ -242,30 +357,30 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-isl-0.28",
+                "SPDXID": "SPDXRef-Package-SPDXRef-isl-0.2e.28.2e.1",
                 "name": "isl",
-                "versionInfo": "0.28",
+                "versionInfo": "0.28.1",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
                 "licenseConcluded": "MIT",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/isl/blobs/sha256:dca49213f0e9bccffe590c7477de4455a0dfbb65ab542854b1c1f52abfa10213",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/isl-0.28.1.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "dca49213f0e9bccffe590c7477de4455a0dfbb65ab542854b1c1f52abfa10213"
+                    "checksumValue": "b420d3f83b444b0807f829b7724200ef98ab563ffe32ba927ede81ea795f44fd"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/isl@0.28",
+                    "referenceLocator": "pkg:brew/isl@0.28.1",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-mpfr-4.2.2",
+                "SPDXID": "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
                 "name": "mpfr",
                 "versionInfo": "4.2.2",
                 "filesAnalyzed": false,
@@ -288,7 +403,7 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-libmpc-1.4.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-libmpc-1.2e.4.2e.1",
                 "name": "libmpc",
                 "versionInfo": "1.4.1",
                 "filesAnalyzed": false,
@@ -311,76 +426,7 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.10.0",
-                "name": "lz4",
-                "versionInfo": "1.10.0",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "BSD-2-Clause",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/lz4-1.10.0.sequoia.bottle.tar.gz",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "c84d653155571488c94bf002adf7adf3a2d161c795a2c5bde77232e79a5b0629"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/lz4@1.10.0",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
-              {
-                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.8.4",
-                "name": "xz",
-                "versionInfo": "5.8.4",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "0BSD AND GPL-2.0-or-later",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/xz-5.8.4.sequoia.bottle.tar.gz",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "1fdd8b21a8500839cdb78688605ec95cd885923fecbd87c12e89ac330cdf44b8"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/xz@5.8.4",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
-              {
-                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.5.7_1",
-                "name": "zstd",
-                "versionInfo": "1.5.7_1",
-                "filesAnalyzed": false,
-                "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
-                "downloadLocation": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:8b2443dfa62b9d28cf0321e0e670bb096b2680fe72739999228291f36018311f",
-                "copyrightText": "NOASSERTION",
-                "checksums": [
-                  {
-                    "algorithm": "SHA256",
-                    "checksumValue": "8b2443dfa62b9d28cf0321e0e670bb096b2680fe72739999228291f36018311f"
-                  }
-                ],
-                "externalRefs": [
-                  {
-                    "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/zstd@1.5.7_1",
-                    "referenceType": "purl"
-                  }
-                ]
-              },
-              {
-                "SPDXID": "SPDXRef-Package-SPDXRef-gcc-16.2.0",
+                "SPDXID": "SPDXRef-Package-SPDXRef-gcc-16.2e.2.2e.0",
                 "name": "gcc",
                 "versionInfo": "16.2.0",
                 "filesAnalyzed": false,
@@ -403,30 +449,53 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-libomp-23.1.1",
-                "name": "libomp",
-                "versionInfo": "23.1.1",
+                "SPDXID": "SPDXRef-Package-SPDXRef-ampl-asl-1.2e.0.2e.2",
+                "name": "ampl-asl",
+                "versionInfo": "1.0.2",
                 "filesAnalyzed": false,
                 "licenseDeclared": "NOASSERTION",
-                "licenseConcluded": "MIT",
-                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-1/libomp-23.1.1.sequoia.bottle.tar.gz",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-warm-3/ampl-asl-1.0.2.sequoia.bottle.tar.gz",
                 "copyrightText": "NOASSERTION",
                 "checksums": [
                   {
                     "algorithm": "SHA256",
-                    "checksumValue": "f9006339f8009a14348931dfb50532f9b6962968266db7a3108178588bf8b703"
+                    "checksumValue": "e45d337c24ad66c503169531e3ecc17babbf995d83d0d0632620b0d2182314e5"
                   }
                 ],
                 "externalRefs": [
                   {
                     "referenceCategory": "PACKAGE-MANAGER",
-                    "referenceLocator": "pkg:brew/libomp@23.1.1",
+                    "referenceLocator": "pkg:brew/ampl-asl@1.0.2",
                     "referenceType": "purl"
                   }
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-ipopt-3.14.20",
+                "SPDXID": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+                "name": "libomp",
+                "versionInfo": "23.1.8",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/libomp-23.1.8.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cf390b1ac1fac2d19b397f71166ce6f5dbbe259c609238564cde55db848c1799"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libomp@23.1.8",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ipopt-3.2e.14.2e.20",
                 "name": "ipopt",
                 "versionInfo": "3.14.20",
                 "filesAnalyzed": false,
@@ -449,7 +518,7 @@
                 ]
               },
               {
-                "SPDXID": "SPDXRef-Package-SPDXRef-readline-8.3.6",
+                "SPDXID": "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
                 "name": "readline",
                 "versionInfo": "8.3.6",
                 "filesAnalyzed": false,
@@ -472,6 +541,52 @@
                 ]
               },
               {
+                "SPDXID": "SPDXRef-Package-SPDXRef-hwloc-2.2e.16.2e.0",
+                "name": "hwloc",
+                "versionInfo": "2.16.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/hwloc-2.16.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "fbefe73dd561e2978484779d2360579c900b8623aeb3cf45ae83e1588452eb42"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/hwloc@2.16.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-tbb-2023.2e.3.2e.0",
+                "name": "tbb",
+                "versionInfo": "2023.3.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/tbb-2023.3.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "a8d4974590378a6be4c1f9babf27b0fcca390eedf18084b476a1c6f3ba0aacbb"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/tbb@2023.3.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
                 "SPDXID": "SPDXRef-Compiler",
                 "name": "clang",
                 "versionInfo": "16.4",
@@ -486,57 +601,82 @@
             ],
             "relationships": [
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.3.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-isl-0.28",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-mpfr-4.2.2",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-libmpc-1.4.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.10.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-boost-1.2e.93.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.8.4",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.5.7_1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-isl-0.2e.28.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-gcc-16.2.0",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-libomp-23.1.1",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libmpc-1.2e.4.2e.1",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-ipopt-3.14.20",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gcc-16.2e.2.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
               {
-                "spdxElementId": "SPDXRef-Package-SPDXRef-readline-8.3.6",
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ampl-asl-1.2e.0.2e.2",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-scip"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-scip"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ipopt-3.2e.14.2e.20",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-scip"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-readline-8.2e.3.2e.6",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-scip"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-hwloc-2.2e.16.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-scip"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-tbb-2023.2e.3.2e.0",
                 "relationshipType": "RUNTIME_DEPENDENCY_OF",
                 "relatedSpdxElement": "SPDXRef-Bottle-scip"
               },
@@ -1172,7 +1312,7 @@
             "lib/cmake/scip/scip-config.cmake",
             "lib/cmake/scip/scip-targets-release.cmake",
             "lib/cmake/scip/scip-targets.cmake",
-            "lib/libscip.10.1.0.dylib",
+            "lib/libscip.10.1.1.dylib",
             "lib/libscip.10.1.dylib",
             "lib/libscip.dylib",
             "sbom.spdx.json",
@@ -1187,7 +1327,7 @@
             "share/scip/flugpl_rational.mps",
             "share/scip/gastrans.nl"
           ],
-          "installed_size": 46062339
+          "installed_size": 46069005
         }
       }
     }
