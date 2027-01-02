@@ -1,0 +1,587 @@
+{
+  "clp": {
+    "formula": {
+      "name": "clp",
+      "pkg_version": "1.17.12",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/c/clp.rb",
+      "tap_git_path": "Formula/c/clp.rb",
+      "tap_git_revision": "8ef3426a39898842741d16e87f02443cd13b2b92",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Linear programming solver",
+      "license": "EPL-2.0",
+      "homepage": "https://github.com/coin-or/Clp"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
+      "cellar": "any",
+      "rebuild": 0,
+      "date": "2027-01-02T13:16:22Z",
+      "tags": {
+        "sequoia": {
+          "filename": "clp-1.17.12.sequoia.bottle.tar.gz",
+          "local_filename": "clp--1.17.12.sequoia.bottle.tar.gz",
+          "sha256": "90beb92b496953d82e04b5e1d405bf807f4ca08d9de8c44fe9eedf2dfa563fe9",
+          "tab": {
+            "homebrew_version": "7.0.25-dirty",
+            "changed_files": [
+              "lib/pkgconfig/clp.pc",
+              "lib/pkgconfig/osi-clp.pc"
+            ],
+            "linkage_files": [
+              "bin/clp",
+              "lib/libClp.1.14.12.dylib",
+              "lib/libClpSolver.1.14.12.dylib",
+              "lib/libOsiClp.1.14.12.dylib"
+            ],
+            "binary_relocation_files": [],
+            "source_modified_time": 1798692242,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "gmp",
+                "version": "6.3.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "6.3.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "isl",
+                "version": "0.28.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "0.28.1",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "mpfr",
+                "version": "4.2.2",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.2.2",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libmpc",
+                "version": "1.4.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.4.1",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "lz4",
+                "version": "1.12.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.12.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "xz",
+                "version": "5.8.5",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "5.8.5",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "zstd",
+                "version": "1.6.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.6.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "gcc",
+                "version": "16.2.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "16.2.0",
+                "declared_directly": false,
+                "compatibility_version": 2
+              },
+              {
+                "full_name": "libomp",
+                "version": "23.1.8",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "23.1.8",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "openblas",
+                "version": "0.3.34",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "0.3.34",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "coinutils",
+                "version": "2.11.14",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "2.11.14",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "osi",
+                "version": "0.108.13",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "0.108.13",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+              "SPDXRef-Package-SPDXRef-isl-0.2e.28.2e.1",
+              "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
+              "SPDXRef-Package-SPDXRef-libmpc-1.2e.4.2e.1",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+              "SPDXRef-Package-SPDXRef-gcc-16.2e.2.2e.0",
+              "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+              "SPDXRef-Package-SPDXRef-coinutils-2.2e.11.2e.14",
+              "SPDXRef-Package-SPDXRef-osi-0.2e.108.2e.13",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+                "name": "gmp",
+                "versionInfo": "6.3.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/gmp-6.3.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "7e41871db2870f22ca46d68c902d6b4858f2c079dea3fcf588fc3b6f9ce9110c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gmp@6.3.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-isl-0.2e.28.2e.1",
+                "name": "isl",
+                "versionInfo": "0.28.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/isl-0.28.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "b420d3f83b444b0807f829b7724200ef98ab563ffe32ba927ede81ea795f44fd"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/isl@0.28.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
+                "name": "mpfr",
+                "versionInfo": "4.2.2",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-3.0-or-later",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/mpfr/blobs/sha256:ba4a1b8388386e6618de7c7e27199ae8de473373330f5773e2095567a71d76fd",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "ba4a1b8388386e6618de7c7e27199ae8de473373330f5773e2095567a71d76fd"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/mpfr@4.2.2",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libmpc-1.2e.4.2e.1",
+                "name": "libmpc",
+                "versionInfo": "1.4.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "LGPL-3.0-or-later",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/libmpc/blobs/sha256:6c035aa0556baf634ceda0edc4415b6f03d675568873b6ffec4b8c6146639f44",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "6c035aa0556baf634ceda0edc4415b6f03d675568873b6ffec4b8c6146639f44"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libmpc@1.4.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+                "name": "lz4",
+                "versionInfo": "1.12.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-2-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/lz4-1.12.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "a94094ea4b296c9ca3de2a5ff1e340994a87f8db89c946c24c516be37ad5d44c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/lz4@1.12.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+                "name": "xz",
+                "versionInfo": "5.8.5",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "0BSD AND GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "name": "zstd",
+                "versionInfo": "1.6.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-gcc-16.2e.2.2e.0",
+                "name": "gcc",
+                "versionInfo": "16.2.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "GPL-3.0-or-later WITH GCC-exception-3.1",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles/gcc-16.2.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "927eeebb4f263103ae248ea2350e3f48211b747d3ea96e74a798b89a661eda77"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/gcc@16.2.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+                "name": "libomp",
+                "versionInfo": "23.1.8",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/libomp-23.1.8.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cf390b1ac1fac2d19b397f71166ce6f5dbbe259c609238564cde55db848c1799"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libomp@23.1.8",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-coinutils-2.2e.11.2e.14",
+                "name": "coinutils",
+                "versionInfo": "2.11.14",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "EPL-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10/coinutils-2.11.14.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "259273532bd9e0b12f389a9374f019eb6564cafdb6d1d9ed2f18647d61b034c0"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/coinutils@2.11.14",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-osi-0.2e.108.2e.13",
+                "name": "osi",
+                "versionInfo": "0.108.13",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "EPL-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10/osi-0.108.13.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "af4c16733f2dbb838443e5e92c7c49082906cdb1b7cf7d8c27f48fe45437cca1"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/osi@0.108.13",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gmp-6.2e.3.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-isl-0.2e.28.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-mpfr-4.2e.2.2e.2",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libmpc-1.2e.4.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-gcc-16.2e.2.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libomp-23.2e.1.2e.8",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-coinutils-2.2e.11.2e.14",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-osi-0.2e.108.2e.13",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-clp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-clp-src"
+              }
+            ]
+          },
+          "path_exec_files": [
+            "bin/clp"
+          ],
+          "all_files": [
+            ".brew/clp.rb",
+            "AUTHORS",
+            "INSTALL_RECEIPT.json",
+            "LICENSE",
+            "README.md",
+            "bin/clp",
+            "include/clp/coin/CbcOrClpParam.cpp",
+            "include/clp/coin/CbcOrClpParam.hpp",
+            "include/clp/coin/ClpCholeskyBase.hpp",
+            "include/clp/coin/ClpCholeskyDense.hpp",
+            "include/clp/coin/ClpCholeskyPardiso.hpp",
+            "include/clp/coin/ClpConfig.h",
+            "include/clp/coin/ClpConstraint.hpp",
+            "include/clp/coin/ClpConstraintLinear.hpp",
+            "include/clp/coin/ClpConstraintQuadratic.hpp",
+            "include/clp/coin/ClpDualRowDantzig.hpp",
+            "include/clp/coin/ClpDualRowPivot.hpp",
+            "include/clp/coin/ClpDualRowSteepest.hpp",
+            "include/clp/coin/ClpDummyMatrix.hpp",
+            "include/clp/coin/ClpDynamicExampleMatrix.hpp",
+            "include/clp/coin/ClpDynamicMatrix.hpp",
+            "include/clp/coin/ClpEventHandler.hpp",
+            "include/clp/coin/ClpFactorization.hpp",
+            "include/clp/coin/ClpGubDynamicMatrix.hpp",
+            "include/clp/coin/ClpGubMatrix.hpp",
+            "include/clp/coin/ClpInterior.hpp",
+            "include/clp/coin/ClpLinearObjective.hpp",
+            "include/clp/coin/ClpMatrixBase.hpp",
+            "include/clp/coin/ClpMessage.hpp",
+            "include/clp/coin/ClpModel.hpp",
+            "include/clp/coin/ClpNetworkMatrix.hpp",
+            "include/clp/coin/ClpNode.hpp",
+            "include/clp/coin/ClpNonLinearCost.hpp",
+            "include/clp/coin/ClpObjective.hpp",
+            "include/clp/coin/ClpPEDualRowDantzig.hpp",
+            "include/clp/coin/ClpPEDualRowSteepest.hpp",
+            "include/clp/coin/ClpPEPrimalColumnDantzig.hpp",
+            "include/clp/coin/ClpPEPrimalColumnSteepest.hpp",
+            "include/clp/coin/ClpPESimplex.hpp",
+            "include/clp/coin/ClpPackedMatrix.hpp",
+            "include/clp/coin/ClpParameters.hpp",
+            "include/clp/coin/ClpPdcoBase.hpp",
+            "include/clp/coin/ClpPlusMinusOneMatrix.hpp",
+            "include/clp/coin/ClpPresolve.hpp",
+            "include/clp/coin/ClpPrimalColumnDantzig.hpp",
+            "include/clp/coin/ClpPrimalColumnPivot.hpp",
+            "include/clp/coin/ClpPrimalColumnSteepest.hpp",
+            "include/clp/coin/ClpQuadraticObjective.hpp",
+            "include/clp/coin/ClpSimplex.hpp",
+            "include/clp/coin/ClpSimplexDual.hpp",
+            "include/clp/coin/ClpSimplexNonlinear.hpp",
+            "include/clp/coin/ClpSimplexOther.hpp",
+            "include/clp/coin/ClpSimplexPrimal.hpp",
+            "include/clp/coin/ClpSolve.hpp",
+            "include/clp/coin/Clp_C_Interface.h",
+            "include/clp/coin/Idiot.hpp",
+            "include/clp/coin/OsiClpSolverInterface.hpp",
+            "lib/libClp.1.14.12.dylib",
+            "lib/libClp.1.dylib",
+            "lib/libClp.dylib",
+            "lib/libClpSolver.1.14.12.dylib",
+            "lib/libClpSolver.1.dylib",
+            "lib/libClpSolver.dylib",
+            "lib/libOsiClp.1.14.12.dylib",
+            "lib/libOsiClp.1.dylib",
+            "lib/libOsiClp.dylib",
+            "lib/pkgconfig/clp.pc",
+            "lib/pkgconfig/osi-clp.pc",
+            "sbom.spdx.json",
+            "share/clp/coin/doc/Clp/AUTHORS",
+            "share/clp/coin/doc/Clp/LICENSE",
+            "share/clp/coin/doc/Clp/clp_addlibs.txt"
+          ],
+          "installed_size": 2928290
+        }
+      }
+    }
+  }
+}
