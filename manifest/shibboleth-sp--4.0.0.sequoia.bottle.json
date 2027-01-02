@@ -1,0 +1,652 @@
+{
+  "shibboleth-sp": {
+    "formula": {
+      "name": "shibboleth-sp",
+      "pkg_version": "4.0.0",
+      "path": "Library/Taps/homebrew/homebrew-core/Formula/s/shibboleth-sp.rb",
+      "tap_git_path": "Formula/s/shibboleth-sp.rb",
+      "tap_git_revision": "6bb342bef48dfbd31e4f99f7f7ebc99684eaa913",
+      "tap_git_remote": "https://github.com/happyendingll/homebrew-core",
+      "desc": "Shibboleth Service Provider agent for Apache",
+      "license": "Apache-2.0",
+      "homepage": "https://wiki.shibboleth.net/confluence/display/SHIB2"
+    },
+    "bottle": {
+      "root_url": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10",
+      "cellar": "/usr/local/Cellar",
+      "rebuild": 0,
+      "date": "2027-01-02T09:48:52Z",
+      "tags": {
+        "sequoia": {
+          "filename": "shibboleth-sp-4.0.0.sequoia.bottle.tar.gz",
+          "local_filename": "shibboleth-sp--4.0.0.sequoia.bottle.tar.gz",
+          "sha256": "7894a1d528a3f0b85a9d6326d8cb684a2812914447c539de3c884ad8ccffb513",
+          "tab": {
+            "homebrew_version": "7.0.25-dirty",
+            "changed_files": [
+              ".bottle/etc/shibboleth-sp/apache24.config",
+              "include/shibsp/paths.h",
+              "lib/pkgconfig/shibsp.pc"
+            ],
+            "linkage_files": [
+              "lib/libshibsp.14.dylib",
+              "lib/shibboleth-sp/mod_shib4.so"
+            ],
+            "binary_relocation_files": [
+              "lib/libshibsp.14.dylib"
+            ],
+            "source_modified_time": 1797536454,
+            "compiler": "clang",
+            "runtime_dependencies": [
+              {
+                "full_name": "apr",
+                "version": "1.7.6",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.7.6",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "ca-certificates",
+                "version": "2026-12-03",
+                "revision": 0,
+                "bottle_rebuild": 1,
+                "pkg_version": "2026-12-03",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "openssl@4",
+                "version": "4.1.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "4.1.1",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "apr-util",
+                "version": "1.6.6",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.6.6",
+                "declared_directly": true,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "icu4c@79",
+                "version": "79.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "79.1",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "xz",
+                "version": "5.8.5",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "5.8.5",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "lz4",
+                "version": "1.12.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.12.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "zstd",
+                "version": "1.6.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.6.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "boost",
+                "version": "1.93.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.93.0",
+                "declared_directly": true,
+                "compatibility_version": 3
+              },
+              {
+                "full_name": "brotli",
+                "version": "1.2.1",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.2.1",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "libnghttp2",
+                "version": "1.72.0",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "1.72.0",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "pcre2",
+                "version": "10.50",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "10.50",
+                "declared_directly": false,
+                "compatibility_version": 1
+              },
+              {
+                "full_name": "httpd",
+                "version": "2.4.72",
+                "revision": 0,
+                "bottle_rebuild": 0,
+                "pkg_version": "2.4.72",
+                "declared_directly": true,
+                "compatibility_version": 1
+              }
+            ],
+            "arch": "x86_64",
+            "built_on": {
+              "os": "Macintosh",
+              "os_version": "macOS 15.8",
+              "cpu_family": "ivybridge",
+              "xcode": "16.4",
+              "clt": "16.4.0.0.1.1747106510",
+              "preferred_perl": "5.34"
+            }
+          },
+          "binary_relocation_diagnostics": [
+            {
+              "path": "lib/libshibsp.14.dylib",
+              "string": "/usr/local/Cellar/shibboleth-sp/4.0.0",
+              "offset": 587613
+            },
+            {
+              "path": "lib/libshibsp.14.dylib",
+              "string": "/usr/local/Cellar/shibboleth-sp/4.0.0/lib",
+              "offset": 587708
+            }
+          ],
+          "sbom": {
+            "documentDescribes": [
+              "SPDXRef-Package-SPDXRef-apr-1.2e.7.2e.6",
+              "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+              "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+              "SPDXRef-Package-SPDXRef-apr-util-1.2e.6.2e.6",
+              "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
+              "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+              "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+              "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+              "SPDXRef-Package-SPDXRef-boost-1.2e.93.2e.0",
+              "SPDXRef-Package-SPDXRef-brotli-1.2e.2.2e.1",
+              "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
+              "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+              "SPDXRef-Package-SPDXRef-httpd-2.2e.4.2e.72",
+              "SPDXRef-Compiler"
+            ],
+            "packages": [
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-apr-1.2e.7.2e.6",
+                "name": "apr",
+                "versionInfo": "1.7.6",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/apr-1.7.6.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "f48c2a716ef07e1b3b7dff284425c85935ad7ea6a7b50287b660e8bfd24628f5"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/apr@1.7.6",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "name": "ca-certificates",
+                "versionInfo": "2026-12-03",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MPL-2.0",
+                "downloadLocation": "https://ghcr.io/v2/homebrew/core/ca-certificates/blobs/sha256:82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "82eb52f6bfef137aa2110e1b6fd0f4cdc85f38e135d145859370693332c4c36b"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/ca-certificates@2026-12-03",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+                "name": "openssl@4",
+                "versionInfo": "4.1.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/openssl%404-4.1.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2eded3884ef898a1de716c2ac1a75ef2e4c9f0b474097dd74c76d6b4613e10b0"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/openssl%404@4.1.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-apr-util-1.2e.6.2e.6",
+                "name": "apr-util",
+                "versionInfo": "1.6.6",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-5/apr-util-1.6.6.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "d041e665c9fd4f1370531af2fc35a86fa3c9c699a53e68a476b67eebd84439e7"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/apr-util@1.6.6",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
+                "name": "icu4c@79",
+                "versionInfo": "79.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Unicode-3.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-4/icu4c%4079-79.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "d5e808844a4af5a8546e95d717f1c9e835dfbdf08e3cd1fcfabf2b1ba2e6ab0c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/icu4c%4079@79.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+                "name": "xz",
+                "versionInfo": "5.8.5",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "0BSD AND GPL-2.0-or-later",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/xz-5.8.5.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "cacbd2f779090f92f337850f85db4442cb4940910abc18129a242c1a986a716a"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/xz@5.8.5",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+                "name": "lz4",
+                "versionInfo": "1.12.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-2-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/lz4-1.12.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "a94094ea4b296c9ca3de2a5ff1e340994a87f8db89c946c24c516be37ad5d44c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/lz4@1.12.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "name": "zstd",
+                "versionInfo": "1.6.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-7/zstd-1.6.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "2625038d75f046aa37051a33bb01a320baed0875ca3206e989a223b8890624f5"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/zstd@1.6.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-boost-1.2e.93.2e.0",
+                "name": "boost",
+                "versionInfo": "1.93.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSL-1.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-10/boost-1.93.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "dacf4fd67c18eb3611253e0c1c83cebb25f3a94d07b4f30e64718abc4776d53f"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/boost@1.93.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-brotli-1.2e.2.2e.1",
+                "name": "brotli",
+                "versionInfo": "1.2.1",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-3/brotli-1.2.1.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "3727ba1da30425c234290f9665d73aa41a6684b5cf795d364d9526382f3580b8"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/brotli@1.2.1",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
+                "name": "libnghttp2",
+                "versionInfo": "1.72.0",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "MIT",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/libnghttp2-1.72.0.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "f15bda79d5851beb5722636d284167154a7692b28de514af75be535dd0fc1f2c"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/libnghttp2@1.72.0",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+                "name": "pcre2",
+                "versionInfo": "10.50",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "BSD-3-Clause",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-9/pcre2-10.50.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "c0a000074b511b0196cb254cee79bae4eac2730c91298f4bafe171a3cba10658"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/pcre2@10.50",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Package-SPDXRef-httpd-2.2e.4.2e.72",
+                "name": "httpd",
+                "versionInfo": "2.4.72",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "Apache-2.0",
+                "downloadLocation": "https://github.com/happyendingll/intel-bottles/releases/download/bottles-8/httpd-2.4.72.sequoia.bottle.tar.gz",
+                "copyrightText": "NOASSERTION",
+                "checksums": [
+                  {
+                    "algorithm": "SHA256",
+                    "checksumValue": "6e92e0c5264437099353561f48cc7813c546ba6045d31b6845b59c851772c250"
+                  }
+                ],
+                "externalRefs": [
+                  {
+                    "referenceCategory": "PACKAGE-MANAGER",
+                    "referenceLocator": "pkg:brew/httpd@2.4.72",
+                    "referenceType": "purl"
+                  }
+                ]
+              },
+              {
+                "SPDXID": "SPDXRef-Compiler",
+                "name": "clang",
+                "versionInfo": "16.4",
+                "filesAnalyzed": false,
+                "licenseDeclared": "NOASSERTION",
+                "licenseConcluded": "NOASSERTION",
+                "copyrightText": "NOASSERTION",
+                "downloadLocation": "NOASSERTION",
+                "checksums": [],
+                "externalRefs": []
+              }
+            ],
+            "relationships": [
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-apr-1.2e.7.2e.6",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-ca-certificates-2026-12-03",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-openssl.40.4-4.2e.1.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-apr-util-1.2e.6.2e.6",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-icu4c.40.79-79.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-xz-5.2e.8.2e.5",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-lz4-1.2e.12.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-zstd-1.2e.6.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-boost-1.2e.93.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-brotli-1.2e.2.2e.1",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-libnghttp2-1.2e.72.2e.0",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-pcre2-10.2e.50",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Package-SPDXRef-httpd-2.2e.4.2e.72",
+                "relationshipType": "RUNTIME_DEPENDENCY_OF",
+                "relatedSpdxElement": "SPDXRef-Bottle-shibboleth-sp"
+              },
+              {
+                "spdxElementId": "SPDXRef-Compiler",
+                "relationshipType": "BUILD_TOOL_OF",
+                "relatedSpdxElement": "SPDXRef-Archive-shibboleth-sp-src"
+              }
+            ]
+          },
+          "path_exec_files": [],
+          "all_files": [
+            ".bottle/etc/shibboleth-sp/agent.ini",
+            ".bottle/etc/shibboleth-sp/agent.ini.dist",
+            ".bottle/etc/shibboleth-sp/apache24.config",
+            ".bottle/etc/shibboleth-sp/handlers.ini",
+            ".bottle/etc/shibboleth-sp/handlers.ini.dist",
+            ".bottle/etc/shibboleth-sp/request-map.xml",
+            ".bottle/etc/shibboleth-sp/request-map.xml.dist",
+            ".brew/shibboleth-sp.rb",
+            "INSTALL_RECEIPT.json",
+            "include/shibsp/AbstractSPRequest.h",
+            "include/shibsp/AccessControl.h",
+            "include/shibsp/Agent.h",
+            "include/shibsp/AgentConfig.h",
+            "include/shibsp/RequestMapper.h",
+            "include/shibsp/SPRequest.h",
+            "include/shibsp/attribute/AttributeConfiguration.h",
+            "include/shibsp/base.h",
+            "include/shibsp/config_pub.h",
+            "include/shibsp/exceptions.h",
+            "include/shibsp/handler/AbstractHandler.h",
+            "include/shibsp/handler/AssertionConsumerService.h",
+            "include/shibsp/handler/Handler.h",
+            "include/shibsp/handler/HandlerConfiguration.h",
+            "include/shibsp/handler/LogoutHandler.h",
+            "include/shibsp/handler/LogoutInitiator.h",
+            "include/shibsp/handler/SecuredHandler.h",
+            "include/shibsp/io/CookieManager.h",
+            "include/shibsp/io/HTTPRequest.h",
+            "include/shibsp/io/HTTPResponse.h",
+            "include/shibsp/logging/Category.h",
+            "include/shibsp/logging/LoggingService.h",
+            "include/shibsp/logging/Priority.h",
+            "include/shibsp/paths.h",
+            "include/shibsp/platform/iis/ModuleConfig.h",
+            "include/shibsp/remoting/RemotingService.h",
+            "include/shibsp/remoting/SecretSource.h",
+            "include/shibsp/remoting/ddf.h",
+            "include/shibsp/session/AbstractSessionCache.h",
+            "include/shibsp/session/SessionCache.h",
+            "include/shibsp/session/SessionCacheSPI.h",
+            "include/shibsp/util/BoostPropertySet.h",
+            "include/shibsp/util/CGIParser.h",
+            "include/shibsp/util/Lockable.h",
+            "include/shibsp/util/PathResolver.h",
+            "include/shibsp/util/PluginManager.h",
+            "include/shibsp/util/PropertySet.h",
+            "include/shibsp/util/ReloadableXMLFile.h",
+            "include/shibsp/util/SPConstants.h",
+            "include/shibsp/util/URLEncoder.h",
+            "include/shibsp/version.h",
+            "lib/libshibsp.14.dylib",
+            "lib/libshibsp.dylib",
+            "lib/pkgconfig/shibsp.pc",
+            "lib/shibboleth-sp/mod_shib4.so",
+            "sbom.spdx.json",
+            "share/doc/shibboleth-sp-4.0.0/FASTCGI.LICENSE",
+            "share/doc/shibboleth-sp-4.0.0/LICENSE.txt",
+            "share/doc/shibboleth-sp-4.0.0/NOTICE.txt",
+            "share/doc/shibboleth-sp-4.0.0/README.txt",
+            "share/doc/shibboleth-sp-4.0.0/RELEASE.txt"
+          ],
+          "installed_size": 1817695
+        }
+      }
+    }
+  }
+}
